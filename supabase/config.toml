@@ -1,0 +1,7 @@
+project_id = "jdxnqyhdmwshpchodgxm"
+
+[functions.settle-matches]
+verify_jwt = false
+
+[functions.virtual-soccer]
+verify_jwt = false

@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Thin scrollbars globally */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+/* Completely hide scrollbars on elements with this class */
+.scrollbar-none {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+@layer base {
+  :root {
+    --background: 150 18% 96%;
+    --foreground: 212 50% 21%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 212 50% 21%;
+
+    --primary: 212 50% 21%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 46% 26%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 27% 97%;
+    --muted-foreground: 0 0% 53%;
+
+    --accent: 45 100% 51%;
+    --accent-foreground: 212 50% 21%;
+
+    --destructive: 340 82% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 216 39% 92%;
+    --input: 216 39% 92%;
+    --ring: 218 56% 38%;
+
+    --radius: 0.5rem;
+
+    --bet-blue: 218 56% 38%;
+    --bet-blue-foreground: 0 0% 100%;
+    --odd-bg: 216 39% 95%;
+    --nav-border: 218 56% 38%;
+    --live: 340 82% 52%;
+    --success: 142 71% 35%;
+    --success-foreground: 0 0% 100%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 20%;
+    --sidebar-primary: 212 50% 21%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 216 39% 95%;
+    --sidebar-accent-foreground: 212 50% 21%;
+    --sidebar-border: 216 39% 92%;
+    --sidebar-ring: 218 56% 38%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -468px 0; }
+  100% { background-position: 468px 0; }
+}
+
+.shimmer {
+  background: hsl(220 27% 97%);
+  background-image: linear-gradient(to right, hsl(220 27% 97%) 0%, hsl(220 13% 93%) 20%, hsl(220 27% 97%) 40%, hsl(220 27% 97%) 100%);
+  background-repeat: no-repeat;
+  background-size: 800px 104px;
+  animation: shimmer 1.5s linear infinite;
+}
+
+@keyframes spinWin {
+  0% { transform: scale(0.7) translateY(10px); opacity: 0; }
+  60% { transform: scale(1.08) translateY(-4px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes spinLose {
+  0% { transform: scale(0.85) translateY(8px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes bounce {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-6px); }
+}
+
+@keyframes fadeInUp {
+  0% { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes oddsUp {
+  0%   { box-shadow: inset 0 0 0 2px hsl(142 71% 45%); background-color: hsl(142 71% 45% / 0.22); }
+  60%  { box-shadow: inset 0 0 0 2px hsl(142 71% 45%); background-color: hsl(142 71% 45% / 0.12); }
+  100% { box-shadow: inset 0 0 0 0px transparent;       background-color: transparent; }
+}
+
+@keyframes oddsDown {
+  0%   { box-shadow: inset 0 0 0 2px hsl(340 82% 52%); background-color: hsl(340 82% 52% / 0.22); }
+  60%  { box-shadow: inset 0 0 0 2px hsl(340 82% 52%); background-color: hsl(340 82% 52% / 0.12); }
+  100% { box-shadow: inset 0 0 0 0px transparent;       background-color: transparent; }
+}
+
+.odds-up {
+  animation: oddsUp 1.4s ease-out forwards;
+}
+
+.odds-down {
+  animation: oddsDown 1.4s ease-out forwards;
+}

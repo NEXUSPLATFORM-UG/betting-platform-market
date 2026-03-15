@@ -1,0 +1,4887 @@
+{
+  "status": "OK",
+  "version": "0.0.337",
+  "version_hash": "003fcfa8213fe63f5f7753372573a70b38410b6e",
+  "ts": "2026-03-12T23:49:04.19933700Z",
+  "data": [
+    {
+      "id": 1029108,
+      "daily_id": 30,
+      "status": 5,
+      "event_time": "2026-03-13T02:40:00+03:00",
+      "home": "V-Roma",
+      "away": "V-Lazio",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029107,
+      "daily_id": 29,
+      "status": 5,
+      "event_time": "2026-03-13T02:35:00+03:00",
+      "home": "V-Benfica",
+      "away": "V-Sporting",
+      "league": "Portugal",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029106,
+      "daily_id": 28,
+      "status": 5,
+      "event_time": "2026-03-13T02:30:00+03:00",
+      "home": "V-Sevilla",
+      "away": "V-Barcelona",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029105,
+      "daily_id": 27,
+      "status": 5,
+      "event_time": "2026-03-13T02:25:00+03:00",
+      "home": "V-Man.City",
+      "away": "V-Chelsea",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029104,
+      "daily_id": 26,
+      "status": 5,
+      "event_time": "2026-03-13T02:20:00+03:00",
+      "home": "V-Milan",
+      "away": "V-Inter",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029103,
+      "daily_id": 25,
+      "status": 5,
+      "event_time": "2026-03-13T02:15:00+03:00",
+      "home": "V-Sevilla",
+      "away": "V-Valencia",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029102,
+      "daily_id": 24,
+      "status": 5,
+      "event_time": "2026-03-13T02:10:00+03:00",
+      "home": "V-Newcastle",
+      "away": "V-Man.City",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029101,
+      "daily_id": 23,
+      "status": 5,
+      "event_time": "2026-03-13T02:05:00+03:00",
+      "home": "V-Schalke",
+      "away": "V-B.Munich",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029100,
+      "daily_id": 22,
+      "status": 5,
+      "event_time": "2026-03-13T02:00:00+03:00",
+      "home": "V-Atl.Madrid",
+      "away": "V-Valencia",
+      "league": "Primera",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029099,
+      "daily_id": 21,
+      "status": 5,
+      "event_time": "2026-03-13T01:55:00+03:00",
+      "home": "V-Lazio",
+      "away": "V-Roma",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029098,
+      "daily_id": 20,
+      "status": 5,
+      "event_time": "2026-03-13T01:50:00+03:00",
+      "home": "V-Man.United",
+      "away": "V-Chelsea",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029097,
+      "daily_id": 19,
+      "status": 5,
+      "event_time": "2026-03-13T01:45:00+03:00",
+      "home": "V-Lyon",
+      "away": "V-PSG",
+      "league": "France",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029096,
+      "daily_id": 18,
+      "status": 5,
+      "event_time": "2026-03-13T01:40:00+03:00",
+      "home": "V-Atl.Madrid",
+      "away": "V-Villarreal",
+      "league": "Primera",
+      "result_ft": {
+        "home": 3,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029095,
+      "daily_id": 17,
+      "status": 5,
+      "event_time": "2026-03-13T01:35:00+03:00",
+      "home": "V-Everton",
+      "away": "V-Man.United",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029094,
+      "daily_id": 16,
+      "status": 5,
+      "event_time": "2026-03-13T01:30:00+03:00",
+      "home": "V-Dortmund",
+      "away": "V-B.Munich",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029093,
+      "daily_id": 15,
+      "status": 5,
+      "event_time": "2026-03-13T01:25:00+03:00",
+      "home": "V-Juventus",
+      "away": "V-Napoli",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029092,
+      "daily_id": 14,
+      "status": 5,
+      "event_time": "2026-03-13T01:20:00+03:00",
+      "home": "V-Atl.Madrid",
+      "away": "V-Sevilla",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 2
+      }
+    },
+    {
+      "id": 1029091,
+      "daily_id": 13,
+      "status": 5,
+      "event_time": "2026-03-13T01:15:00+03:00",
+      "home": "V-Benfica",
+      "away": "V-Porto",
+      "league": "Portugal",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029090,
+      "daily_id": 12,
+      "status": 5,
+      "event_time": "2026-03-13T01:10:00+03:00",
+      "home": "V-B.Munich",
+      "away": "V-Dortmund",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029089,
+      "daily_id": 11,
+      "status": 5,
+      "event_time": "2026-03-13T01:05:00+03:00",
+      "home": "V-Chelsea",
+      "away": "V-Man.United",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 2
+      }
+    },
+    {
+      "id": 1029088,
+      "daily_id": 10,
+      "status": 5,
+      "event_time": "2026-03-13T01:00:00+03:00",
+      "home": "V-Sporting",
+      "away": "V-Benfica",
+      "league": "Portugal",
+      "result_ft": {
+        "home": 3,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 3,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029087,
+      "daily_id": 9,
+      "status": 5,
+      "event_time": "2026-03-13T00:55:00+03:00",
+      "home": "V-Wolfsburg",
+      "away": "V-B.Munich",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029086,
+      "daily_id": 8,
+      "status": 5,
+      "event_time": "2026-03-13T00:50:00+03:00",
+      "home": "V-Tottenham",
+      "away": "V-Arsenal",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 2
+      }
+    },
+    {
+      "id": 1029085,
+      "daily_id": 7,
+      "status": 5,
+      "event_time": "2026-03-13T00:45:00+03:00",
+      "home": "V-Lazio",
+      "away": "V-Milan",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 3,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 2
+      }
+    },
+    {
+      "id": 1029084,
+      "daily_id": 6,
+      "status": 5,
+      "event_time": "2026-03-13T00:40:00+03:00",
+      "home": "V-Villarreal",
+      "away": "V-Sevilla",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029083,
+      "daily_id": 5,
+      "status": 5,
+      "event_time": "2026-03-13T00:35:00+03:00",
+      "home": "V-Liverpool",
+      "away": "V-Man.United",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029082,
+      "daily_id": 4,
+      "status": 5,
+      "event_time": "2026-03-13T00:30:00+03:00",
+      "home": "V-PSV",
+      "away": "V-Ajax",
+      "league": "Holland",
+      "result_ft": {
+        "home": 0,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029081,
+      "daily_id": 3,
+      "status": 5,
+      "event_time": "2026-03-13T00:25:00+03:00",
+      "home": "V-Napoli",
+      "away": "V-Roma",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 0,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029080,
+      "daily_id": 2,
+      "status": 5,
+      "event_time": "2026-03-13T00:20:00+03:00",
+      "home": "V-Wolfsburg",
+      "away": "V-Leverkusen",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029079,
+      "daily_id": 1,
+      "status": 5,
+      "event_time": "2026-03-13T00:15:00+03:00",
+      "home": "V-Chelsea",
+      "away": "V-Tottenham",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029078,
+      "daily_id": 288,
+      "status": 5,
+      "event_time": "2026-03-13T00:10:00+03:00",
+      "home": "V-Atl.Madrid",
+      "away": "V-Real.M",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029077,
+      "daily_id": 287,
+      "status": 5,
+      "event_time": "2026-03-13T00:05:00+03:00",
+      "home": "V-Ajax",
+      "away": "V-PSV",
+      "league": "Holland",
+      "result_ft": {
+        "home": 0,
+        "away": 5
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 3
+      }
+    },
+    {
+      "id": 1029076,
+      "daily_id": 286,
+      "status": 5,
+      "event_time": "2026-03-13T00:00:00+03:00",
+      "home": "V-Juventus",
+      "away": "V-Inter",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029075,
+      "daily_id": 285,
+      "status": 5,
+      "event_time": "2026-03-12T23:55:00+03:00",
+      "home": "V-Man.City",
+      "away": "V-Tottenham",
+      "league": "Premier",
+      "result_ft": {
+        "home": 3,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 3,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029074,
+      "daily_id": 284,
+      "status": 5,
+      "event_time": "2026-03-12T23:50:00+03:00",
+      "home": "V-Valencia",
+      "away": "V-Atl.Madrid",
+      "league": "Primera",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029073,
+      "daily_id": 283,
+      "status": 5,
+      "event_time": "2026-03-12T23:45:00+03:00",
+      "home": "V-Monaco",
+      "away": "V-PSG",
+      "league": "France",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029072,
+      "daily_id": 282,
+      "status": 5,
+      "event_time": "2026-03-12T23:40:00+03:00",
+      "home": "V-Benfica",
+      "away": "V-Sporting",
+      "league": "Portugal",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029071,
+      "daily_id": 281,
+      "status": 5,
+      "event_time": "2026-03-12T23:35:00+03:00",
+      "home": "V-Everton",
+      "away": "V-Man.City",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029070,
+      "daily_id": 280,
+      "status": 5,
+      "event_time": "2026-03-12T23:30:00+03:00",
+      "home": "V-Real.M",
+      "away": "V-Barcelona",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029069,
+      "daily_id": 279,
+      "status": 5,
+      "event_time": "2026-03-12T23:25:00+03:00",
+      "home": "V-Inter",
+      "away": "V-Lazio",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029068,
+      "daily_id": 278,
+      "status": 5,
+      "event_time": "2026-03-12T23:20:00+03:00",
+      "home": "V-Man.City",
+      "away": "V-Chelsea",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 2
+      }
+    },
+    {
+      "id": 1029067,
+      "daily_id": 277,
+      "status": 5,
+      "event_time": "2026-03-12T23:15:00+03:00",
+      "home": "V-Valencia",
+      "away": "V-Barcelona",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029066,
+      "daily_id": 276,
+      "status": 5,
+      "event_time": "2026-03-12T23:10:00+03:00",
+      "home": "V-Milan",
+      "away": "V-Napoli",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029065,
+      "daily_id": 275,
+      "status": 5,
+      "event_time": "2026-03-12T23:05:00+03:00",
+      "home": "V-Arsenal",
+      "away": "V-Chelsea",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029064,
+      "daily_id": 274,
+      "status": 5,
+      "event_time": "2026-03-12T23:00:00+03:00",
+      "home": "V-Monaco",
+      "away": "V-Lyon",
+      "league": "France",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029063,
+      "daily_id": 273,
+      "status": 5,
+      "event_time": "2026-03-12T22:55:00+03:00",
+      "home": "V-Roma",
+      "away": "V-Lazio",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029062,
+      "daily_id": 272,
+      "status": 5,
+      "event_time": "2026-03-12T22:50:00+03:00",
+      "home": "V-Atl.Madrid",
+      "away": "V-Barcelona",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029061,
+      "daily_id": 271,
+      "status": 5,
+      "event_time": "2026-03-12T22:45:00+03:00",
+      "home": "V-Lyon",
+      "away": "V-Marseille",
+      "league": "France",
+      "result_ft": {
+        "home": 0,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029060,
+      "daily_id": 270,
+      "status": 5,
+      "event_time": "2026-03-12T22:40:00+03:00",
+      "home": "V-Everton",
+      "away": "V-Tottenham",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029059,
+      "daily_id": 269,
+      "status": 5,
+      "event_time": "2026-03-12T22:35:00+03:00",
+      "home": "V-Milan",
+      "away": "V-Juventus",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029058,
+      "daily_id": 268,
+      "status": 5,
+      "event_time": "2026-03-12T22:30:00+03:00",
+      "home": "V-Leverkusen",
+      "away": "V-Wolfsburg",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 0,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029057,
+      "daily_id": 267,
+      "status": 5,
+      "event_time": "2026-03-12T22:25:00+03:00",
+      "home": "V-Newcastle",
+      "away": "V-Liverpool",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029056,
+      "daily_id": 266,
+      "status": 5,
+      "event_time": "2026-03-12T22:20:00+03:00",
+      "home": "V-Inter",
+      "away": "V-Roma",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029055,
+      "daily_id": 265,
+      "status": 5,
+      "event_time": "2026-03-12T22:15:00+03:00",
+      "home": "V-Leverkusen",
+      "away": "V-B.Munich",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 2,
+        "away": 4
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029054,
+      "daily_id": 264,
+      "status": 5,
+      "event_time": "2026-03-12T22:10:00+03:00",
+      "home": "V-Man.City",
+      "away": "V-Liverpool",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029053,
+      "daily_id": 263,
+      "status": 5,
+      "event_time": "2026-03-12T22:05:00+03:00",
+      "home": "V-Sevilla",
+      "away": "V-Real.M",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029052,
+      "daily_id": 262,
+      "status": 5,
+      "event_time": "2026-03-12T22:00:00+03:00",
+      "home": "V-Porto",
+      "away": "V-Sporting",
+      "league": "Portugal",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029051,
+      "daily_id": 261,
+      "status": 5,
+      "event_time": "2026-03-12T21:55:00+03:00",
+      "home": "V-Tottenham",
+      "away": "V-Everton",
+      "league": "Premier",
+      "result_ft": {
+        "home": 3,
+        "away": 4
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 3
+      }
+    },
+    {
+      "id": 1029050,
+      "daily_id": 260,
+      "status": 5,
+      "event_time": "2026-03-12T21:50:00+03:00",
+      "home": "V-Wolfsburg",
+      "away": "V-B.Munich",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029049,
+      "daily_id": 259,
+      "status": 5,
+      "event_time": "2026-03-12T21:45:00+03:00",
+      "home": "V-Valencia",
+      "away": "V-Sevilla",
+      "league": "Primera",
+      "result_ft": {
+        "home": 3,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 2
+      }
+    },
+    {
+      "id": 1029048,
+      "daily_id": 258,
+      "status": 5,
+      "event_time": "2026-03-12T21:40:00+03:00",
+      "home": "V-Roma",
+      "away": "V-Napoli",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029047,
+      "daily_id": 257,
+      "status": 5,
+      "event_time": "2026-03-12T21:35:00+03:00",
+      "home": "V-Man.City",
+      "away": "V-Arsenal",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029046,
+      "daily_id": 256,
+      "status": 5,
+      "event_time": "2026-03-12T21:30:00+03:00",
+      "home": "V-Atl.Madrid",
+      "away": "V-Valencia",
+      "league": "Primera",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029045,
+      "daily_id": 255,
+      "status": 5,
+      "event_time": "2026-03-12T21:25:00+03:00",
+      "home": "V-Inter",
+      "away": "V-Milan",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029044,
+      "daily_id": 254,
+      "status": 5,
+      "event_time": "2026-03-12T21:20:00+03:00",
+      "home": "V-Schalke",
+      "away": "V-B.Munich",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 5,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 3,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029043,
+      "daily_id": 253,
+      "status": 5,
+      "event_time": "2026-03-12T21:15:00+03:00",
+      "home": "V-Liverpool",
+      "away": "V-Man.City",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029042,
+      "daily_id": 252,
+      "status": 5,
+      "event_time": "2026-03-12T21:10:00+03:00",
+      "home": "V-Real.M",
+      "away": "V-Atl.Madrid",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029041,
+      "daily_id": 251,
+      "status": 5,
+      "event_time": "2026-03-12T21:05:00+03:00",
+      "home": "V-Roma",
+      "away": "V-Juventus",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 3,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029040,
+      "daily_id": 250,
+      "status": 5,
+      "event_time": "2026-03-12T21:00:00+03:00",
+      "home": "V-Marseille",
+      "away": "V-PSG",
+      "league": "France",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029039,
+      "daily_id": 249,
+      "status": 5,
+      "event_time": "2026-03-12T20:55:00+03:00",
+      "home": "V-Villarreal",
+      "away": "V-Barcelona",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029038,
+      "daily_id": 248,
+      "status": 5,
+      "event_time": "2026-03-12T20:50:00+03:00",
+      "home": "V-Dortmund",
+      "away": "V-B.Munich",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 3,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029037,
+      "daily_id": 247,
+      "status": 5,
+      "event_time": "2026-03-12T20:45:00+03:00",
+      "home": "V-Everton",
+      "away": "V-Man.City",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029036,
+      "daily_id": 246,
+      "status": 5,
+      "event_time": "2026-03-12T20:40:00+03:00",
+      "home": "V-Juventus",
+      "away": "V-Inter",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 3,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029035,
+      "daily_id": 245,
+      "status": 5,
+      "event_time": "2026-03-12T20:35:00+03:00",
+      "home": "V-Villarreal",
+      "away": "V-Sevilla",
+      "league": "Primera",
+      "result_ft": {
+        "home": 3,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 3,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029034,
+      "daily_id": 244,
+      "status": 5,
+      "event_time": "2026-03-12T20:30:00+03:00",
+      "home": "V-Newcastle",
+      "away": "V-Chelsea",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029033,
+      "daily_id": 243,
+      "status": 5,
+      "event_time": "2026-03-12T20:25:00+03:00",
+      "home": "V-Dortmund",
+      "away": "V-Wolfsburg",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029032,
+      "daily_id": 242,
+      "status": 5,
+      "event_time": "2026-03-12T20:20:00+03:00",
+      "home": "V-Lazio",
+      "away": "V-Roma",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029031,
+      "daily_id": 241,
+      "status": 5,
+      "event_time": "2026-03-12T20:15:00+03:00",
+      "home": "V-Newcastle",
+      "away": "V-Tottenham",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029030,
+      "daily_id": 240,
+      "status": 5,
+      "event_time": "2026-03-12T20:10:00+03:00",
+      "home": "V-B.Munich",
+      "away": "V-Wolfsburg",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 5,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 2
+      }
+    },
+    {
+      "id": 1029029,
+      "daily_id": 239,
+      "status": 5,
+      "event_time": "2026-03-12T20:05:00+03:00",
+      "home": "V-Monaco",
+      "away": "V-Lyon",
+      "league": "France",
+      "result_ft": {
+        "home": 4,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 3,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029028,
+      "daily_id": 238,
+      "status": 5,
+      "event_time": "2026-03-12T20:00:00+03:00",
+      "home": "V-Benfica",
+      "away": "V-Sporting",
+      "league": "Portugal",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029027,
+      "daily_id": 237,
+      "status": 5,
+      "event_time": "2026-03-12T19:55:00+03:00",
+      "home": "V-Newcastle",
+      "away": "V-Arsenal",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 2
+      }
+    },
+    {
+      "id": 1029026,
+      "daily_id": 236,
+      "status": 5,
+      "event_time": "2026-03-12T19:50:00+03:00",
+      "home": "V-Lyon",
+      "away": "V-Marseille",
+      "league": "France",
+      "result_ft": {
+        "home": 4,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029025,
+      "daily_id": 235,
+      "status": 5,
+      "event_time": "2026-03-12T19:45:00+03:00",
+      "home": "V-Atl.Madrid",
+      "away": "V-Real.M",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029024,
+      "daily_id": 234,
+      "status": 5,
+      "event_time": "2026-03-12T19:40:00+03:00",
+      "home": "V-Juventus",
+      "away": "V-Roma",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029023,
+      "daily_id": 233,
+      "status": 5,
+      "event_time": "2026-03-12T19:35:00+03:00",
+      "home": "V-Newcastle",
+      "away": "V-Man.United",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029022,
+      "daily_id": 232,
+      "status": 5,
+      "event_time": "2026-03-12T19:30:00+03:00",
+      "home": "V-Leverkusen",
+      "away": "V-Dortmund",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 2
+      }
+    },
+    {
+      "id": 1029021,
+      "daily_id": 231,
+      "status": 5,
+      "event_time": "2026-03-12T19:25:00+03:00",
+      "home": "V-Roma",
+      "away": "V-Milan",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029020,
+      "daily_id": 230,
+      "status": 5,
+      "event_time": "2026-03-12T19:20:00+03:00",
+      "home": "V-Barcelona",
+      "away": "V-Real.M",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029019,
+      "daily_id": 229,
+      "status": 5,
+      "event_time": "2026-03-12T19:15:00+03:00",
+      "home": "V-Tottenham",
+      "away": "V-Man.United",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029018,
+      "daily_id": 228,
+      "status": 5,
+      "event_time": "2026-03-12T19:10:00+03:00",
+      "home": "V-Napoli",
+      "away": "V-Roma",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029017,
+      "daily_id": 227,
+      "status": 5,
+      "event_time": "2026-03-12T19:05:00+03:00",
+      "home": "V-Monaco",
+      "away": "V-Marseille",
+      "league": "France",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029016,
+      "daily_id": 226,
+      "status": 5,
+      "event_time": "2026-03-12T19:00:00+03:00",
+      "home": "V-Newcastle",
+      "away": "V-Man.City",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029015,
+      "daily_id": 225,
+      "status": 5,
+      "event_time": "2026-03-12T18:55:00+03:00",
+      "home": "V-Milan",
+      "away": "V-Roma",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 3,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 3,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029014,
+      "daily_id": 224,
+      "status": 5,
+      "event_time": "2026-03-12T18:50:00+03:00",
+      "home": "V-Schalke",
+      "away": "V-Wolfsburg",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029013,
+      "daily_id": 223,
+      "status": 5,
+      "event_time": "2026-03-12T18:45:00+03:00",
+      "home": "V-Tottenham",
+      "away": "V-Chelsea",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029012,
+      "daily_id": 222,
+      "status": 5,
+      "event_time": "2026-03-12T18:40:00+03:00",
+      "home": "V-Inter",
+      "away": "V-Napoli",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029011,
+      "daily_id": 221,
+      "status": 5,
+      "event_time": "2026-03-12T18:35:00+03:00",
+      "home": "V-Villarreal",
+      "away": "V-Valencia",
+      "league": "Primera",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029010,
+      "daily_id": 220,
+      "status": 5,
+      "event_time": "2026-03-12T18:30:00+03:00",
+      "home": "V-Man.United",
+      "away": "V-Tottenham",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029009,
+      "daily_id": 219,
+      "status": 5,
+      "event_time": "2026-03-12T18:25:00+03:00",
+      "home": "V-Dortmund",
+      "away": "V-Schalke",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 4,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029008,
+      "daily_id": 218,
+      "status": 5,
+      "event_time": "2026-03-12T18:20:00+03:00",
+      "home": "V-Sevilla",
+      "away": "V-Valencia",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029007,
+      "daily_id": 217,
+      "status": 5,
+      "event_time": "2026-03-12T18:15:00+03:00",
+      "home": "V-Liverpool",
+      "away": "V-Man.City",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029006,
+      "daily_id": 216,
+      "status": 5,
+      "event_time": "2026-03-12T18:10:00+03:00",
+      "home": "V-Lyon",
+      "away": "V-Monaco",
+      "league": "France",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029005,
+      "daily_id": 215,
+      "status": 5,
+      "event_time": "2026-03-12T18:05:00+03:00",
+      "home": "V-Atl.Madrid",
+      "away": "V-Barcelona",
+      "league": "Primera",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029004,
+      "daily_id": 214,
+      "status": 5,
+      "event_time": "2026-03-12T18:00:00+03:00",
+      "home": "V-Everton",
+      "away": "V-Man.City",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029003,
+      "daily_id": 213,
+      "status": 5,
+      "event_time": "2026-03-12T17:55:00+03:00",
+      "home": "V-Roma",
+      "away": "V-Lazio",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 3,
+        "away": 4
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 2
+      }
+    },
+    {
+      "id": 1029002,
+      "daily_id": 212,
+      "status": 5,
+      "event_time": "2026-03-12T17:50:00+03:00",
+      "home": "V-Wolfsburg",
+      "away": "V-Dortmund",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1029001,
+      "daily_id": 211,
+      "status": 5,
+      "event_time": "2026-03-12T17:45:00+03:00",
+      "home": "V-Marseille",
+      "away": "V-Monaco",
+      "league": "France",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1029000,
+      "daily_id": 210,
+      "status": 5,
+      "event_time": "2026-03-12T17:40:00+03:00",
+      "home": "V-Man.City",
+      "away": "V-Everton",
+      "league": "Premier",
+      "result_ft": {
+        "home": 5,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 3,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028999,
+      "daily_id": 209,
+      "status": 5,
+      "event_time": "2026-03-12T17:35:00+03:00",
+      "home": "V-Lazio",
+      "away": "V-Juventus",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 0,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028998,
+      "daily_id": 208,
+      "status": 5,
+      "event_time": "2026-03-12T17:30:00+03:00",
+      "home": "V-Sevilla",
+      "away": "V-Atl.Madrid",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028997,
+      "daily_id": 207,
+      "status": 5,
+      "event_time": "2026-03-12T17:25:00+03:00",
+      "home": "V-Lyon",
+      "away": "V-PSG",
+      "league": "France",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028996,
+      "daily_id": 206,
+      "status": 5,
+      "event_time": "2026-03-12T17:20:00+03:00",
+      "home": "V-Man.City",
+      "away": "V-Tottenham",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028995,
+      "daily_id": 205,
+      "status": 5,
+      "event_time": "2026-03-12T17:15:00+03:00",
+      "home": "V-Juventus",
+      "away": "V-Napoli",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028994,
+      "daily_id": 204,
+      "status": 5,
+      "event_time": "2026-03-12T17:10:00+03:00",
+      "home": "V-Dortmund",
+      "away": "V-Leverkusen",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 0,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 3
+      }
+    },
+    {
+      "id": 1028993,
+      "daily_id": 203,
+      "status": 5,
+      "event_time": "2026-03-12T17:05:00+03:00",
+      "home": "V-Everton",
+      "away": "V-Tottenham",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028992,
+      "daily_id": 202,
+      "status": 5,
+      "event_time": "2026-03-12T17:00:00+03:00",
+      "home": "V-PSG",
+      "away": "V-Monaco",
+      "league": "France",
+      "result_ft": {
+        "home": 3,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028991,
+      "daily_id": 201,
+      "status": 5,
+      "event_time": "2026-03-12T16:55:00+03:00",
+      "home": "V-B.Munich",
+      "away": "V-Wolfsburg",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 3,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028990,
+      "daily_id": 200,
+      "status": 5,
+      "event_time": "2026-03-12T16:50:00+03:00",
+      "home": "V-Villarreal",
+      "away": "V-Real.M",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028989,
+      "daily_id": 199,
+      "status": 5,
+      "event_time": "2026-03-12T16:45:00+03:00",
+      "home": "V-Inter",
+      "away": "V-Lazio",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028988,
+      "daily_id": 198,
+      "status": 5,
+      "event_time": "2026-03-12T16:40:00+03:00",
+      "home": "V-Arsenal",
+      "away": "V-Chelsea",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028987,
+      "daily_id": 197,
+      "status": 5,
+      "event_time": "2026-03-12T16:35:00+03:00",
+      "home": "V-Real.M",
+      "away": "V-Villarreal",
+      "league": "Primera",
+      "result_ft": {
+        "home": 3,
+        "away": 5
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 2
+      }
+    },
+    {
+      "id": 1028986,
+      "daily_id": 196,
+      "status": 5,
+      "event_time": "2026-03-12T16:30:00+03:00",
+      "home": "V-Schalke",
+      "away": "V-Leverkusen",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 0,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028985,
+      "daily_id": 195,
+      "status": 5,
+      "event_time": "2026-03-12T16:25:00+03:00",
+      "home": "V-Newcastle",
+      "away": "V-Arsenal",
+      "league": "Premier",
+      "result_ft": {
+        "home": 4,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 2
+      }
+    },
+    {
+      "id": 1028984,
+      "daily_id": 194,
+      "status": 5,
+      "event_time": "2026-03-12T16:20:00+03:00",
+      "home": "V-Benfica",
+      "away": "V-Sporting",
+      "league": "Portugal",
+      "result_ft": {
+        "home": 3,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028983,
+      "daily_id": 193,
+      "status": 5,
+      "event_time": "2026-03-12T16:15:00+03:00",
+      "home": "V-Lyon",
+      "away": "V-Marseille",
+      "league": "France",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028982,
+      "daily_id": 192,
+      "status": 5,
+      "event_time": "2026-03-12T16:10:00+03:00",
+      "home": "V-Napoli",
+      "away": "V-Lazio",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 2
+      }
+    },
+    {
+      "id": 1028981,
+      "daily_id": 191,
+      "status": 5,
+      "event_time": "2026-03-12T16:05:00+03:00",
+      "home": "V-Sevilla",
+      "away": "V-Barcelona",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028980,
+      "daily_id": 190,
+      "status": 5,
+      "event_time": "2026-03-12T16:00:00+03:00",
+      "home": "V-Everton",
+      "away": "V-Chelsea",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028979,
+      "daily_id": 189,
+      "status": 5,
+      "event_time": "2026-03-12T15:55:00+03:00",
+      "home": "V-Schalke",
+      "away": "V-B.Munich",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028978,
+      "daily_id": 188,
+      "status": 5,
+      "event_time": "2026-03-12T15:50:00+03:00",
+      "home": "V-Juventus",
+      "away": "V-Milan",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028977,
+      "daily_id": 187,
+      "status": 5,
+      "event_time": "2026-03-12T15:45:00+03:00",
+      "home": "V-Valencia",
+      "away": "V-Sevilla",
+      "league": "Primera",
+      "result_ft": {
+        "home": 3,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 2
+      }
+    },
+    {
+      "id": 1028976,
+      "daily_id": 186,
+      "status": 5,
+      "event_time": "2026-03-12T15:40:00+03:00",
+      "home": "V-Liverpool",
+      "away": "V-Everton",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028975,
+      "daily_id": 185,
+      "status": 5,
+      "event_time": "2026-03-12T15:35:00+03:00",
+      "home": "V-B.Munich",
+      "away": "V-Schalke",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028974,
+      "daily_id": 184,
+      "status": 5,
+      "event_time": "2026-03-12T15:30:00+03:00",
+      "home": "V-Inter",
+      "away": "V-Milan",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028973,
+      "daily_id": 183,
+      "status": 5,
+      "event_time": "2026-03-12T15:25:00+03:00",
+      "home": "V-Man.United",
+      "away": "V-Arsenal",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028972,
+      "daily_id": 182,
+      "status": 5,
+      "event_time": "2026-03-12T15:20:00+03:00",
+      "home": "V-Monaco",
+      "away": "V-Marseille",
+      "league": "France",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028971,
+      "daily_id": 181,
+      "status": 5,
+      "event_time": "2026-03-12T15:15:00+03:00",
+      "home": "V-Lazio",
+      "away": "V-Inter",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 0,
+        "away": 5
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 3
+      }
+    },
+    {
+      "id": 1028970,
+      "daily_id": 180,
+      "status": 5,
+      "event_time": "2026-03-12T15:10:00+03:00",
+      "home": "V-Wolfsburg",
+      "away": "V-Schalke",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028969,
+      "daily_id": 179,
+      "status": 5,
+      "event_time": "2026-03-12T15:05:00+03:00",
+      "home": "V-Everton",
+      "away": "V-Man.United",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028968,
+      "daily_id": 178,
+      "status": 5,
+      "event_time": "2026-03-12T15:00:00+03:00",
+      "home": "V-Valencia",
+      "away": "V-Real.M",
+      "league": "Primera",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028967,
+      "daily_id": 177,
+      "status": 5,
+      "event_time": "2026-03-12T14:55:00+03:00",
+      "home": "V-Dortmund",
+      "away": "V-B.Munich",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028966,
+      "daily_id": 176,
+      "status": 5,
+      "event_time": "2026-03-12T14:50:00+03:00",
+      "home": "V-Roma",
+      "away": "V-Milan",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028965,
+      "daily_id": 175,
+      "status": 5,
+      "event_time": "2026-03-12T14:45:00+03:00",
+      "home": "V-Porto",
+      "away": "V-Sporting",
+      "league": "Portugal",
+      "result_ft": {
+        "home": 4,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028964,
+      "daily_id": 174,
+      "status": 5,
+      "event_time": "2026-03-12T14:40:00+03:00",
+      "home": "V-Real.M",
+      "away": "V-Atl.Madrid",
+      "league": "Primera",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028963,
+      "daily_id": 173,
+      "status": 5,
+      "event_time": "2026-03-12T14:35:00+03:00",
+      "home": "V-Chelsea",
+      "away": "V-Newcastle",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028962,
+      "daily_id": 172,
+      "status": 5,
+      "event_time": "2026-03-12T14:30:00+03:00",
+      "home": "V-Schalke",
+      "away": "V-Wolfsburg",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 3,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028961,
+      "daily_id": 171,
+      "status": 5,
+      "event_time": "2026-03-12T14:25:00+03:00",
+      "home": "V-Sporting",
+      "away": "V-Porto",
+      "league": "Portugal",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028960,
+      "daily_id": 170,
+      "status": 5,
+      "event_time": "2026-03-12T14:20:00+03:00",
+      "home": "V-Tottenham",
+      "away": "V-Arsenal",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028959,
+      "daily_id": 169,
+      "status": 5,
+      "event_time": "2026-03-12T14:15:00+03:00",
+      "home": "V-PSG",
+      "away": "V-Monaco",
+      "league": "France",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028958,
+      "daily_id": 168,
+      "status": 5,
+      "event_time": "2026-03-12T14:10:00+03:00",
+      "home": "V-Leverkusen",
+      "away": "V-Dortmund",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028957,
+      "daily_id": 167,
+      "status": 5,
+      "event_time": "2026-03-12T14:05:00+03:00",
+      "home": "V-Porto",
+      "away": "V-Benfica",
+      "league": "Portugal",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028956,
+      "daily_id": 166,
+      "status": 5,
+      "event_time": "2026-03-12T14:00:00+03:00",
+      "home": "V-Inter",
+      "away": "V-Lazio",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028955,
+      "daily_id": 165,
+      "status": 5,
+      "event_time": "2026-03-12T13:55:00+03:00",
+      "home": "V-Schalke",
+      "away": "V-Dortmund",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028954,
+      "daily_id": 164,
+      "status": 5,
+      "event_time": "2026-03-12T13:50:00+03:00",
+      "home": "V-Sevilla",
+      "away": "V-Villarreal",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 3
+      }
+    },
+    {
+      "id": 1028953,
+      "daily_id": 163,
+      "status": 5,
+      "event_time": "2026-03-12T13:45:00+03:00",
+      "home": "V-Juventus",
+      "away": "V-Roma",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028952,
+      "daily_id": 162,
+      "status": 5,
+      "event_time": "2026-03-12T13:40:00+03:00",
+      "home": "V-Chelsea",
+      "away": "V-Man.City",
+      "league": "Premier",
+      "result_ft": {
+        "home": 4,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 2
+      }
+    },
+    {
+      "id": 1028951,
+      "daily_id": 161,
+      "status": 5,
+      "event_time": "2026-03-12T13:35:00+03:00",
+      "home": "V-Real.M",
+      "away": "V-Sevilla",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028950,
+      "daily_id": 160,
+      "status": 5,
+      "event_time": "2026-03-12T13:30:00+03:00",
+      "home": "V-Roma",
+      "away": "V-Juventus",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028949,
+      "daily_id": 159,
+      "status": 5,
+      "event_time": "2026-03-12T13:25:00+03:00",
+      "home": "V-Wolfsburg",
+      "away": "V-B.Munich",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028948,
+      "daily_id": 158,
+      "status": 5,
+      "event_time": "2026-03-12T13:20:00+03:00",
+      "home": "V-Lyon",
+      "away": "V-Marseille",
+      "league": "France",
+      "result_ft": {
+        "home": 4,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028947,
+      "daily_id": 157,
+      "status": 5,
+      "event_time": "2026-03-12T13:15:00+03:00",
+      "home": "V-Ajax",
+      "away": "V-PSV",
+      "league": "Holland",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 2
+      }
+    },
+    {
+      "id": 1028946,
+      "daily_id": 156,
+      "status": 5,
+      "event_time": "2026-03-12T13:10:00+03:00",
+      "home": "V-Chelsea",
+      "away": "V-Arsenal",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 2
+      }
+    },
+    {
+      "id": 1028945,
+      "daily_id": 155,
+      "status": 5,
+      "event_time": "2026-03-12T13:05:00+03:00",
+      "home": "V-Valencia",
+      "away": "V-Sevilla",
+      "league": "Primera",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028944,
+      "daily_id": 154,
+      "status": 5,
+      "event_time": "2026-03-12T13:00:00+03:00",
+      "home": "V-Leverkusen",
+      "away": "V-Wolfsburg",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028943,
+      "daily_id": 153,
+      "status": 5,
+      "event_time": "2026-03-12T12:55:00+03:00",
+      "home": "V-Milan",
+      "away": "V-Napoli",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028942,
+      "daily_id": 152,
+      "status": 5,
+      "event_time": "2026-03-12T12:50:00+03:00",
+      "home": "V-Arsenal",
+      "away": "V-Man.City",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028941,
+      "daily_id": 151,
+      "status": 5,
+      "event_time": "2026-03-12T12:45:00+03:00",
+      "home": "V-PSV",
+      "away": "V-Ajax",
+      "league": "Holland",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028940,
+      "daily_id": 150,
+      "status": 5,
+      "event_time": "2026-03-12T12:40:00+03:00",
+      "home": "V-Dortmund",
+      "away": "V-Schalke",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 4,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028939,
+      "daily_id": 149,
+      "status": 5,
+      "event_time": "2026-03-12T12:35:00+03:00",
+      "home": "V-Man.City",
+      "away": "V-Man.United",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028938,
+      "daily_id": 148,
+      "status": 5,
+      "event_time": "2026-03-12T12:30:00+03:00",
+      "home": "V-Lazio",
+      "away": "V-Inter",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 2
+      }
+    },
+    {
+      "id": 1028937,
+      "daily_id": 147,
+      "status": 5,
+      "event_time": "2026-03-12T12:25:00+03:00",
+      "home": "V-Valencia",
+      "away": "V-Barcelona",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028936,
+      "daily_id": 146,
+      "status": 5,
+      "event_time": "2026-03-12T12:20:00+03:00",
+      "home": "V-Newcastle",
+      "away": "V-Tottenham",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028935,
+      "daily_id": 145,
+      "status": 5,
+      "event_time": "2026-03-12T12:15:00+03:00",
+      "home": "V-Lyon",
+      "away": "V-PSG",
+      "league": "France",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028934,
+      "daily_id": 144,
+      "status": 5,
+      "event_time": "2026-03-12T12:10:00+03:00",
+      "home": "V-Valencia",
+      "away": "V-Villarreal",
+      "league": "Primera",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028933,
+      "daily_id": 143,
+      "status": 5,
+      "event_time": "2026-03-12T12:05:00+03:00",
+      "home": "V-Man.City",
+      "away": "V-Everton",
+      "league": "Premier",
+      "result_ft": {
+        "home": 3,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028932,
+      "daily_id": 142,
+      "status": 5,
+      "event_time": "2026-03-12T12:00:00+03:00",
+      "home": "V-Roma",
+      "away": "V-Napoli",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028931,
+      "daily_id": 141,
+      "status": 5,
+      "event_time": "2026-03-12T11:55:00+03:00",
+      "home": "V-Porto",
+      "away": "V-Sporting",
+      "league": "Portugal",
+      "result_ft": {
+        "home": 3,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028930,
+      "daily_id": 140,
+      "status": 5,
+      "event_time": "2026-03-12T11:50:00+03:00",
+      "home": "V-B.Munich",
+      "away": "V-Wolfsburg",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028929,
+      "daily_id": 139,
+      "status": 5,
+      "event_time": "2026-03-12T11:45:00+03:00",
+      "home": "V-Atl.Madrid",
+      "away": "V-Sevilla",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028928,
+      "daily_id": 138,
+      "status": 5,
+      "event_time": "2026-03-12T11:40:00+03:00",
+      "home": "V-Everton",
+      "away": "V-Arsenal",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028927,
+      "daily_id": 137,
+      "status": 5,
+      "event_time": "2026-03-12T11:35:00+03:00",
+      "home": "V-Schalke",
+      "away": "V-Leverkusen",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028926,
+      "daily_id": 136,
+      "status": 5,
+      "event_time": "2026-03-12T11:30:00+03:00",
+      "home": "V-PSG",
+      "away": "V-Marseille",
+      "league": "France",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028925,
+      "daily_id": 135,
+      "status": 5,
+      "event_time": "2026-03-12T11:25:00+03:00",
+      "home": "V-Villarreal",
+      "away": "V-Real.M",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028924,
+      "daily_id": 134,
+      "status": 5,
+      "event_time": "2026-03-12T11:20:00+03:00",
+      "home": "V-Newcastle",
+      "away": "V-Chelsea",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028923,
+      "daily_id": 133,
+      "status": 5,
+      "event_time": "2026-03-12T11:15:00+03:00",
+      "home": "V-Milan",
+      "away": "V-Inter",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028922,
+      "daily_id": 132,
+      "status": 5,
+      "event_time": "2026-03-12T11:10:00+03:00",
+      "home": "V-Real.M",
+      "away": "V-Valencia",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028921,
+      "daily_id": 131,
+      "status": 5,
+      "event_time": "2026-03-12T11:05:00+03:00",
+      "home": "V-Liverpool",
+      "away": "V-Newcastle",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028920,
+      "daily_id": 130,
+      "status": 5,
+      "event_time": "2026-03-12T11:00:00+03:00",
+      "home": "V-Leverkusen",
+      "away": "V-Dortmund",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028919,
+      "daily_id": 129,
+      "status": 5,
+      "event_time": "2026-03-12T10:55:00+03:00",
+      "home": "V-Atl.Madrid",
+      "away": "V-Barcelona",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028918,
+      "daily_id": 128,
+      "status": 5,
+      "event_time": "2026-03-12T10:50:00+03:00",
+      "home": "V-Lyon",
+      "away": "V-Monaco",
+      "league": "France",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028917,
+      "daily_id": 127,
+      "status": 5,
+      "event_time": "2026-03-12T10:45:00+03:00",
+      "home": "V-Roma",
+      "away": "V-Inter",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028916,
+      "daily_id": 126,
+      "status": 5,
+      "event_time": "2026-03-12T10:40:00+03:00",
+      "home": "V-Barcelona",
+      "away": "V-Atl.Madrid",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028915,
+      "daily_id": 125,
+      "status": 5,
+      "event_time": "2026-03-12T10:35:00+03:00",
+      "home": "V-Schalke",
+      "away": "V-B.Munich",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028914,
+      "daily_id": 124,
+      "status": 5,
+      "event_time": "2026-03-12T10:30:00+03:00",
+      "home": "V-Everton",
+      "away": "V-Chelsea",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028913,
+      "daily_id": 123,
+      "status": 5,
+      "event_time": "2026-03-12T10:25:00+03:00",
+      "home": "V-Barcelona",
+      "away": "V-Real.M",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028912,
+      "daily_id": 122,
+      "status": 5,
+      "event_time": "2026-03-12T10:20:00+03:00",
+      "home": "V-Wolfsburg",
+      "away": "V-B.Munich",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028911,
+      "daily_id": 121,
+      "status": 5,
+      "event_time": "2026-03-12T10:15:00+03:00",
+      "home": "V-Liverpool",
+      "away": "V-Chelsea",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028910,
+      "daily_id": 120,
+      "status": 5,
+      "event_time": "2026-03-12T10:10:00+03:00",
+      "home": "V-Napoli",
+      "away": "V-Lazio",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 3,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028909,
+      "daily_id": 119,
+      "status": 5,
+      "event_time": "2026-03-12T10:05:00+03:00",
+      "home": "V-Barcelona",
+      "away": "V-Valencia",
+      "league": "Primera",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028908,
+      "daily_id": 118,
+      "status": 5,
+      "event_time": "2026-03-12T10:00:00+03:00",
+      "home": "V-Liverpool",
+      "away": "V-Man.United",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028907,
+      "daily_id": 117,
+      "status": 5,
+      "event_time": "2026-03-12T09:55:00+03:00",
+      "home": "V-Milan",
+      "away": "V-Roma",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028906,
+      "daily_id": 116,
+      "status": 5,
+      "event_time": "2026-03-12T09:50:00+03:00",
+      "home": "V-Lyon",
+      "away": "V-Marseille",
+      "league": "France",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028905,
+      "daily_id": 115,
+      "status": 5,
+      "event_time": "2026-03-12T09:45:00+03:00",
+      "home": "V-Man.United",
+      "away": "V-Everton",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028904,
+      "daily_id": 114,
+      "status": 5,
+      "event_time": "2026-03-12T09:40:00+03:00",
+      "home": "V-Juventus",
+      "away": "V-Inter",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028903,
+      "daily_id": 113,
+      "status": 5,
+      "event_time": "2026-03-12T09:35:00+03:00",
+      "home": "V-Valencia",
+      "away": "V-Real.M",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 4
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028902,
+      "daily_id": 112,
+      "status": 5,
+      "event_time": "2026-03-12T09:30:00+03:00",
+      "home": "V-Man.City",
+      "away": "V-Man.United",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 5
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 3
+      }
+    },
+    {
+      "id": 1028901,
+      "daily_id": 111,
+      "status": 5,
+      "event_time": "2026-03-12T09:25:00+03:00",
+      "home": "V-Inter",
+      "away": "V-Lazio",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028900,
+      "daily_id": 110,
+      "status": 5,
+      "event_time": "2026-03-12T09:20:00+03:00",
+      "home": "V-Villarreal",
+      "away": "V-Sevilla",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028899,
+      "daily_id": 109,
+      "status": 5,
+      "event_time": "2026-03-12T09:15:00+03:00",
+      "home": "V-Newcastle",
+      "away": "V-Man.City",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028898,
+      "daily_id": 108,
+      "status": 5,
+      "event_time": "2026-03-12T09:10:00+03:00",
+      "home": "V-Juventus",
+      "away": "V-Milan",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028897,
+      "daily_id": 107,
+      "status": 5,
+      "event_time": "2026-03-12T09:05:00+03:00",
+      "home": "V-Monaco",
+      "away": "V-PSG",
+      "league": "France",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028896,
+      "daily_id": 106,
+      "status": 5,
+      "event_time": "2026-03-12T09:00:00+03:00",
+      "home": "V-Everton",
+      "away": "V-Newcastle",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028895,
+      "daily_id": 105,
+      "status": 5,
+      "event_time": "2026-03-12T08:55:00+03:00",
+      "home": "V-B.Munich",
+      "away": "V-Wolfsburg",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028894,
+      "daily_id": 104,
+      "status": 5,
+      "event_time": "2026-03-12T08:50:00+03:00",
+      "home": "V-Napoli",
+      "away": "V-Roma",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028893,
+      "daily_id": 103,
+      "status": 5,
+      "event_time": "2026-03-12T08:45:00+03:00",
+      "home": "V-Benfica",
+      "away": "V-Sporting",
+      "league": "Portugal",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028892,
+      "daily_id": 102,
+      "status": 5,
+      "event_time": "2026-03-12T08:40:00+03:00",
+      "home": "V-Newcastle",
+      "away": "V-Arsenal",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028891,
+      "daily_id": 101,
+      "status": 5,
+      "event_time": "2026-03-12T08:35:00+03:00",
+      "home": "V-Juventus",
+      "away": "V-Lazio",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028890,
+      "daily_id": 100,
+      "status": 5,
+      "event_time": "2026-03-12T08:30:00+03:00",
+      "home": "V-Sevilla",
+      "away": "V-Villarreal",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028889,
+      "daily_id": 99,
+      "status": 5,
+      "event_time": "2026-03-12T08:25:00+03:00",
+      "home": "V-B.Munich",
+      "away": "V-Schalke",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 0,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028888,
+      "daily_id": 98,
+      "status": 5,
+      "event_time": "2026-03-12T08:20:00+03:00",
+      "home": "V-Man.City",
+      "away": "V-Liverpool",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028887,
+      "daily_id": 97,
+      "status": 5,
+      "event_time": "2026-03-12T08:15:00+03:00",
+      "home": "V-Valencia",
+      "away": "V-Villarreal",
+      "league": "Primera",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028886,
+      "daily_id": 96,
+      "status": 5,
+      "event_time": "2026-03-12T08:10:00+03:00",
+      "home": "V-Milan",
+      "away": "V-Napoli",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028885,
+      "daily_id": 95,
+      "status": 5,
+      "event_time": "2026-03-12T08:05:00+03:00",
+      "home": "V-Tottenham",
+      "away": "V-Chelsea",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028884,
+      "daily_id": 94,
+      "status": 5,
+      "event_time": "2026-03-12T08:00:00+03:00",
+      "home": "V-Wolfsburg",
+      "away": "V-Schalke",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 0,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028883,
+      "daily_id": 93,
+      "status": 5,
+      "event_time": "2026-03-12T07:55:00+03:00",
+      "home": "V-Napoli",
+      "away": "V-Milan",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 0,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028882,
+      "daily_id": 92,
+      "status": 5,
+      "event_time": "2026-03-12T07:50:00+03:00",
+      "home": "V-Real.M",
+      "away": "V-Barcelona",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028881,
+      "daily_id": 91,
+      "status": 5,
+      "event_time": "2026-03-12T07:45:00+03:00",
+      "home": "V-PSG",
+      "away": "V-Lyon",
+      "league": "France",
+      "result_ft": {
+        "home": 2,
+        "away": 4
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028880,
+      "daily_id": 90,
+      "status": 5,
+      "event_time": "2026-03-12T07:40:00+03:00",
+      "home": "V-Napoli",
+      "away": "V-Inter",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028879,
+      "daily_id": 89,
+      "status": 5,
+      "event_time": "2026-03-12T07:35:00+03:00",
+      "home": "V-Sporting",
+      "away": "V-Benfica",
+      "league": "Portugal",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028878,
+      "daily_id": 88,
+      "status": 5,
+      "event_time": "2026-03-12T07:30:00+03:00",
+      "home": "V-Sevilla",
+      "away": "V-Barcelona",
+      "league": "Primera",
+      "result_ft": {
+        "home": 3,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 2
+      }
+    },
+    {
+      "id": 1028877,
+      "daily_id": 87,
+      "status": 5,
+      "event_time": "2026-03-12T07:25:00+03:00",
+      "home": "V-Tottenham",
+      "away": "V-Everton",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028876,
+      "daily_id": 86,
+      "status": 5,
+      "event_time": "2026-03-12T07:20:00+03:00",
+      "home": "V-Schalke",
+      "away": "V-Dortmund",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028875,
+      "daily_id": 85,
+      "status": 5,
+      "event_time": "2026-03-12T07:15:00+03:00",
+      "home": "V-Sporting",
+      "away": "V-Porto",
+      "league": "Portugal",
+      "result_ft": {
+        "home": 3,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028874,
+      "daily_id": 84,
+      "status": 5,
+      "event_time": "2026-03-12T07:10:00+03:00",
+      "home": "V-Everton",
+      "away": "V-Liverpool",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028873,
+      "daily_id": 83,
+      "status": 5,
+      "event_time": "2026-03-12T07:05:00+03:00",
+      "home": "V-Inter",
+      "away": "V-Juventus",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028872,
+      "daily_id": 82,
+      "status": 5,
+      "event_time": "2026-03-12T07:00:00+03:00",
+      "home": "V-Monaco",
+      "away": "V-Marseille",
+      "league": "France",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028871,
+      "daily_id": 81,
+      "status": 5,
+      "event_time": "2026-03-12T06:55:00+03:00",
+      "home": "V-Tottenham",
+      "away": "V-Man.United",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028870,
+      "daily_id": 80,
+      "status": 5,
+      "event_time": "2026-03-12T06:50:00+03:00",
+      "home": "V-Atl.Madrid",
+      "away": "V-Sevilla",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028869,
+      "daily_id": 79,
+      "status": 5,
+      "event_time": "2026-03-12T06:45:00+03:00",
+      "home": "V-Lyon",
+      "away": "V-PSG",
+      "league": "France",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028868,
+      "daily_id": 78,
+      "status": 5,
+      "event_time": "2026-03-12T06:40:00+03:00",
+      "home": "V-Man.City",
+      "away": "V-Everton",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028867,
+      "daily_id": 77,
+      "status": 5,
+      "event_time": "2026-03-12T06:35:00+03:00",
+      "home": "V-Villarreal",
+      "away": "V-Barcelona",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028866,
+      "daily_id": 76,
+      "status": 5,
+      "event_time": "2026-03-12T06:30:00+03:00",
+      "home": "V-Marseille",
+      "away": "V-Monaco",
+      "league": "France",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028865,
+      "daily_id": 75,
+      "status": 5,
+      "event_time": "2026-03-12T06:25:00+03:00",
+      "home": "V-Everton",
+      "away": "V-Chelsea",
+      "league": "Premier",
+      "result_ft": {
+        "home": 3,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 2
+      }
+    },
+    {
+      "id": 1028864,
+      "daily_id": 74,
+      "status": 5,
+      "event_time": "2026-03-12T06:20:00+03:00",
+      "home": "V-Leverkusen",
+      "away": "V-Schalke",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028863,
+      "daily_id": 73,
+      "status": 5,
+      "event_time": "2026-03-12T06:15:00+03:00",
+      "home": "V-Roma",
+      "away": "V-Inter",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 0,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028862,
+      "daily_id": 72,
+      "status": 5,
+      "event_time": "2026-03-12T06:10:00+03:00",
+      "home": "V-Tottenham",
+      "away": "V-Liverpool",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028861,
+      "daily_id": 71,
+      "status": 5,
+      "event_time": "2026-03-12T06:05:00+03:00",
+      "home": "V-Barcelona",
+      "away": "V-Villarreal",
+      "league": "Primera",
+      "result_ft": {
+        "home": 3,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028860,
+      "daily_id": 70,
+      "status": 5,
+      "event_time": "2026-03-12T06:00:00+03:00",
+      "home": "V-Lazio",
+      "away": "V-Juventus",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028859,
+      "daily_id": 69,
+      "status": 5,
+      "event_time": "2026-03-12T05:55:00+03:00",
+      "home": "V-Everton",
+      "away": "V-Newcastle",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028858,
+      "daily_id": 68,
+      "status": 5,
+      "event_time": "2026-03-12T05:50:00+03:00",
+      "home": "V-Lyon",
+      "away": "V-Monaco",
+      "league": "France",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 2
+      }
+    },
+    {
+      "id": 1028857,
+      "daily_id": 67,
+      "status": 5,
+      "event_time": "2026-03-12T05:45:00+03:00",
+      "home": "V-Leverkusen",
+      "away": "V-Dortmund",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028856,
+      "daily_id": 66,
+      "status": 5,
+      "event_time": "2026-03-12T05:40:00+03:00",
+      "home": "V-Man.United",
+      "away": "V-Man.City",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028855,
+      "daily_id": 65,
+      "status": 5,
+      "event_time": "2026-03-12T05:35:00+03:00",
+      "home": "V-Juventus",
+      "away": "V-Roma",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 4,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 2
+      }
+    },
+    {
+      "id": 1028854,
+      "daily_id": 64,
+      "status": 5,
+      "event_time": "2026-03-12T05:30:00+03:00",
+      "home": "V-Dortmund",
+      "away": "V-B.Munich",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028853,
+      "daily_id": 63,
+      "status": 5,
+      "event_time": "2026-03-12T05:25:00+03:00",
+      "home": "V-Man.United",
+      "away": "V-Arsenal",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028852,
+      "daily_id": 62,
+      "status": 5,
+      "event_time": "2026-03-12T05:20:00+03:00",
+      "home": "V-Villarreal",
+      "away": "V-Valencia",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 2
+      }
+    },
+    {
+      "id": 1028851,
+      "daily_id": 61,
+      "status": 5,
+      "event_time": "2026-03-12T05:15:00+03:00",
+      "home": "V-B.Munich",
+      "away": "V-Wolfsburg",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 3,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028850,
+      "daily_id": 60,
+      "status": 5,
+      "event_time": "2026-03-12T05:10:00+03:00",
+      "home": "V-Newcastle",
+      "away": "V-Chelsea",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028849,
+      "daily_id": 59,
+      "status": 5,
+      "event_time": "2026-03-12T05:05:00+03:00",
+      "home": "V-Sevilla",
+      "away": "V-Villarreal",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028848,
+      "daily_id": 58,
+      "status": 5,
+      "event_time": "2026-03-12T05:00:00+03:00",
+      "home": "V-PSV",
+      "away": "V-Ajax",
+      "league": "Holland",
+      "result_ft": {
+        "home": 2,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028847,
+      "daily_id": 57,
+      "status": 5,
+      "event_time": "2026-03-12T04:55:00+03:00",
+      "home": "V-Milan",
+      "away": "V-Lazio",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 5,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 2
+      }
+    },
+    {
+      "id": 1028846,
+      "daily_id": 56,
+      "status": 5,
+      "event_time": "2026-03-12T04:50:00+03:00",
+      "home": "V-PSG",
+      "away": "V-Lyon",
+      "league": "France",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028845,
+      "daily_id": 55,
+      "status": 5,
+      "event_time": "2026-03-12T04:45:00+03:00",
+      "home": "V-Everton",
+      "away": "V-Arsenal",
+      "league": "Premier",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028844,
+      "daily_id": 54,
+      "status": 5,
+      "event_time": "2026-03-12T04:40:00+03:00",
+      "home": "V-Lazio",
+      "away": "V-Napoli",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 0,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028843,
+      "daily_id": 53,
+      "status": 5,
+      "event_time": "2026-03-12T04:35:00+03:00",
+      "home": "V-Atl.Madrid",
+      "away": "V-Valencia",
+      "league": "Primera",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028842,
+      "daily_id": 52,
+      "status": 5,
+      "event_time": "2026-03-12T04:30:00+03:00",
+      "home": "V-Liverpool",
+      "away": "V-Everton",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028841,
+      "daily_id": 51,
+      "status": 5,
+      "event_time": "2026-03-12T04:25:00+03:00",
+      "home": "V-Milan",
+      "away": "V-Juventus",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 3,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028840,
+      "daily_id": 50,
+      "status": 5,
+      "event_time": "2026-03-12T04:20:00+03:00",
+      "home": "V-Real.M",
+      "away": "V-Villarreal",
+      "league": "Primera",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 1
+      }
+    },
+    {
+      "id": 1028839,
+      "daily_id": 49,
+      "status": 5,
+      "event_time": "2026-03-12T04:15:00+03:00",
+      "home": "V-Liverpool",
+      "away": "V-Tottenham",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028838,
+      "daily_id": 48,
+      "status": 5,
+      "event_time": "2026-03-12T04:10:00+03:00",
+      "home": "V-Inter",
+      "away": "V-Lazio",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028837,
+      "daily_id": 47,
+      "status": 5,
+      "event_time": "2026-03-12T04:05:00+03:00",
+      "home": "V-Villarreal",
+      "away": "V-Real.M",
+      "league": "Primera",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028836,
+      "daily_id": 46,
+      "status": 5,
+      "event_time": "2026-03-12T04:00:00+03:00",
+      "home": "V-Arsenal",
+      "away": "V-Man.United",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028835,
+      "daily_id": 45,
+      "status": 5,
+      "event_time": "2026-03-12T03:55:00+03:00",
+      "home": "V-Dortmund",
+      "away": "V-Wolfsburg",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028834,
+      "daily_id": 44,
+      "status": 5,
+      "event_time": "2026-03-12T03:50:00+03:00",
+      "home": "V-Lyon",
+      "away": "V-Marseille",
+      "league": "France",
+      "result_ft": {
+        "home": 0,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028833,
+      "daily_id": 43,
+      "status": 5,
+      "event_time": "2026-03-12T03:45:00+03:00",
+      "home": "V-Roma",
+      "away": "V-Napoli",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 0,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028832,
+      "daily_id": 42,
+      "status": 5,
+      "event_time": "2026-03-12T03:40:00+03:00",
+      "home": "V-Barcelona",
+      "away": "V-Real.M",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028831,
+      "daily_id": 41,
+      "status": 5,
+      "event_time": "2026-03-12T03:35:00+03:00",
+      "home": "V-Leverkusen",
+      "away": "V-B.Munich",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 1,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 2
+      }
+    },
+    {
+      "id": 1028830,
+      "daily_id": 40,
+      "status": 5,
+      "event_time": "2026-03-12T03:30:00+03:00",
+      "home": "V-Newcastle",
+      "away": "V-Man.City",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 2
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028829,
+      "daily_id": 39,
+      "status": 5,
+      "event_time": "2026-03-12T03:25:00+03:00",
+      "home": "V-Juventus",
+      "away": "V-Inter",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 2,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028828,
+      "daily_id": 38,
+      "status": 5,
+      "event_time": "2026-03-12T03:20:00+03:00",
+      "home": "V-Valencia",
+      "away": "V-Barcelona",
+      "league": "Primera",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028827,
+      "daily_id": 37,
+      "status": 5,
+      "event_time": "2026-03-12T03:15:00+03:00",
+      "home": "V-Tottenham",
+      "away": "V-Everton",
+      "league": "Premier",
+      "result_ft": {
+        "home": 2,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028826,
+      "daily_id": 36,
+      "status": 5,
+      "event_time": "2026-03-12T03:10:00+03:00",
+      "home": "V-Milan",
+      "away": "V-Roma",
+      "league": "Serie A",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028825,
+      "daily_id": 35,
+      "status": 5,
+      "event_time": "2026-03-12T03:05:00+03:00",
+      "home": "V-Atl.Madrid",
+      "away": "V-Real.M",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 0
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1028824,
+      "daily_id": 34,
+      "status": 5,
+      "event_time": "2026-03-12T03:00:00+03:00",
+      "home": "V-Tottenham",
+      "away": "V-Man.City",
+      "league": "Premier",
+      "result_ft": {
+        "home": 0,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 0,
+        "away": 2
+      }
+    },
+    {
+      "id": 1028823,
+      "daily_id": 33,
+      "status": 5,
+      "event_time": "2026-03-12T02:55:00+03:00",
+      "home": "V-B.Munich",
+      "away": "V-Schalke",
+      "league": "Bundesliga",
+      "result_ft": {
+        "home": 3,
+        "away": 3
+      },
+      "result_ht": {
+        "home": 2,
+        "away": 2
+      }
+    },
+    {
+      "id": 1028822,
+      "daily_id": 32,
+      "status": 5,
+      "event_time": "2026-03-12T02:50:00+03:00",
+      "home": "V-Barcelona",
+      "away": "V-Valencia",
+      "league": "Primera",
+      "result_ft": {
+        "home": 1,
+        "away": 1
+      },
+      "result_ht": {
+        "home": 1,
+        "away": 0
+      }
+    }
+  ]
+}

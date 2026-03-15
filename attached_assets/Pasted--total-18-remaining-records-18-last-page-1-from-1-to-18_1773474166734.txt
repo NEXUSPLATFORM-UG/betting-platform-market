@@ -1,0 +1,1287 @@
+{
+  "total": 18,
+  "remaining_records": 18,
+  "last_page": 1,
+  "from": 1,
+  "to": 18,
+  "data": [
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "359910290",
+            "odds": 2.07,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "359910291",
+            "odds": 4.2,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "359910292",
+            "odds": 3.05,
+            "active": 1,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "China Super League",
+      "sport_id": 1,
+      "game_id": 1929,
+      "name": "Shandong Taishan v Beijing Guoan",
+      "match_id": 13598965,
+      "date": "2026-03-14 10:30:00",
+      "tournament_id": 202,
+      "status": 1,
+      "market_name": "",
+      "country": "China",
+      "category_id": 146,
+      "home_team": "Shandong Taishan",
+      "away_team": "Beijing Guoan",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 13598965,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "FirstHalf",
+        "home_score": "0",
+        "away_score": "0",
+        "match_status": "FirstHalf",
+        "status_code": 1,
+        "event_time": "08:19",
+        "home_penalty_score": 0,
+        "away_penalty_score": 0,
+        "markets": 140
+      },
+      "weight": 99
+    },
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "359858920",
+            "odds": 2.27,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "359858921",
+            "odds": 3.8,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "359858922",
+            "odds": 2.9,
+            "active": 1,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "China Super League",
+      "sport_id": 1,
+      "game_id": 189,
+      "name": "Zhejiang Professional v Shanghai Shenhua",
+      "match_id": 13598966,
+      "date": "2026-03-14 10:30:00",
+      "tournament_id": 202,
+      "status": 1,
+      "market_name": "",
+      "country": "China",
+      "category_id": 146,
+      "home_team": "Zhejiang Professional",
+      "away_team": "Shanghai Shenhua",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 13598966,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "FirstHalf",
+        "home_score": "0",
+        "away_score": "0",
+        "match_status": "FirstHalf",
+        "status_code": 1,
+        "event_time": "08:34",
+        "home_penalty_score": 0,
+        "away_penalty_score": 0,
+        "markets": 119
+      },
+      "weight": 99
+    },
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "359837973",
+            "odds": 2.15,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "359837974",
+            "odds": 3.4,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "359837975",
+            "odds": 3.4,
+            "active": 1,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "Korea Republic K-League 1",
+      "sport_id": 1,
+      "game_id": 252,
+      "name": "Daejeon Citizen v Gimcheon Sangmu FC",
+      "match_id": 13460476,
+      "date": "2026-03-14 10:30:00",
+      "tournament_id": 203,
+      "status": 1,
+      "market_name": "",
+      "country": "Korea Rep",
+      "category_id": 152,
+      "home_team": "Daejeon Citizen",
+      "away_team": "Gimcheon Sangmu FC",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 13460476,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "FirstHalf",
+        "home_score": "0",
+        "away_score": "0",
+        "match_status": "FirstHalf",
+        "status_code": 1,
+        "event_time": "08:32",
+        "home_penalty_score": 0,
+        "away_penalty_score": 0,
+        "markets": 122
+      },
+      "weight": 73
+    },
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "361025514",
+            "odds": 50,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "361025515",
+            "odds": 16,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "361025516",
+            "odds": 1,
+            "active": 0,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "Australia National Premier League NSW",
+      "sport_id": 1,
+      "game_id": 764,
+      "name": "Sydney Olympic v St. George Saints",
+      "match_id": 13394848,
+      "date": "2026-03-14 09:00:00",
+      "tournament_id": 1736,
+      "status": 1,
+      "market_name": "",
+      "country": "Australia",
+      "category_id": 243,
+      "home_team": "Sydney Olympic",
+      "away_team": "St. George Saints",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 13394848,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "SecondHalf",
+        "home_score": "0",
+        "away_score": "2",
+        "match_status": "SecondHalf",
+        "status_code": 1,
+        "event_time": "78:24",
+        "home_penalty_score": 0,
+        "away_penalty_score": 0,
+        "markets": 23
+      },
+      "weight": 2
+    },
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "359321882",
+            "odds": 3.7,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "359321883",
+            "odds": 1.6,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "359321884",
+            "odds": 4.8,
+            "active": 1,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "Japan J. League 100 Year Vision League",
+      "sport_id": 1,
+      "game_id": 244,
+      "name": "Kashima Antlers v Kawasaki Frontale",
+      "match_id": 13471577,
+      "date": "2026-03-14 09:00:00",
+      "tournament_id": 23576,
+      "status": 1,
+      "market_name": "",
+      "country": "Japan",
+      "category_id": 150,
+      "home_team": "Kashima Antlers",
+      "away_team": "Kawasaki Frontale",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 13471577,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "SecondHalf",
+        "home_score": "0",
+        "away_score": "0",
+        "match_status": "SecondHalf",
+        "status_code": 1,
+        "event_time": "78:09",
+        "home_penalty_score": 0,
+        "away_penalty_score": 0,
+        "markets": 10
+      },
+      "weight": 2
+    },
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "357136146",
+            "odds": 13,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "357136147",
+            "odds": 4,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "357136148",
+            "odds": 1.38,
+            "active": 1,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "Australia A-League",
+      "sport_id": 1,
+      "game_id": 295,
+      "name": "Newcastle United Jets v Auckland FC",
+      "match_id": 13039981,
+      "date": "2026-03-14 09:10:00",
+      "tournament_id": 200,
+      "status": 1,
+      "market_name": "",
+      "country": "Australia",
+      "category_id": 243,
+      "home_team": "Newcastle United Jets",
+      "away_team": "Auckland FC",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 13039981,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "SecondHalf",
+        "home_score": "1",
+        "away_score": "2",
+        "match_status": "SecondHalf",
+        "status_code": 1,
+        "event_time": "72:21",
+        "home_penalty_score": 0,
+        "away_penalty_score": 0,
+        "markets": 208
+      },
+      "weight": 2
+    },
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "361155881",
+            "odds": 2.65,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "361155882",
+            "odds": 2.6,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "361155883",
+            "odds": 3.15,
+            "active": 1,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "Hong Kong Premier League",
+      "sport_id": 1,
+      "game_id": 1366,
+      "name": "Eastern Athletic v Eastern District",
+      "match_id": 12890400,
+      "date": "2026-03-14 10:00:00",
+      "tournament_id": 6259,
+      "status": 1,
+      "market_name": "",
+      "country": "Hong Kong",
+      "category_id": 147,
+      "home_team": "Eastern Athletic",
+      "away_team": "Eastern District",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 12890400,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "FirstHalf",
+        "home_score": "0",
+        "away_score": "0",
+        "match_status": "FirstHalf",
+        "status_code": 1,
+        "event_time": "36:54",
+        "home_penalty_score": 0,
+        "away_penalty_score": 0,
+        "markets": 18
+      },
+      "weight": 2
+    },
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "361156374",
+            "odds": 1.18,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "361156375",
+            "odds": 6.25,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "361156376",
+            "odds": 14,
+            "active": 1,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "Hong Kong Premier League",
+      "sport_id": 1,
+      "game_id": 1369,
+      "name": "North District v Hong Kong Rangers FC",
+      "match_id": 12890401,
+      "date": "2026-03-14 10:00:00",
+      "tournament_id": 6259,
+      "status": 1,
+      "market_name": "",
+      "country": "Hong Kong",
+      "category_id": 147,
+      "home_team": "North District",
+      "away_team": "Hong Kong Rangers FC",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 12890401,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "FirstHalf",
+        "home_score": "1",
+        "away_score": "0",
+        "match_status": "FirstHalf",
+        "status_code": 1,
+        "event_time": "37:30",
+        "home_penalty_score": 1,
+        "away_penalty_score": 0,
+        "markets": 20
+      },
+      "weight": 2
+    },
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "360939562",
+            "odds": 1.68,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "360939563",
+            "odds": 3.6,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "360939564",
+            "odds": 4.9,
+            "active": 1,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "Australia National Premier League Western",
+      "sport_id": 1,
+      "game_id": 1175,
+      "name": "Perth RedStar v Bayswater City",
+      "match_id": 13571609,
+      "date": "2026-03-14 10:00:00",
+      "tournament_id": 1904,
+      "status": 1,
+      "market_name": "",
+      "country": "Australia",
+      "category_id": 243,
+      "home_team": "Perth RedStar",
+      "away_team": "Bayswater City",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 13571609,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "FirstHalf",
+        "home_score": "1",
+        "away_score": "0",
+        "match_status": "FirstHalf",
+        "status_code": 1,
+        "event_time": "32:16",
+        "home_penalty_score": 0,
+        "away_penalty_score": 0,
+        "markets": 20
+      },
+      "weight": 2
+    },
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "360938478",
+            "odds": 1.78,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "360938479",
+            "odds": 3.7,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "360938480",
+            "odds": 4.1,
+            "active": 1,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "Australia National Premier League Western",
+      "sport_id": 1,
+      "game_id": 1576,
+      "name": "Perth SC v Armadale SC",
+      "match_id": 13571608,
+      "date": "2026-03-14 10:00:00",
+      "tournament_id": 1904,
+      "status": 1,
+      "market_name": "",
+      "country": "Australia",
+      "category_id": 243,
+      "home_team": "Perth SC",
+      "away_team": "Armadale SC",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 13571608,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "FirstHalf",
+        "home_score": "2",
+        "away_score": "2",
+        "match_status": "FirstHalf",
+        "status_code": 1,
+        "event_time": "35:42",
+        "home_penalty_score": 0,
+        "away_penalty_score": 0,
+        "markets": 24
+      },
+      "weight": 2
+    },
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "359321490",
+            "odds": 1.82,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "359321491",
+            "odds": 3.15,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "359321492",
+            "odds": 4.25,
+            "active": 1,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "Japan J. League 100 Year Vision League",
+      "sport_id": 1,
+      "game_id": 510,
+      "name": "Tokyo Verdy v Urawa Red Diamonds",
+      "match_id": 13471579,
+      "date": "2026-03-14 10:00:00",
+      "tournament_id": 23576,
+      "status": 1,
+      "market_name": "",
+      "country": "Japan",
+      "category_id": 150,
+      "home_team": "Tokyo Verdy",
+      "away_team": "Urawa Red Diamonds",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 13471579,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "FirstHalf",
+        "home_score": "1",
+        "away_score": "0",
+        "match_status": "FirstHalf",
+        "status_code": 1,
+        "event_time": "34:36",
+        "home_penalty_score": 0,
+        "away_penalty_score": 0,
+        "markets": 11
+      },
+      "weight": 2
+    },
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "362000795",
+            "odds": 1.3,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "362000796",
+            "odds": 4.75,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "362000797",
+            "odds": 13,
+            "active": 1,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "China League One",
+      "sport_id": 1,
+      "game_id": 543,
+      "name": "Wuxi Wugou v Foshan Nanshi F.C.",
+      "match_id": 13658682,
+      "date": "2026-03-14 10:00:00",
+      "tournament_id": 3359,
+      "status": 1,
+      "market_name": "",
+      "country": "China",
+      "category_id": 146,
+      "home_team": "Wuxi Wugou",
+      "away_team": "Foshan Nanshi F.C.",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 13658682,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "FirstHalf",
+        "home_score": "1",
+        "away_score": "0",
+        "match_status": "FirstHalf",
+        "status_code": 1,
+        "event_time": "38:35",
+        "home_penalty_score": 0,
+        "away_penalty_score": 0,
+        "markets": 98
+      },
+      "weight": 2
+    },
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "360936589",
+            "odds": 2.45,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "360936590",
+            "odds": 3.3,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "360936591",
+            "odds": 2.7,
+            "active": 1,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "Australia National Premier League Western",
+      "sport_id": 1,
+      "game_id": 508,
+      "name": "Western Knights v Fremantle City FC",
+      "match_id": 13571612,
+      "date": "2026-03-14 10:00:00",
+      "tournament_id": 1904,
+      "status": 1,
+      "market_name": "",
+      "country": "Australia",
+      "category_id": 243,
+      "home_team": "Western Knights",
+      "away_team": "Fremantle City FC",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 13571612,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "FirstHalf",
+        "home_score": "1",
+        "away_score": "1",
+        "match_status": "FirstHalf",
+        "status_code": 1,
+        "event_time": "31:40",
+        "home_penalty_score": 0,
+        "away_penalty_score": 0,
+        "markets": 22
+      },
+      "weight": 2
+    },
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "360939067",
+            "odds": 1.82,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "360939068",
+            "odds": 3.6,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "360939069",
+            "odds": 3.9,
+            "active": 1,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "Australia National Premier League Western",
+      "sport_id": 1,
+      "game_id": 234,
+      "name": "Sorrento FC v Dianella White Eagles",
+      "match_id": 13571610,
+      "date": "2026-03-14 10:00:00",
+      "tournament_id": 1904,
+      "status": 1,
+      "market_name": "",
+      "country": "Australia",
+      "category_id": 243,
+      "home_team": "Sorrento FC",
+      "away_team": "Dianella White Eagles",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 13571610,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "FirstHalf",
+        "home_score": "1",
+        "away_score": "0",
+        "match_status": "FirstHalf",
+        "status_code": 1,
+        "event_time": "35:07",
+        "home_penalty_score": 0,
+        "away_penalty_score": 0,
+        "markets": 21
+      },
+      "weight": 2
+    },
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "360936658",
+            "odds": 17,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "360936659",
+            "odds": 6.75,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "360936660",
+            "odds": 1.15,
+            "active": 1,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "Australia National Premier League Western",
+      "sport_id": 1,
+      "game_id": 904,
+      "name": "Balcatta FC v Olympic Kingsway SC",
+      "match_id": 13571607,
+      "date": "2026-03-14 10:00:00",
+      "tournament_id": 1904,
+      "status": 1,
+      "market_name": "",
+      "country": "Australia",
+      "category_id": 243,
+      "home_team": "Balcatta FC",
+      "away_team": "Olympic Kingsway SC",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 13571607,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "FirstHalf",
+        "home_score": "0",
+        "away_score": "1",
+        "match_status": "FirstHalf",
+        "status_code": 1,
+        "event_time": "36:50",
+        "home_penalty_score": 0,
+        "away_penalty_score": 0,
+        "markets": 20
+      },
+      "weight": 2
+    },
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "359324140",
+            "odds": 1.9,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "359324141",
+            "odds": 2.85,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "359324142",
+            "odds": 4.9,
+            "active": 1,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "Australia A-League Women",
+      "sport_id": 1,
+      "game_id": 906,
+      "name": "Melbourne Victory Women v Western Sydney Wanderers Women",
+      "match_id": 13134058,
+      "date": "2026-03-14 10:00:00",
+      "tournament_id": 3701,
+      "status": 1,
+      "market_name": "",
+      "country": "Australia",
+      "category_id": 243,
+      "home_team": "Melbourne Victory Women",
+      "away_team": "Western Sydney Wanderers Women",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 13134058,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "FirstHalf",
+        "home_score": "0",
+        "away_score": "0",
+        "match_status": "FirstHalf",
+        "status_code": 1,
+        "event_time": "38:31",
+        "home_penalty_score": 0,
+        "away_penalty_score": 0,
+        "markets": 17
+      },
+      "weight": 2
+    },
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "360925448",
+            "odds": 2.9,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "360925449",
+            "odds": 2.85,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "360925450",
+            "odds": 2.6,
+            "active": 1,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "Australia National Premier League Victoria",
+      "sport_id": 1,
+      "game_id": 338,
+      "name": "Altona Magic SC v Bentleigh Greens",
+      "match_id": 13393909,
+      "date": "2026-03-14 10:15:00",
+      "tournament_id": 1002,
+      "status": 1,
+      "market_name": "",
+      "country": "Australia",
+      "category_id": 243,
+      "home_team": "Altona Magic SC",
+      "away_team": "Bentleigh Greens",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 13393909,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "FirstHalf",
+        "home_score": "0",
+        "away_score": "0",
+        "match_status": "FirstHalf",
+        "status_code": 1,
+        "event_time": "22:39",
+        "home_penalty_score": 0,
+        "away_penalty_score": 0,
+        "markets": 15
+      },
+      "weight": 2
+    },
+    {
+      "producer_id": 1,
+      "producer_status": 0,
+      "highlight_market": {
+        "market_name": "1 X 2",
+        "market_id": 2,
+        "specifier": "",
+        "status_name": "Open",
+        "status": 0,
+        "outcomes": [
+          {
+            "alias": "1",
+            "outcome_name": "1",
+            "outcome_id": "361728574",
+            "odds": 4.4,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "X",
+            "outcome_name": "X",
+            "outcome_id": "361728575",
+            "odds": 3.3,
+            "active": 1,
+            "probability": 0
+          },
+          {
+            "alias": "2",
+            "outcome_name": "2",
+            "outcome_id": "361728576",
+            "odds": 1.82,
+            "active": 1,
+            "probability": 0
+          }
+        ],
+        "handicap": false
+      },
+      "tournament": "Korea Republic K-League 2",
+      "sport_id": 1,
+      "game_id": 890,
+      "name": "Yongin FC v Gimpo FC",
+      "match_id": 13499588,
+      "date": "2026-03-14 10:30:00",
+      "tournament_id": 6020,
+      "status": 1,
+      "market_name": "",
+      "country": "Korea Rep",
+      "category_id": 152,
+      "home_team": "Yongin FC",
+      "away_team": "Gimpo FC",
+      "highlights_priority": 0,
+      "upcoming_priority": 0,
+      "boosted_priority": 0,
+      "src": "gs",
+      "fixture_status": {
+        "event_id": 13499588,
+        "event_prefix": "gs",
+        "sport_id": 10,
+        "status": 1,
+        "status_name": "FirstHalf",
+        "home_score": "0",
+        "away_score": "0",
+        "match_status": "FirstHalf",
+        "status_code": 1,
+        "event_time": "08:30",
+        "home_penalty_score": 0,
+        "away_penalty_score": 0,
+        "markets": 13
+      },
+      "weight": 2
+    }
+  ]
+}
