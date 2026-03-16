@@ -8,7 +8,7 @@ import resultIcon from "@/assets/nav-result.png";
 import sportTalkIcon from "@/assets/nav-sporttalk.png";
 import contactIcon from "@/assets/nav-contact.png";
 import AuthModal from "@/components/AuthModal";
-import { fincraSupportsCard, fincraCheckoutMethods } from "@/lib/currency";
+import { fincraSupportsCard, fincraCheckoutMethods, getMinDeposit } from "@/lib/currency";
 import { useAuth } from "@/contexts/AuthContext";
 import {
   User, LogOut, LayoutDashboard, PlusCircle, Globe, Loader2,
@@ -106,7 +106,7 @@ const SiteHeader = () => {
   // ── Checkout ──────────────────────────────────────────────────
   const handleCheckout = async () => {
     const amount = parseInt(depositAmount);
-    if (!amount || amount < 500) { toast.error(`Minimum deposit is ${currency} 500`); return; }
+    if (!amount || amount < getMinDeposit(currency)) { toast.error(`Minimum deposit is ${currency} ${getMinDeposit(currency).toLocaleString()}`); return; }
     if (!user || !profile) return;
     const name = getCustomerName();
     if (!name) { toast.error("Please update your full name in Settings before making a payment"); return; }
@@ -176,7 +176,7 @@ const SiteHeader = () => {
   // ── Direct card ───────────────────────────────────────────────
   const handleDirectCharge = async () => {
     const amount = parseInt(depositAmount);
-    if (!amount || amount < 500) { toast.error(`Minimum deposit is ${currency} 500`); return; }
+    if (!amount || amount < getMinDeposit(currency)) { toast.error(`Minimum deposit is ${currency} ${getMinDeposit(currency).toLocaleString()}`); return; }
     if (!fincraSupportsCard(currency)) {
       toast.error(`Card payments are not supported for ${currency}. Please use Mobile Money.`);
       setDepositMethod("mobile");
@@ -271,7 +271,7 @@ const SiteHeader = () => {
   // ── Mobile money ──────────────────────────────────────────────
   const handleMomoDeposit = async () => {
     const amount = parseInt(depositAmount);
-    if (!amount || amount < 500) { toast.error(`Minimum deposit is ${currency} 500`); return; }
+    if (!amount || amount < getMinDeposit(currency)) { toast.error(`Minimum deposit is ${currency} ${getMinDeposit(currency).toLocaleString()}`); return; }
     if (!momoPhone) { toast.error("Enter your mobile number"); return; }
     if (!user || !profile) return;
     const name = getCustomerName();
@@ -505,8 +505,8 @@ const SiteHeader = () => {
             <Label className="text-xs text-muted-foreground">Amount ({currency})</Label>
             <Input
               type="number"
-              min={500}
-              placeholder={`Min 500 ${currency}`}
+              min={getMinDeposit(currency)}
+              placeholder={`Min ${getMinDeposit(currency).toLocaleString()} ${currency}`}
               value={depositAmount}
               onChange={e => setDepositAmount(e.target.value)}
               className="mt-1 text-sm"
