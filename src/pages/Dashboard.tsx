@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { COUNTRIES, getCountry, fincraSupportsCard, fincraCheckoutMethods, getMinDeposit } from "@/lib/currency";
+import { COUNTRIES, getCountry, fincraSupportsCard, fincraSupportsMobile, fincraCheckoutMethods, getMinDeposit } from "@/lib/currency";
 import { useNavigate } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/contexts/AuthContext";
@@ -640,11 +640,12 @@ const Dashboard = () => {
   const cashoutAmount = selectedTicket?.status === "pending" ? calculateCashout(selectedTicket.stake, selectedTicket.matches) : 0;
 
   const cardOk = fincraSupportsCard(currency);
+  const mobileOk = fincraSupportsMobile(currency);
 
   const DEPOSIT_TABS = [
     { val: "checkout", icon: Globe, label: "Checkout", available: true },
     { val: "direct", icon: CreditCard, label: "Card", available: cardOk },
-    { val: "mobile", icon: Smartphone, label: "Mobile Money", available: true },
+    { val: "mobile", icon: Smartphone, label: "Mobile Money", available: mobileOk },
   ];
 
   return (
@@ -860,8 +861,7 @@ const Dashboard = () => {
                 key={t.val}
                 onClick={() => {
                   if (!t.available) {
-                    toast.error(`${t.label} not supported for ${currency}. Using Mobile Money.`);
-                    setDepositMethod("mobile");
+                    toast.error(`${t.label} is not supported for ${currency}.`);
                     return;
                   }
                   setDepositMethod(t.val as any);

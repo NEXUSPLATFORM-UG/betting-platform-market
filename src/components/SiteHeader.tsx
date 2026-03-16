@@ -8,7 +8,7 @@ import resultIcon from "@/assets/nav-result.png";
 import sportTalkIcon from "@/assets/nav-sporttalk.png";
 import contactIcon from "@/assets/nav-contact.png";
 import AuthModal from "@/components/AuthModal";
-import { fincraSupportsCard, fincraCheckoutMethods, getMinDeposit } from "@/lib/currency";
+import { fincraSupportsCard, fincraSupportsMobile, fincraCheckoutMethods, getMinDeposit } from "@/lib/currency";
 import { useAuth } from "@/contexts/AuthContext";
 import {
   User, LogOut, LayoutDashboard, PlusCircle, Globe, Loader2,
@@ -57,10 +57,11 @@ const SiteHeader = () => {
   const [depositAmount, setDepositAmount] = useState("");
 
   const cardOk = fincraSupportsCard(currency);
+  const mobileOk = fincraSupportsMobile(currency);
   const dynamicMethods = useMemo(() => METHODS.map(m => ({
     ...m,
-    available: m.val === "direct" ? cardOk : true,
-  })), [cardOk]);
+    available: m.val === "direct" ? cardOk : m.val === "mobile" ? mobileOk : true,
+  })), [cardOk, mobileOk]);
 
   // Checkout flow
   const [checkoutLoading, setCheckoutLoading] = useState(false);
@@ -482,8 +483,7 @@ const SiteHeader = () => {
                 key={m.val}
                 onClick={() => {
                   if (!m.available) {
-                    toast.error(`${m.label} not supported for ${currency}. Using Mobile Money.`);
-                    setDepositMethod("mobile");
+                    toast.error(`${m.label} is not supported for ${currency}.`);
                     return;
                   }
                   setDepositMethod(m.val);
