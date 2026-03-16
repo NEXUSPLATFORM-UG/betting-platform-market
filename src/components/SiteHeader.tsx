@@ -111,7 +111,7 @@ const SiteHeader = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           amount,
-          currency: "NGN",
+          currency: currency,
           reference,
           customer: { name, email: user.email || "user@betmali.com" },
           redirectUrl: `${window.location.origin}/payment-success?ref=${reference}&amount=${amount}`,
@@ -183,7 +183,7 @@ const SiteHeader = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           amount,
-          currency: "NGN",
+          currency: currency,
           type: "card",
           reference,
           customer: { name, email: user.email || "user@betmali.com" },

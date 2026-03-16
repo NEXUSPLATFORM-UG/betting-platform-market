@@ -188,7 +188,7 @@ const Dashboard = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           amount,
-          currency: "NGN",
+          currency: currency,
           reference,
           customer: {
             name: customerName,
@@ -267,7 +267,7 @@ const Dashboard = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           amount,
-          currency: "NGN",
+          currency: currency,
           type: "card",
           reference,
           customer: {
