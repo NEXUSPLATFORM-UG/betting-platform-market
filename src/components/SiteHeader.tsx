@@ -43,6 +43,13 @@ const SiteHeader = () => {
                   <div onClick={() => navigate("/dashboard")} className="flex items-center gap-0.5 cursor-pointer hover:opacity-90 transition-opacity">
                     <span className="text-[8px] md:text-[9px] text-primary-foreground/70">UGX.</span>
                     <span className="text-[9px] md:text-xs font-bold text-accent">{balance.toLocaleString()}</span>
+                    {bonusBalance > 0 && (
+                      <>
+                        <span className="text-[8px] md:text-[9px] text-primary-foreground/40 mx-0.5">+</span>
+                        <span className="text-[7px] md:text-[8px] text-accent font-black">FREE</span>
+                        <span className="text-[9px] md:text-xs font-bold text-accent ml-0.5">{bonusBalance.toLocaleString()}</span>
+                      </>
+                    )}
                   </div>
                   <button
                     onClick={() => navigate("/deposit")}
@@ -54,12 +61,6 @@ const SiteHeader = () => {
                     <PlusCircle size={14} className="hidden md:block" />
                   </button>
                 </div>
-                {bonusBalance > 0 && (
-                  <div className="flex items-center gap-0.5 bg-accent/20 border border-accent/40 px-1.5 md:px-2 py-0.5 md:py-1 rounded-full">
-                    <span className="text-[7px] md:text-[8px] text-accent font-black">FREE</span>
-                    <span className="text-[8px] md:text-[9px] font-bold text-accent">{bonusBalance.toLocaleString()}</span>
-                  </div>
-                )}
                 <div onClick={() => navigate("/dashboard")} className="w-5 h-5 md:w-7 md:h-7 rounded-full bg-bet-blue flex items-center justify-center cursor-pointer hover:opacity-90 transition-opacity">
                   <User size={10} className="md:hidden text-primary-foreground" />
                   <User size={12} className="hidden md:block text-primary-foreground" />
