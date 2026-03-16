@@ -90,11 +90,17 @@ const AuthModal = ({ open, onClose, defaultTab = "login" }: AuthModalProps) => {
     const phoneCode = selectedCountry.phoneCode;
     const phoneWithCode = regPhone.startsWith("+") ? regPhone : `${phoneCode}${regPhone.replace(/^0/, "")}`;
     setLoading(true);
+    const timeout = setTimeout(() => {
+      setLoading(false);
+      toast.error("Registration is taking too long. You may already be registered — try logging in.");
+    }, 20000);
     try {
       await register(regEmail, phoneWithCode, regPassword, regFullName.trim(), regCountry, selectedCountry.currency);
+      clearTimeout(timeout);
       toast.success("Account created successfully!");
       onClose();
     } catch (e: any) {
+      clearTimeout(timeout);
       toast.error(e.message || "Registration failed");
     } finally {
       setLoading(false);

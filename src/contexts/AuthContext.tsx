@@ -105,8 +105,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       try {
         if (firebaseUser) {
           const profileRef = doc(db, "users", firebaseUser.uid);
-          const snap = await getDoc(profileRef);
-          if (snap.exists()) {
+          const snap = await Promise.race([
+            getDoc(profileRef),
+            new Promise<null>(res => setTimeout(() => res(null), 8000)),
+          ]);
+          if (snap && snap.exists()) {
             setProfile({ uid: firebaseUser.uid, ...snap.data() } as UserProfile);
           }
         } else {
@@ -161,7 +164,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (!email.includes("@")) {
       const formatted = email.startsWith("+") ? email : `+256${email.replace(/^0/, "")}`;
       const phoneQuery = query(collection(db, "users"), where("phone", "==", formatted));
-      const phoneSnap = await getDocs(phoneQuery);
+      const phoneSnap = await Promise.race([
+        getDocs(phoneQuery),
+        new Promise<never>((_, reject) => setTimeout(() => reject(new Error("Phone lookup timed out. Please use your email address to log in.")), 8000)),
+      ]);
       if (phoneSnap.empty) {
         throw new Error("No account found with that phone number.");
       }
@@ -171,15 +177,41 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const register = async (email: string, phone: string, password: string, fullName: string, country: string, currency: string) => {
-    const phoneQuery = query(collection(db, "users"), where("phone", "==", phone));
-    const phoneSnap = await getDocs(phoneQuery);
-    if (!phoneSnap.empty) {
-      throw new Error("This phone number is already registered with another account.");
+    const timeoutMs = 8000;
+    const withTimeout = <T>(p: Promise<T>, fallback: T): Promise<T> =>
+      Promise.race([p, new Promise<T>(res => setTimeout(() => res(fallback), timeoutMs))]);
+
+    // Best-effort phone uniqueness check — skip if Firestore is slow/unavailable
+    try {
+      const phoneQuery = query(collection(db, "users"), where("phone", "==", phone));
+      const phoneSnap = await withTimeout(getDocs(phoneQuery), null as any);
+      if (phoneSnap && !phoneSnap.empty) {
+        throw new Error("This phone number is already registered with another account.");
+      }
+    } catch (e: any) {
+      // Re-throw only real "already registered" errors; ignore Firestore quota/network errors
+      if (e.message?.includes("already registered")) throw e;
     }
+
     const cred = await createUserWithEmailAndPassword(auth, email, password);
-    await setDoc(doc(db, "users", cred.user.uid), {
-      email, phone, fullName: fullName.trim(), country, currency, balance: 0, bonusBalance: 1000, createdAt: serverTimestamp(),
-    });
+
+    // Write profile — best-effort with timeout (Firebase SDK will retry internally)
+    try {
+      await withTimeout(
+        setDoc(doc(db, "users", cred.user.uid), {
+          email, phone, fullName: fullName.trim(), country, currency,
+          balance: 0, bonusBalance: 1000, createdAt: serverTimestamp(),
+        }),
+        undefined as any
+      );
+    } catch (_) {
+      // Profile write failed or timed out — Firebase Auth user is created.
+      // Schedule a retry so the profile gets written when Firestore recovers.
+      setDoc(doc(db, "users", cred.user.uid), {
+        email, phone, fullName: fullName.trim(), country, currency,
+        balance: 0, bonusBalance: 1000, createdAt: serverTimestamp(),
+      }).catch(() => {});
+    }
   };
 
   const updateCountry = async (newCountryCode: string) => {
