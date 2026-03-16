@@ -174,9 +174,6 @@ const Dashboard = () => {
   };
 
   // ── Checkout deposit ──────────────────────────────────────────
-  // NOTE: Fincra live account supports NGN for card + bank_transfer.
-  // UGX is only supported for mobile_money but requires a UGX wallet on the account.
-  // We use NGN checkout (card + bank_transfer) for reliable payments.
   const handleCheckout = async () => {
     const amount = parseInt(depositAmount);
     if (!amount || amount < 500) { toast.error(`Minimum deposit is ${currency} 500`); return; }
@@ -191,7 +188,7 @@ const Dashboard = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           amount,
-          currency: "NGN",
+          currency: currency,
           reference,
           customer: {
             name: customerName,
@@ -236,10 +233,10 @@ const Dashboard = () => {
       const payStatus = data?.fincra?.data?.status || data?.fincra?.status;
       const isOk = payStatus === "successful" || payStatus === "success" || payStatus === "paid";
       const pendingAmt = parseInt(localStorage.getItem("pendingDepositAmount") || "0");
-      const paidAmt = data?.fincra?.data?.amount || pendingAmt;
-      if (isOk && paidAmt > 0) {
-        await creditBalance(paidAmt, "Checkout (Card/Bank Transfer)");
-        toast.success(`${currency} ${paidAmt.toLocaleString()} deposited successfully!`);
+      const creditAmt = pendingAmt || parseInt(depositAmount) || 0;
+      if (isOk && creditAmt > 0) {
+        await creditBalance(creditAmt, "Checkout (Card/Bank Transfer)");
+        toast.success(`${currency} ${creditAmt.toLocaleString()} deposited successfully!`);
         setCheckoutIframeOpen(false);
         localStorage.removeItem("pendingDepositRef");
         localStorage.removeItem("pendingDepositAmount");
@@ -254,7 +251,6 @@ const Dashboard = () => {
     }
   };
 
-  // ── Direct charge (card) — uses NGN, the only currency Fincra live supports for card ──
   const handleDirectCharge = async () => {
     const amount = parseInt(depositAmount);
     if (!amount || amount < 500) { toast.error(`Minimum deposit is ${currency} 500`); return; }
@@ -271,7 +267,7 @@ const Dashboard = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           amount,
-          currency: "NGN",
+          currency: currency,
           type: "card",
           reference,
           customer: {
@@ -299,9 +295,8 @@ const Dashboard = () => {
       const chargeId = data?.fincra?.data?._id || data?.fincra?.data?.chargeId || data?.fincra?.data?.id;
       const status = data?.fincra?.data?.status;
       if (status === "successful" || status === "success") {
-        const paidAmt = data?.fincra?.data?.amount || amount;
-        await creditBalance(paidAmt, "Direct Charge (Card)");
-        toast.success(`${currency} ${paidAmt.toLocaleString()} deposited!`);
+        await creditBalance(amount, "Direct Charge (Card)");
+        toast.success(`${currency} ${amount.toLocaleString()} deposited!`);
         setDirectStep("done");
       } else if (chargeId) {
         setDirectChargeId(chargeId);
@@ -337,9 +332,8 @@ const Dashboard = () => {
       const status = data?.fincra?.data?.status;
       if (status === "successful" || status === "success") {
         const amount = parseInt(depositAmount);
-        const paidAmt = data?.fincra?.data?.amount || amount;
-        await creditBalance(paidAmt, "Direct Charge (Card)");
-        toast.success(`${currency} ${paidAmt.toLocaleString()} deposited!`);
+        await creditBalance(amount, "Direct Charge (Card)");
+        toast.success(`${currency} ${amount.toLocaleString()} deposited!`);
         setDirectStep("done");
       } else {
         // Verify independently to confirm
@@ -348,9 +342,8 @@ const Dashboard = () => {
         const vStatus = vData?.fincra?.data?.status;
         if (vStatus === "successful" || vStatus === "success") {
           const amount = parseInt(depositAmount);
-          const paidAmt = vData?.fincra?.data?.amount || amount;
-          await creditBalance(paidAmt, "Direct Charge (Card)");
-          toast.success(`${currency} ${paidAmt.toLocaleString()} deposited!`);
+          await creditBalance(amount, "Direct Charge (Card)");
+          toast.success(`${currency} ${amount.toLocaleString()} deposited!`);
           setDirectStep("done");
         } else {
           toast.error(data?.details?.message || data?.message || "OTP verification failed");
@@ -380,8 +373,7 @@ const Dashboard = () => {
     }
   };
 
-  // ── Mobile money deposit — direct charge via Fincra /checkout/charges ──
-  // UGX supports Mobile Money for pay-in (per Fincra currency table)
+  // ── Mobile money deposit ──────────────────────────────────────
   const handleMomoDeposit = async () => {
     const amount = parseInt(depositAmount);
     if (!amount || amount < 500) { toast.error(`Minimum deposit is ${currency} 500`); return; }
@@ -399,7 +391,7 @@ const Dashboard = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           amount,
-          currency: "UGX",
+          currency: currency,
           type: "mobile_money",
           reference,
           customer: {
@@ -422,9 +414,8 @@ const Dashboard = () => {
       const chargeId = data?.fincra?.data?._id || data?.fincra?.data?.chargeId || data?.fincra?.data?.id;
       const status = data?.fincra?.data?.status;
       if (status === "successful" || status === "success") {
-        const paidAmt = data?.fincra?.data?.amount || amount;
-        await creditBalance(paidAmt, `Mobile Money (${momoDepProvider})`);
-        toast.success(`${currency} ${paidAmt.toLocaleString()} deposited!`);
+        await creditBalance(amount, `Mobile Money (${momoDepProvider})`);
+        toast.success(`${currency} ${amount.toLocaleString()} deposited!`);
         setMomoDepStep("done");
       } else if (chargeId) {
         setMomoDepChargeId(chargeId);
@@ -459,9 +450,8 @@ const Dashboard = () => {
       const status = data?.fincra?.data?.status;
       if (status === "successful" || status === "success") {
         const amount = parseInt(depositAmount);
-        const paidAmt = data?.fincra?.data?.amount || amount;
-        await creditBalance(paidAmt, `Mobile Money (${momoDepProvider})`);
-        toast.success(`${currency} ${paidAmt.toLocaleString()} deposited!`);
+        await creditBalance(amount, `Mobile Money (${momoDepProvider})`);
+        toast.success(`${currency} ${amount.toLocaleString()} deposited!`);
         setMomoDepStep("done");
       } else {
         // Verify independently
@@ -470,9 +460,8 @@ const Dashboard = () => {
         const vStatus = vData?.fincra?.data?.status;
         if (vStatus === "successful" || vStatus === "success") {
           const amount = parseInt(depositAmount);
-          const paidAmt = vData?.fincra?.data?.amount || amount;
-          await creditBalance(paidAmt, `Mobile Money (${momoDepProvider})`);
-          toast.success(`${currency} ${paidAmt.toLocaleString()} deposited!`);
+          await creditBalance(amount, `Mobile Money (${momoDepProvider})`);
+          toast.success(`${currency} ${amount.toLocaleString()} deposited!`);
           setMomoDepStep("done");
         } else {
           toast.error(data?.details?.message || data?.message || "Confirmation failed. Try again.");

@@ -102,18 +102,22 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
       setUser(firebaseUser);
-      if (firebaseUser) {
-        const profileRef = doc(db, "users", firebaseUser.uid);
-        const snap = await getDoc(profileRef);
-        if (snap.exists()) {
-          setProfile({ uid: firebaseUser.uid, ...snap.data() } as UserProfile);
+      try {
+        if (firebaseUser) {
+          const profileRef = doc(db, "users", firebaseUser.uid);
+          const snap = await getDoc(profileRef);
+          if (snap.exists()) {
+            setProfile({ uid: firebaseUser.uid, ...snap.data() } as UserProfile);
+          }
+        } else {
+          setProfile(null);
+          setBets([]);
+          setTransactions([]);
         }
-      } else {
-        setProfile(null);
-        setBets([]);
-        setTransactions([]);
+      } catch (_) {
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     });
     return unsub;
   }, []);
