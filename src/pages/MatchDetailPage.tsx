@@ -1,6 +1,7 @@
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useMatchDetail, Market, MatchMeta } from "@/hooks/useMatchDetail";
 import { useBetSlip } from "@/contexts/BetSlipContext";
+import { useLiveMatchTracker } from "@/hooks/useLiveMatchTracker";
 import SiteHeader from "@/components/SiteHeader";
 import BetSlip from "@/components/BetSlip";
 import LeftSidebar from "@/components/LeftSidebar";
@@ -15,7 +16,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 
 function GameTrackerWidget({ matchId }: { matchId: number }) {
   return (
-    <div className="mb-4 rounded-lg overflow-hidden border border-border bg-card">
+    <div className="mb-2 rounded-lg overflow-hidden border border-border bg-card">
       <iframe
         src={`https://gsm-widgets.betstream.betgenius.com/multisportgametracker?productName=touchvas&fixtureId=${matchId}`}
         className="w-full border-0"
@@ -23,6 +24,36 @@ function GameTrackerWidget({ matchId }: { matchId: number }) {
         title="Match Tracker"
         allowFullScreen
       />
+    </div>
+  );
+}
+
+/** Phase label shown below the tracker widget */
+function LiveStatusBar({ phase, minute, homeScore, awayScore, htH, htA, available }:
+  { phase: string; minute: string; homeScore: number; awayScore: number; htH: number | null; htA: number | null; available: boolean }) {
+  if (!available || !phase || phase === "PreMatch") return null;
+
+  const phaseLabel: Record<string, string> = {
+    FirstHalf: "1st Half", HalfTime: "Half Time", SecondHalf: "2nd Half",
+    ExtraTimeFirstHalf: "ET 1st Half", ExtraTimeHalfTime: "ET Half Time",
+    ExtraTimeSecondHalf: "ET 2nd Half", Penalties: "Penalties",
+    FullTime: "Full Time", PostMatch: "Full Time",
+  };
+  const label = phaseLabel[phase] || phase;
+  const isLive = phase !== "FullTime" && phase !== "PostMatch";
+
+  return (
+    <div className="mb-3 flex flex-wrap items-center gap-2 text-xs px-1">
+      <span className={`inline-flex items-center gap-1 font-bold px-2 py-0.5 rounded-full text-[10px] ${
+        isLive ? "bg-green-500/15 text-green-500 border border-green-500/30" : "bg-muted text-muted-foreground"
+      }`}>
+        {isLive && <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />}
+        {label}{minute ? ` ${minute.trim()}` : ""}
+      </span>
+      <span className="font-mono font-black text-sm text-foreground">{homeScore} – {awayScore}</span>
+      {htH !== null && htA !== null && (phase === "SecondHalf" || phase === "FullTime" || phase === "PostMatch") && (
+        <span className="text-muted-foreground">(HT {htH}–{htA})</span>
+      )}
     </div>
   );
 }
@@ -91,7 +122,11 @@ const MatchDetailPage = () => {
   const meta = location.state as (MatchMeta & { sport_id?: number }) | undefined;
   const isMobile = useIsMobile();
 
-  const { data: match, isLoading, error } = useMatchDetail(matchId ? Number(matchId) : undefined, meta);
+  const numericMatchId = matchId ? Number(matchId) : undefined;
+  const { data: match, isLoading, error } = useMatchDetail(numericMatchId, meta);
+
+  // Live 2-second tracker poll from BetGenius
+  const tracker = useLiveMatchTracker(numericMatchId, meta?.sport_id ?? 1);
 
   const [searchTerm, setSearchTerm] = useState("");
   const [betSlipOpen, setBetSlipOpen] = useState(false);
@@ -141,6 +176,16 @@ const MatchDetailPage = () => {
           {match && (
             <>
               <GameTrackerWidget matchId={match.match_id} />
+
+              <LiveStatusBar
+                phase={tracker.currentPhase}
+                minute={tracker.minute}
+                homeScore={tracker.available ? tracker.homeScore : parseInt(match.fixture_status?.home_score || "0") || 0}
+                awayScore={tracker.available ? tracker.awayScore : parseInt(match.fixture_status?.away_score || "0") || 0}
+                htH={tracker.htHomeScore}
+                htA={tracker.htAwayScore}
+                available={tracker.available || !!match.fixture_status?.match_status}
+              />
 
               <div className="flex items-center gap-3 mb-3">
                 <span className="text-xs font-bold text-foreground whitespace-nowrap">

@@ -13,6 +13,12 @@ export interface MatchResult {
   awayScore: number;
   homeTeam: string;
   awayTeam: string;
+  /** Half-time home score (captured live via tracker; null if not available). */
+  htHomeScore?: number | null;
+  /** Half-time away score. */
+  htAwayScore?: number | null;
+  /** Current match phase from BetGenius tracker (e.g. "HalfTime", "SecondHalf", "FullTime"). */
+  currentPhase?: string;
 }
 
 // --- localStorage cache (last-resort offline fallback) ---
@@ -34,6 +40,21 @@ function getCachedResult(matchId: number): MatchResult | null {
   return getLocalCache()[String(matchId)] || null;
 }
 
+// --- Hydrate HT scores from tracker localStorage cache (written by useLiveMatchTracker) ---
+const HT_CACHE_KEY = "betmali_ht_scores_v1";
+function getStoredHtScoreInternal(matchId: number): { h: number; a: number } | null {
+  try {
+    const cache = JSON.parse(localStorage.getItem(HT_CACHE_KEY) || "{}");
+    return cache[String(matchId)] ?? null;
+  } catch { return null; }
+}
+
+function withHtScore(matchId: number, result: MatchResult): MatchResult {
+  const ht = getStoredHtScoreInternal(matchId);
+  if (!ht) return result;
+  return { ...result, htHomeScore: ht.h, htAwayScore: ht.a };
+}
+
 // --- Layer 1: Firestore match_results (synced every 2s by matchSync service) ---
 async function fetchFromFirestore(matchId: number): Promise<MatchResult | null> {
   try {
@@ -48,7 +69,7 @@ async function fetchFromFirestore(matchId: number): Promise<MatchResult | null> 
       awayTeam: d.awayTeam || "",
     };
     if (isMatchFinished(result.matchStatus)) saveToLocalCache(matchId, result);
-    return result;
+    return withHtScore(matchId, result);
   } catch { return null; }
 }
 
@@ -69,7 +90,7 @@ async function fetchFromSupabaseCache(matchId: number): Promise<MatchResult | nu
       awayTeam: data.away_team,
     };
     if (isMatchFinished(result.matchStatus)) saveToLocalCache(matchId, result);
-    return result;
+    return withHtScore(matchId, result);
   } catch { return null; }
 }
 
@@ -84,14 +105,15 @@ export async function fetchBatchFromSupabase(matchIds: number[]): Promise<Record
       .in("match_id", matchIds);
     if (error || !data) return results;
     for (const row of data) {
-      results[row.match_id] = {
+      const base: MatchResult = {
         matchStatus: row.match_status,
         homeScore: row.home_score,
         awayScore: row.away_score,
         homeTeam: row.home_team,
         awayTeam: row.away_team,
       };
-      if (isMatchFinished(row.match_status)) saveToLocalCache(row.match_id, results[row.match_id]);
+      if (isMatchFinished(row.match_status)) saveToLocalCache(row.match_id, base);
+      results[row.match_id] = withHtScore(row.match_id, base);
     }
   } catch {}
   return results;
@@ -113,7 +135,7 @@ async function fetchFromMatchAPI(matchId: number): Promise<MatchResult | null> {
       awayTeam: json.away_team || "",
     };
     if (isMatchFinished(result.matchStatus)) saveToLocalCache(matchId, result);
-    return result;
+    return withHtScore(matchId, result);
   } catch { return null; }
 }
 
@@ -139,7 +161,7 @@ async function fetchFromHighlights(matchId: number): Promise<MatchResult | null>
             awayTeam: match.away_team || "",
           };
           if (isMatchFinished(result.matchStatus)) saveToLocalCache(matchId, result);
-          return result;
+          return withHtScore(matchId, result);
         }
       } catch { continue; }
     }
@@ -162,7 +184,7 @@ export async function fetchMatchResult(matchId: number): Promise<MatchResult | n
 
   // Layer 2: localStorage
   const cached = getCachedResult(matchId);
-  if (cached && isMatchFinished(cached.matchStatus)) return cached;
+  if (cached && isMatchFinished(cached.matchStatus)) return withHtScore(matchId, cached);
 
   // Layer 3: Supabase
   const supaResult = await fetchFromSupabaseCache(matchId);
@@ -221,42 +243,45 @@ export function formatMatchStatus(status: string): string {
 
 /**
  * Market name patterns (lowercase) that the settlement resolver CANNOT correctly decide
- * because they require data not available from the final homeScore/awayScore alone.
- * These markets are filtered out of the match detail page.
+ * even with the BetGenius live tracker providing scores and phase data.
  *
- * Blocked categories: scorer markets, half-time markets, second-half markets, first-half
- * markets, corners, cards/bookings, shots, intermediate result (after X min), combo markets.
+ * Markets that ARE now supported (via live HT scores from the tracker):
+ *   Half-time Result, HT Correct Score, HT Double Chance, HT Total Goals (Bands),
+ *   HT Exact Goals, HT Odd/Even, HT Winning Margin, HT Draw No Bet, HT Clean Sheet,
+ *   HT Win To Nil, HT Home/Away Total Goals (Bands), HT Home/Away Exact Goals,
+ *   Second Half Result/Correct Score/Total Goals/Exact/Odd-Even/Winning Margin/etc.,
+ *   Win Both Halves, Win Either Half, Score In Both Halves (all team variants),
+ *   Half-time Result and Total Goals Over/Under, Second Half Result and Total Goals Over/Under
+ *
+ * Blocked categories (cannot resolve even with live tracker):
+ *   corners, cards/bookings, shots, scorer markets, intermediate result at specific minute,
+ *   first-goal timing, HT/FT combo result, half-of-first-goal, team-with-most-booking-points.
  */
 export const UNSUPPORTED_MARKET_PATTERNS: string[] = [
-  // Scorer markets
+  // Scorer / goalscorer markets
   "scorer", "goalscorer", "goal scorer", "to score", "player to score",
-  // Half-time / second half / first half specifics
-  "half-time", "halftime", "half time",
-  "second half",
-  "first half",
-  "ht/ft", "half-time/full-time", "halftime/fulltime",
-  "highest scoring half",
-  // Corners
+  // Corners (no corner data)
   "corner",
-  // Cards / bookings
+  // Cards / bookings (no card data)
   "card", "booking", "booked", "carded",
-  // Shots / attack
+  // Shots / attack stats
   "shot",
-  // Intermediate result (at specific minute)
+  // Intermediate result at specific minute (no minute-by-minute score history)
   "result after",
-  // Win/score in specific halves
-  "win both halves", "win either half", "score in both halves",
-  "to win both halves", "to win either half",
-  // Tennis/Basketball period markets we can't resolve
-  "first set winner", "first quarter winner",
-  // Method of victory, margins for partial results
-  "method of victory",
-  // First goal timing
+  // First goal timing (no event timing data)
   "first goal time",
-  // Combo (Double Chance &/and Over/Under)
-  "double chance &", "double chance and",
   // Half of first goal
   "half of first goal",
+  // Tennis / Basketball period markets we cannot resolve
+  "first set winner", "first quarter winner",
+  // Method of victory
+  "method of victory",
+  // HT/FT combo market (half-time result / full-time result – 9 outcomes, too complex)
+  "ht/ft", "half-time/full-time", "halftime/fulltime",
+  // Highest scoring half (needs per-half goals logged at both transitions)
+  "highest scoring half",
+  // Team with most booking points
+  "team with most booking",
 ];
 
 /**
@@ -280,32 +305,30 @@ function inBand(value: number, band: [number, number]): boolean {
 }
 
 /**
- * Resolve a bet selection against a completed match result.
+ * Resolve a bet selection against a match result.
+ *
+ * Full-time markets are settled once the match is finished.
+ * Half-time markets are settled as soon as the HT score is available
+ * (captured by useLiveMatchTracker at the moment of phase transition).
+ * Second-half / cross-half markets require both a finished match AND
+ * a captured HT score.
  *
  * Supported market families:
- *   1X2 / Match Result / Full Time Result / Money Line
- *   Double Chance
- *   BTTS / Both Teams To Score / GG-NG
- *   Draw No Bet
- *   Odd / Even (total goals, home goals, away goals)
- *   Correct Score / Exact Score
- *   Over / Under (total goals, home goals, away goals)
- *   Total Goals Bands (0-1, 2-3, 4-6, 7+)
- *   Home / Away Team Total Goals (bands & over/under)
- *   Home / Away Team Exact Number of Goals
- *   Clean Sheet (home, away, team-specific)
- *   Winning Margin
- *   Win To Nil (home, away, team-specific)
- *   Either Team To Win Yes/No
- *   Home / Away Team No Bet (Draw No Bet variant)
- *   Handicap
- *   Tennis: Set Betting, Total Games / Total Rounds
+ *   1X2, Double Chance, BTTS, Over/Under, Draw No Bet, Odd/Even, Correct Score,
+ *   Total Goals Bands, Clean Sheet, Winning Margin, Win To Nil, Either Team To Win,
+ *   Home/Away Team No Bet, Home/Away Exact Goals, Handicap,
+ *   Half-time Result/Correct Score/Double Chance/Total Goals/Exact/Odd-Even/
+ *     Winning Margin/Draw No Bet/Clean Sheet/Win To Nil/Home+Away Totals,
+ *   Second Half Result/Correct Score/Total Goals/Exact/Odd-Even/Winning Margin/
+ *     Clean Sheet/Win To Nil/Home+Away Totals,
+ *   Win Both Halves, Win Either Half, Score In Both Halves (all team variants),
+ *   Half-time Result & Total Goals Over/Under, Second Half Result & Total Goals Over/Under,
+ *   Tennis: Set Betting / Total Games / Total Rounds
  */
 export function resolveSelection(
   selection: string,
   result: MatchResult
 ): "won" | "lost" | "pending" {
-  if (!isMatchFinished(result.matchStatus)) return "pending";
 
   const h = result.homeScore;
   const a = result.awayScore;
@@ -313,7 +336,204 @@ export function resolveSelection(
   const sel = selection.trim();
   const selLower = sel.toLowerCase();
 
-  // ── Direct quick-pick shortcuts (used by the bet slip homepage) ──────────
+  // ── HT score availability ────────────────────────────────────────────────
+  const htAvail =
+    result.htHomeScore !== null && result.htHomeScore !== undefined &&
+    result.htAwayScore !== null && result.htAwayScore !== undefined;
+  const htH     = htAvail ? (result.htHomeScore as number) : 0;
+  const htA     = htAvail ? (result.htAwayScore as number) : 0;
+  const htTotal = htH + htA;
+  // 2nd half scores (only meaningful once match is finished)
+  const h2H     = h - htH;
+  const h2A     = a - htA;
+  const h2Total = h2H + h2A;
+
+  const ftFinished          = isMatchFinished(result.matchStatus);
+  const secondHalfSettleable = ftFinished && htAvail;
+
+  // ── Extract the pick portion ──────────────────────────────────────────────
+  // e.g. "1 X 2 - 1" → pick = "1", "Winning Margin - Brentford by 2" → pick = "Brentford by 2"
+  const dashIdx = sel.lastIndexOf(" - ");
+  const pick     = dashIdx >= 0 ? sel.substring(dashIdx + 3).trim() : sel;
+  const pickLow  = pick.toLowerCase();
+
+  // ── Helpers ───────────────────────────────────────────────────────────────
+  function resolveResult(hg: number, ag: number, p: string): "won" | "lost" | "pending" {
+    if (p === "1") return hg > ag ? "won" : "lost";
+    if (p === "x" || p === "draw") return hg === ag ? "won" : "lost";
+    if (p === "2") return ag > hg ? "won" : "lost";
+    return "pending";
+  }
+  function resolveDoubleChance(hg: number, ag: number, p: string): "won" | "lost" | "pending" {
+    if (p === "1 or x" || p === "1x" || p === "home or draw") return hg >= ag ? "won" : "lost";
+    if (p === "1 or 2" || p === "12" || p === "home or away") return hg !== ag ? "won" : "lost";
+    if (p === "x or 2" || p === "x2" || p === "draw or away") return ag >= hg ? "won" : "lost";
+    return "pending";
+  }
+  function resolveDrawNoBet(hg: number, ag: number, p: string): "won" | "lost" | "pending" {
+    if (p === "1") return hg > ag ? "won" : hg === ag ? "pending" : "lost";
+    if (p === "2") return ag > hg ? "won" : hg === ag ? "pending" : "lost";
+    return "pending";
+  }
+  function resolveOddEven(val: number, p: string): "won" | "lost" | "pending" {
+    if (p === "odd")  return val % 2 !== 0 ? "won" : "lost";
+    if (p === "even") return val % 2 === 0 ? "won" : "lost";
+    return "pending";
+  }
+  function resolveCorrectScore(hg: number, ag: number, p: string): "won" | "lost" | "pending" {
+    const m = p.match(/(\d+)\s*[:\-]\s*(\d+)/);
+    if (m) return (hg === parseInt(m[1]) && ag === parseInt(m[2])) ? "won" : "lost";
+    return "pending";
+  }
+  function resolveWinToNil(hg: number, ag: number, p: string): "won" | "lost" | "pending" {
+    if (p === "1" || p === "yes") return (hg > 0 && ag === 0) ? "won" : "lost";
+    if (p === "2")                return (ag > 0 && hg === 0) ? "won" : "lost";
+    if (p === "no")               return ((hg > 0 && ag === 0) || (ag > 0 && hg === 0)) ? "lost" : "won";
+    return "pending";
+  }
+  function resolveCleanSheet(hg: number, ag: number, p: string, isHome: boolean, isAway: boolean): "won" | "lost" | "pending" {
+    if (isHome) {
+      if (p === "yes") return ag === 0 ? "won" : "lost";
+      if (p === "no")  return ag !== 0 ? "won" : "lost";
+    }
+    if (isAway) {
+      if (p === "yes") return hg === 0 ? "won" : "lost";
+      if (p === "no")  return hg !== 0 ? "won" : "lost";
+    }
+    // Generic (pick 1 = home clean sheet, pick 2 = away clean sheet)
+    if (p === "1") return ag === 0 ? "won" : "lost";
+    if (p === "2") return hg === 0 ? "won" : "lost";
+    if (p === "yes") return (hg === 0 || ag === 0) ? "won" : "lost";
+    if (p === "no")  return (hg > 0 && ag > 0) ? "won" : "lost";
+    return "pending";
+  }
+  function resolveWinningMargin(hg: number, ag: number, p: string, homeNameL: string, awayNameL: string): "won" | "lost" | "pending" {
+    if (p === "score draw") return (hg === ag && hg > 0) ? "won" : "lost";
+    if (p === "no goal")    return (hg === 0 && ag === 0) ? "won" : "lost";
+    const by4Plus = p.match(/by\s*4\+/);
+    const byN     = p.match(/by\s*(\d+)/);
+    if (by4Plus || byN) {
+      const isHome  = homeNameL ? p.includes(homeNameL) : false;
+      const isAway  = awayNameL ? p.includes(awayNameL) : false;
+      const margin  = isHome ? hg - ag : isAway ? ag - hg : Math.abs(hg - ag);
+      if (by4Plus) return margin >= 4 ? "won" : "lost";
+      if (byN)     return margin === parseInt(byN[1]) ? "won" : "lost";
+    }
+    return "pending";
+  }
+  function resolveTeamTotalBand(goals: number, p: string): "won" | "lost" | "pending" {
+    const band = parseBand(p);
+    if (band) return inBand(goals, band) ? "won" : "lost";
+    const m = p.match(/(over|under)\s*([\d.]+)/);
+    if (m) return m[1] === "over" ? (goals > parseFloat(m[2]) ? "won" : "lost") : (goals < parseFloat(m[2]) ? "won" : "lost");
+    return "pending";
+  }
+
+  // ── HALF-TIME MARKET BLOCK ────────────────────────────────────────────────
+  // Detect half-time market names:
+  const isHtMarket = selLower.includes("half-time") || selLower.includes("halftime") ||
+                     selLower.includes("half time");
+
+  if (isHtMarket) {
+    // Can only settle once we have the HT score
+    if (!htAvail) return "pending";
+
+    const homeL = result.homeTeam.toLowerCase();
+    const awayL = result.awayTeam.toLowerCase();
+
+    // Half-time Result
+    if (selLower.includes("half-time result") || selLower.includes("halftime result") || selLower.includes("half time result")) {
+      return resolveResult(htH, htA, pickLow);
+    }
+    // Half-time Correct Score
+    if (selLower.includes("half-time correct score") || selLower.includes("half-time exact score")) {
+      return resolveCorrectScore(htH, htA, pickLow);
+    }
+    // Half-time Double Chance
+    if (selLower.includes("half-time double chance")) {
+      return resolveDoubleChance(htH, htA, pickLow);
+    }
+    // Half-time Draw No Bet
+    if (selLower.includes("half-time draw no bet")) {
+      return resolveDrawNoBet(htH, htA, pickLow);
+    }
+    // Half-time Total Goals (Bands) / Exact Number of Goals / Odd or Even
+    if (selLower.includes("half-time total goals") || selLower.includes("half time total goals")) {
+      const band = parseBand(pick);
+      if (band) return inBand(htTotal, band) ? "won" : "lost";
+    }
+    if (selLower.includes("half-time exact number of goals") || selLower.includes("half time exact number")) {
+      const exact = parseInt(pick, 10);
+      if (!isNaN(exact)) return htTotal === exact ? "won" : "lost";
+    }
+    if ((selLower.includes("half-time") || selLower.includes("half time")) &&
+        (selLower.includes("odd or even") || selLower.includes("odd/even"))) {
+      if (!selLower.includes("home") && !selLower.includes("away")) {
+        return resolveOddEven(htTotal, pickLow);
+      }
+      if (selLower.includes("home")) return resolveOddEven(htH, pickLow);
+      if (selLower.includes("away")) return resolveOddEven(htA, pickLow);
+    }
+    // Half-time Winning Margin
+    if (selLower.includes("half-time winning margin") || selLower.includes("half time winning margin")) {
+      return resolveWinningMargin(htH, htA, pickLow, homeL, awayL);
+    }
+    // Half-time Clean Sheet
+    if (selLower.includes("half-time clean sheet") || selLower.includes("half time clean sheet")) {
+      const isHomeCs = selLower.includes("home");
+      const isAwayCs = selLower.includes("away");
+      return resolveCleanSheet(htH, htA, pickLow, isHomeCs, isAwayCs);
+    }
+    // Half-time Win To Nil
+    if (selLower.includes("win to nil") || selLower.includes("to win to nil")) {
+      if (selLower.includes("home")) {
+        if (pickLow === "yes") return (htH > htA && htA === 0) ? "won" : "lost";
+        if (pickLow === "no")  return (htH > htA && htA === 0) ? "lost" : "won";
+      }
+      if (selLower.includes("away")) {
+        if (pickLow === "yes") return (htA > htH && htH === 0) ? "won" : "lost";
+        if (pickLow === "no")  return (htA > htH && htH === 0) ? "lost" : "won";
+      }
+      return resolveWinToNil(htH, htA, pickLow);
+    }
+    // Half-time Home/Away Team Exact Number of Goals
+    if (selLower.includes("home team exact") || selLower.includes("home exact")) {
+      const ex = parseInt(pick, 10);
+      if (!isNaN(ex)) return htH === ex ? "won" : "lost";
+    }
+    if (selLower.includes("away team exact") || selLower.includes("away exact")) {
+      const ex = parseInt(pick, 10);
+      if (!isNaN(ex)) return htA === ex ? "won" : "lost";
+    }
+    // Half-time Home/Away Team Total Goals (Bands)
+    if (selLower.includes("home team total goals") || selLower.includes("home team total")) {
+      return resolveTeamTotalBand(htH, pickLow);
+    }
+    if (selLower.includes("away team total goals") || selLower.includes("away team total")) {
+      return resolveTeamTotalBand(htA, pickLow);
+    }
+    // Half-time Result and Total Goals Over/Under
+    if (selLower.includes("result and total goals") || selLower.includes("result & total")) {
+      // pick format: e.g. "1 and over 1.5" / "Home or Draw and Under 1.5"
+      const resultPick = pickLow.replace(/and.*$/, "").trim();
+      const ouMatch2   = pickLow.match(/(over|under)\s*([\d.]+)/);
+      const resultOk   = resolveDoubleChance(htH, htA, resultPick) === "won" ||
+                         resolveResult(htH, htA, resultPick) === "won";
+      if (ouMatch2) {
+        const line2   = parseFloat(ouMatch2[2]);
+        const totalOk = ouMatch2[1] === "over" ? htTotal > line2 : htTotal < line2;
+        return (resultOk && totalOk) ? "won" : "lost";
+      }
+    }
+
+    // Generic HT fallback: use 1/X/2 resolution
+    return resolveResult(htH, htA, pickLow);
+  }
+
+  // ── For all NON-HT markets, full-time score must be final ─────────────────
+  if (!ftFinished) return "pending";
+
+  // ── Direct quick-pick shortcuts (homepage bet slip) ───────────────────────
   if (sel === "1") return h > a ? "won" : "lost";
   if (sel === "X" || sel === "x") return h === a ? "won" : "lost";
   if (sel === "2") return a > h ? "won" : "lost";
@@ -323,18 +543,12 @@ export function resolveSelection(
   if (selLower === "1 or 2" || selLower === "12") return h !== a ? "won" : "lost";
   if (selLower === "x or 2" || selLower === "x2") return a >= h ? "won" : "lost";
 
-  // ── Over/Under standalone (e.g. "Over 2.5" with no market prefix) ────────
+  // ── Over/Under standalone ─────────────────────────────────────────────────
   const ouStandalone = selLower.match(/^(over|under)\s*([\d.]+)$/);
   if (ouStandalone) {
     const line = parseFloat(ouStandalone[2]);
     return ouStandalone[1] === "over" ? (total > line ? "won" : "lost") : (total < line ? "won" : "lost");
   }
-
-  // ── Extract the pick portion after the last " - " separator ──────────────
-  // e.g. "1 X 2 - 1" → pick = "1", "Winning Margin - Brentford by 2" → pick = "Brentford by 2"
-  const dashIdx = sel.lastIndexOf(" - ");
-  const pick     = dashIdx >= 0 ? sel.substring(dashIdx + 3).trim() : sel;
-  const pickLow  = pick.toLowerCase();
 
   // ── 1X2 / Match Result / Full Time Result / Money Line ───────────────────
   if (
@@ -588,6 +802,128 @@ export function resolveSelection(
   if (selLower.includes("total games") || selLower.includes("total rounds")) {
     const m = pickLow.match(/(over|under)\s*([\d.]+)/);
     if (m) return m[1] === "over" ? (total > parseFloat(m[2]) ? "won" : "lost") : (total < parseFloat(m[2]) ? "won" : "lost");
+  }
+
+  // ── SECOND-HALF MARKET BLOCK ─────────────────────────────────────────────
+  const isSecondHalfMarket = selLower.includes("second half");
+
+  if (isSecondHalfMarket) {
+    if (!secondHalfSettleable) return "pending"; // Need FT + HT score
+
+    const homeL = result.homeTeam.toLowerCase();
+    const awayL = result.awayTeam.toLowerCase();
+
+    if (selLower.includes("second half result"))            return resolveResult(h2H, h2A, pickLow);
+    if (selLower.includes("second half correct score"))     return resolveCorrectScore(h2H, h2A, pickLow);
+    if (selLower.includes("second half draw no bet"))       return resolveDrawNoBet(h2H, h2A, pickLow);
+    if (selLower.includes("second half winning margin"))    return resolveWinningMargin(h2H, h2A, pickLow, homeL, awayL);
+    if (selLower.includes("second half exact number of goals")) {
+      const ex = parseInt(pick, 10);
+      if (!isNaN(ex)) return h2Total === ex ? "won" : "lost";
+    }
+    if (selLower.includes("second half total goals")) {
+      const band = parseBand(pick);
+      if (band) return inBand(h2Total, band) ? "won" : "lost";
+    }
+    if (selLower.includes("odd or even") || selLower.includes("odd/even")) {
+      if (selLower.includes("home"))  return resolveOddEven(h2H, pickLow);
+      if (selLower.includes("away"))  return resolveOddEven(h2A, pickLow);
+      return resolveOddEven(h2Total, pickLow);
+    }
+    if (selLower.includes("home team clean sheet") || selLower.includes("home clean sheet")) {
+      if (pickLow === "yes") return h2A === 0 ? "won" : "lost";
+      if (pickLow === "no")  return h2A !== 0 ? "won" : "lost";
+    }
+    if (selLower.includes("away team clean sheet") || selLower.includes("away clean sheet")) {
+      if (pickLow === "yes") return h2H === 0 ? "won" : "lost";
+      if (pickLow === "no")  return h2H !== 0 ? "won" : "lost";
+    }
+    if (selLower.includes("home team to win to nil") || selLower.includes("home team win to nil")) {
+      if (pickLow === "yes") return (h2H > 0 && h2A === 0) ? "won" : "lost";
+      if (pickLow === "no")  return (h2H > 0 && h2A === 0) ? "lost" : "won";
+    }
+    if (selLower.includes("away team to win to nil") || selLower.includes("away team win to nil")) {
+      if (pickLow === "yes") return (h2A > 0 && h2H === 0) ? "won" : "lost";
+      if (pickLow === "no")  return (h2A > 0 && h2H === 0) ? "lost" : "won";
+    }
+    if (selLower.includes("home team total goals") || selLower.includes("home team total")) {
+      return resolveTeamTotalBand(h2H, pickLow);
+    }
+    if (selLower.includes("away team total goals") || selLower.includes("away team total")) {
+      return resolveTeamTotalBand(h2A, pickLow);
+    }
+    // Second Half Result and Total Goals Over/Under
+    if (selLower.includes("result and total goals") || selLower.includes("result & total")) {
+      const resultPick = pickLow.replace(/and.*$/, "").trim();
+      const ouMatch2   = pickLow.match(/(over|under)\s*([\d.]+)/);
+      const resultOk   = resolveDoubleChance(h2H, h2A, resultPick) === "won" ||
+                         resolveResult(h2H, h2A, resultPick) === "won";
+      if (ouMatch2) {
+        const line2   = parseFloat(ouMatch2[2]);
+        const totalOk = ouMatch2[1] === "over" ? h2Total > line2 : h2Total < line2;
+        return (resultOk && totalOk) ? "won" : "lost";
+      }
+    }
+    // Fallback: try 1/X/2 on 2H scores
+    return resolveResult(h2H, h2A, pickLow);
+  }
+
+  // ── CROSS-HALF MARKET BLOCK ───────────────────────────────────────────────
+  // Win Both Halves, Win Either Half, Score In Both Halves
+  // All require a finished match AND captured HT score.
+
+  if (selLower.includes("win both halves") || selLower.includes("to win both halves")) {
+    if (!secondHalfSettleable) return "pending";
+    const homeWonH1 = htH > htA;  const awayWonH1 = htA > htH;
+    const homeWonH2 = h2H > h2A;  const awayWonH2 = h2A > h2H;
+    if (selLower.includes("home team") || selLower.includes("home win both")) {
+      const winsBoth = homeWonH1 && homeWonH2;
+      if (pickLow === "yes") return winsBoth ? "won" : "lost";
+      if (pickLow === "no")  return !winsBoth ? "won" : "lost";
+      return winsBoth ? "won" : "lost";
+    }
+    if (selLower.includes("away team") || selLower.includes("away win both")) {
+      const winsBoth = awayWonH1 && awayWonH2;
+      if (pickLow === "yes") return winsBoth ? "won" : "lost";
+      if (pickLow === "no")  return !winsBoth ? "won" : "lost";
+      return winsBoth ? "won" : "lost";
+    }
+    // Generic pick "1" = home wins both, "2" = away wins both
+    if (pick === "1") return (homeWonH1 && homeWonH2) ? "won" : "lost";
+    if (pick === "2") return (awayWonH1 && awayWonH2) ? "won" : "lost";
+  }
+
+  if (selLower.includes("win either half") || selLower.includes("to win either half")) {
+    if (!secondHalfSettleable) return "pending";
+    const homeWonH1 = htH > htA;  const awayWonH1 = htA > htH;
+    const homeWonH2 = h2H > h2A;  const awayWonH2 = h2A > h2H;
+    if (selLower.includes("home team")) {
+      const winsEither = homeWonH1 || homeWonH2;
+      if (pickLow === "yes") return winsEither ? "won" : "lost";
+      if (pickLow === "no")  return !winsEither ? "won" : "lost";
+      return winsEither ? "won" : "lost";
+    }
+    if (selLower.includes("away team")) {
+      const winsEither = awayWonH1 || awayWonH2;
+      if (pickLow === "yes") return winsEither ? "won" : "lost";
+      if (pickLow === "no")  return !winsEither ? "won" : "lost";
+      return winsEither ? "won" : "lost";
+    }
+    if (pick === "1") return (homeWonH1 || homeWonH2) ? "won" : "lost";
+    if (pick === "2") return (awayWonH1 || awayWonH2) ? "won" : "lost";
+  }
+
+  if (selLower.includes("score in both halves")) {
+    if (!secondHalfSettleable) return "pending";
+    // "Score In Both Halves" by team: did the team score in EACH half?
+    if (selLower.includes("home team") || pick === "1") {
+      return (htH > 0 && h2H > 0) ? "won" : "lost";
+    }
+    if (selLower.includes("away team") || pick === "2") {
+      return (htA > 0 && h2A > 0) ? "won" : "lost";
+    }
+    // Generic: either team scored in both halves (uncommon but safe fallback)
+    return ((htH > 0 && h2H > 0) || (htA > 0 && h2A > 0)) ? "won" : "lost";
   }
 
   // ── Generic fallback using the extracted pick ─────────────────────────────
