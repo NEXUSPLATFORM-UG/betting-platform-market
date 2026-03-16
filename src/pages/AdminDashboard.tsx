@@ -76,6 +76,11 @@ export default function AdminDashboard() {
   const [walletAction, setWalletAction] = useState<"add" | "remove">("add");
   const [walletSaving, setWalletSaving] = useState(false);
 
+  // Transactions state
+  const [txDialog, setTxDialog] = useState<AdminUser | null>(null);
+  const [txList, setTxList] = useState<any[]>([]);
+  const [txLoading, setTxLoading] = useState(false);
+
   // Redirect if not admin
   useEffect(() => {
     if (!loading && (!user || user.email !== ADMIN_EMAIL)) {
@@ -154,6 +159,21 @@ export default function AdminDashboard() {
   const handleToggleActive = async (slide: CarouselSlide) => {
     if (!slide.id) return;
     await updateDoc(doc(db, "carousel_slides", slide.id), { active: !slide.active });
+  };
+
+  const openTxDialog = async (u: AdminUser) => {
+    setTxDialog(u);
+    setTxList([]);
+    setTxLoading(true);
+    try {
+      const q = query(collection(db, "users", u.uid, "transactions"), orderBy("createdAt", "desc"));
+      const snap = await getDocs(q);
+      setTxList(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+    } catch {
+      setTxList([]);
+    } finally {
+      setTxLoading(false);
+    }
   };
 
   const handleWalletAction = async () => {
@@ -313,13 +333,19 @@ export default function AdminDashboard() {
                       <p className="text-[9px] text-muted-foreground truncate">{u.email}</p>
                     </div>
                     <div className="text-right">
-                      <p className="font-bold text-foreground text-[11px]">{(u.balance || 0).toLocaleString()}</p>
-                      {(u.bonusBalance || 0) > 0 && <p className="text-[8px] text-accent">{(u.bonusBalance || 0).toLocaleString()} bonus</p>}
+                      <p className="font-bold text-foreground text-[11px]">UGX {(u.balance || 0).toLocaleString()}</p>
                     </div>
                     <span className="hidden sm:block text-[9px] text-muted-foreground">
                       {u.createdAt?.toDate ? u.createdAt.toDate().toLocaleDateString() : "—"}
                     </span>
                     <div className="flex gap-1">
+                      <button
+                        onClick={() => openTxDialog(u)}
+                        className="w-6 h-6 flex items-center justify-center rounded bg-muted text-muted-foreground hover:text-foreground"
+                        title="View transactions"
+                      >
+                        <Eye size={11} />
+                      </button>
                       <button
                         onClick={() => { setWalletDialog(u); setWalletAction("add"); setWalletAmount(""); }}
                         className="w-6 h-6 flex items-center justify-center rounded bg-[hsl(var(--success))]/15 text-[hsl(var(--success))] hover:bg-[hsl(var(--success))]/30"
@@ -435,6 +461,45 @@ export default function AdminDashboard() {
               </Button>
             </div>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Transactions Dialog */}
+      <Dialog open={!!txDialog} onOpenChange={(o) => { if (!o) setTxDialog(null); }}>
+        <DialogContent className="bg-card max-w-md max-h-[80vh] flex flex-col">
+          <DialogHeader>
+            <DialogTitle className="text-foreground text-sm">
+              Transactions — {txDialog?.fullName || txDialog?.email}
+            </DialogTitle>
+          </DialogHeader>
+          {txDialog && (
+            <div className="flex-1 overflow-y-auto space-y-1 mt-2">
+              <div className="bg-muted/40 rounded-lg px-3 py-2 mb-3">
+                <p className="text-[10px] text-muted-foreground">Main Balance</p>
+                <p className="text-base font-bold text-foreground">UGX {(txDialog.balance || 0).toLocaleString()}</p>
+              </div>
+              {txLoading ? (
+                <div className="flex justify-center py-8"><Loader2 className="animate-spin text-muted-foreground" size={20} /></div>
+              ) : txList.length === 0 ? (
+                <p className="text-sm text-muted-foreground text-center py-6">No transactions found</p>
+              ) : (
+                txList.map(tx => (
+                  <div key={tx.id} className="flex justify-between items-center px-3 py-2 rounded-lg bg-muted/30 text-xs">
+                    <div>
+                      <p className="font-semibold text-foreground">{tx.type}</p>
+                      <p className="text-[9px] text-muted-foreground">{tx.date || "—"} · {tx.method || "—"}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className={`font-bold ${tx.amount > 0 ? "text-[hsl(var(--success))]" : "text-destructive"}`}>
+                        {tx.amount > 0 ? "+" : ""}{(tx.amount || 0).toLocaleString()} UGX
+                      </p>
+                      <p className="text-[9px] text-muted-foreground">{tx.status || "—"}</p>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
         </DialogContent>
       </Dialog>
 
