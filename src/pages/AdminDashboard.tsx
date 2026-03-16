@@ -81,12 +81,30 @@ export default function AdminDashboard() {
   const [txList, setTxList] = useState<any[]>([]);
   const [txLoading, setTxLoading] = useState(false);
 
+  // Platform wallet balance from payment API
+  const [mainBalance, setMainBalance] = useState<number | null>(null);
+  const [mainBalanceLoading, setMainBalanceLoading] = useState(true);
+
   // Redirect if not admin
   useEffect(() => {
     if (!loading && (!user || user.email !== ADMIN_EMAIL)) {
       navigate("/");
     }
   }, [user, loading, navigate]);
+
+  // Fetch platform wallet balance from payment API
+  useEffect(() => {
+    if (!user || user.email !== ADMIN_EMAIL) return;
+    setMainBalanceLoading(true);
+    fetch("https://function-bun-production-ac72.up.railway.app/api/wallet/balance")
+      .then(r => r.json())
+      .then(data => {
+        const bal = data?.balance ?? data?.amount ?? data?.data?.balance ?? null;
+        setMainBalance(bal !== null ? Number(bal) : null);
+      })
+      .catch(() => setMainBalance(null))
+      .finally(() => setMainBalanceLoading(false));
+  }, [user]);
 
   // Load carousel slides
   useEffect(() => {
@@ -228,13 +246,23 @@ export default function AdminDashboard() {
 
       <div className="max-w-5xl mx-auto px-3 py-4">
         {/* Stats */}
-        <div className="grid grid-cols-3 gap-3 mb-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
           <div className="bg-card border border-border rounded-xl p-3 md:p-4">
             <p className="text-[10px] text-muted-foreground">Total Users</p>
             <p className="text-xl font-bold text-foreground">{users.length}</p>
           </div>
+          <div className="bg-primary/10 border border-primary/30 rounded-xl p-3 md:p-4">
+            <p className="text-[10px] text-primary font-semibold uppercase tracking-wide">Main Balance</p>
+            {mainBalanceLoading ? (
+              <Loader2 size={16} className="animate-spin text-primary mt-1" />
+            ) : mainBalance !== null ? (
+              <p className="text-xl font-bold text-primary">UGX {mainBalance.toLocaleString()}</p>
+            ) : (
+              <p className="text-sm text-muted-foreground mt-1">Unavailable</p>
+            )}
+          </div>
           <div className="bg-card border border-border rounded-xl p-3 md:p-4">
-            <p className="text-[10px] text-muted-foreground">Total Balance</p>
+            <p className="text-[10px] text-muted-foreground">Users Total Balance</p>
             <p className="text-xl font-bold text-accent">UGX {totalBalance.toLocaleString()}</p>
           </div>
           <div className="bg-card border border-border rounded-xl p-3 md:p-4">
