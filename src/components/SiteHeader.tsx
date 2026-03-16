@@ -39,14 +39,14 @@ const SiteHeader = () => {
           <div className="flex gap-1 md:gap-2 items-center">
             {isLoggedIn ? (
               <>
-                <div className="flex items-center gap-1">
-                  <div onClick={() => navigate("/dashboard")} className="flex items-center gap-0.5 bg-secondary px-2 md:px-3 py-0.5 md:py-1 rounded-full cursor-pointer hover:opacity-90 transition-opacity">
+                <div className="flex items-center gap-0.5 bg-secondary px-2 md:px-3 py-0.5 md:py-1 rounded-full">
+                  <div onClick={() => navigate("/dashboard")} className="flex items-center gap-0.5 cursor-pointer hover:opacity-90 transition-opacity">
                     <span className="text-[8px] md:text-[9px] text-primary-foreground/70">UGX.</span>
                     <span className="text-[9px] md:text-xs font-bold text-accent">{balance.toLocaleString()}</span>
                   </div>
                   <button
                     onClick={() => navigate("/deposit")}
-                    className="w-5 h-5 md:w-6 md:h-6 flex items-center justify-center rounded-full bg-accent text-accent-foreground hover:opacity-90 transition-opacity cursor-pointer"
+                    className="ml-1 flex items-center justify-center text-accent hover:opacity-90 transition-opacity cursor-pointer"
                     title="Deposit"
                     data-testid="button-deposit"
                   >
