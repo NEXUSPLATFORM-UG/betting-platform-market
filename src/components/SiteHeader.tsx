@@ -9,7 +9,7 @@ import sportTalkIcon from "@/assets/nav-sporttalk.png";
 import contactIcon from "@/assets/nav-contact.png";
 import AuthModal from "@/components/AuthModal";
 import { useAuth } from "@/contexts/AuthContext";
-import { User, LogOut, LayoutDashboard } from "lucide-react";
+import { User, LogOut, LayoutDashboard, PlusCircle } from "lucide-react";
 
 const ADMIN_EMAIL = "mainplatform.nexus@gmail.com";
 
@@ -39,18 +39,27 @@ const SiteHeader = () => {
           <div className="flex gap-1 md:gap-2 items-center">
             {isLoggedIn ? (
               <>
-                <div onClick={() => navigate("/dashboard")} className="flex items-center gap-1.5 cursor-pointer hover:opacity-90 transition-opacity">
-                  <div className="flex items-center gap-0.5 bg-secondary px-2 md:px-3 py-0.5 md:py-1 rounded-full">
+                <div className="flex items-center gap-1">
+                  <div onClick={() => navigate("/dashboard")} className="flex items-center gap-0.5 bg-secondary px-2 md:px-3 py-0.5 md:py-1 rounded-full cursor-pointer hover:opacity-90 transition-opacity">
                     <span className="text-[8px] md:text-[9px] text-primary-foreground/70">UGX.</span>
                     <span className="text-[9px] md:text-xs font-bold text-accent">{balance.toLocaleString()}</span>
                   </div>
-                  {bonusBalance > 0 && (
-                    <div className="flex items-center gap-0.5 bg-accent/20 border border-accent/40 px-1.5 md:px-2 py-0.5 md:py-1 rounded-full">
-                      <span className="text-[7px] md:text-[8px] text-accent font-black">FREE</span>
-                      <span className="text-[8px] md:text-[9px] font-bold text-accent">{bonusBalance.toLocaleString()}</span>
-                    </div>
-                  )}
+                  <button
+                    onClick={() => navigate("/deposit")}
+                    className="w-5 h-5 md:w-6 md:h-6 flex items-center justify-center rounded-full bg-accent text-accent-foreground hover:opacity-90 transition-opacity cursor-pointer"
+                    title="Deposit"
+                    data-testid="button-deposit"
+                  >
+                    <PlusCircle size={12} className="md:hidden" />
+                    <PlusCircle size={14} className="hidden md:block" />
+                  </button>
                 </div>
+                {bonusBalance > 0 && (
+                  <div className="flex items-center gap-0.5 bg-accent/20 border border-accent/40 px-1.5 md:px-2 py-0.5 md:py-1 rounded-full">
+                    <span className="text-[7px] md:text-[8px] text-accent font-black">FREE</span>
+                    <span className="text-[8px] md:text-[9px] font-bold text-accent">{bonusBalance.toLocaleString()}</span>
+                  </div>
+                )}
                 <div onClick={() => navigate("/dashboard")} className="w-5 h-5 md:w-7 md:h-7 rounded-full bg-bet-blue flex items-center justify-center cursor-pointer hover:opacity-90 transition-opacity">
                   <User size={10} className="md:hidden text-primary-foreground" />
                   <User size={12} className="hidden md:block text-primary-foreground" />
