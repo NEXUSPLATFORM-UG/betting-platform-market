@@ -151,9 +151,10 @@ const Dashboard = () => {
   const fetchBanks = async () => {
     setBanksLoading(true);
     try {
-      const res = await fetch(`${API}/banks`);
+      const res = await fetch(`${API}/banks?country=UG`);
       const data = await res.json();
-      const list = Array.isArray(data) ? data : (data?.data ?? []);
+      // Backend returns { ok: true, fincra: { success: true, data: [...] } }
+      const list = data?.fincra?.data ?? data?.data ?? [];
       setBanks(list.map((b: any) => ({ name: b.name || b.bankName, code: b.code || b.bankCode })));
     } catch {
       toast.error("Could not load banks list");
@@ -171,6 +172,9 @@ const Dashboard = () => {
   };
 
   // ── Checkout deposit ──────────────────────────────────────────
+  // NOTE: Fincra live account supports NGN for card + bank_transfer.
+  // UGX is only supported for mobile_money but requires a UGX wallet on the account.
+  // We use NGN checkout (card + bank_transfer) for reliable payments.
   const handleCheckout = async () => {
     const amount = parseInt(depositAmount);
     if (!amount || amount < 500) { toast.error("Minimum deposit is UGX 500"); return; }
@@ -183,7 +187,7 @@ const Dashboard = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           amount,
-          currency: "UGX",
+          currency: "NGN",
           reference,
           customer: {
             name: profile.fullName || user.email?.split("@")[0] || "Customer",
@@ -192,13 +196,14 @@ const Dashboard = () => {
           redirectUrl: `${window.location.origin}/payment-success?ref=${reference}&amount=${amount}`,
           feeBearer: "business",
           settlementDestination: "wallet",
-          paymentMethods: ["card", "bank_transfer", "mobile_money"],
+          paymentMethods: ["card", "bank_transfer"],
           metadata: { userId: user.uid, amount },
         }),
       });
       const data = await res.json();
-      const link = data?.fincra?.data?.link || data?.fincra?.link || data?.link || data?.data?.link;
-      if (link) {
+      // Backend response: { ok: true, reference, fincra: { status: true, data: { link: "..." } } }
+      const link = data?.fincra?.data?.link;
+      if (data?.ok && link) {
         setCheckoutRef(reference);
         localStorage.setItem("pendingDepositRef", reference);
         localStorage.setItem("pendingDepositAmount", String(amount));
@@ -206,7 +211,8 @@ const Dashboard = () => {
         setDepositOpen(false);
         setCheckoutIframeOpen(true);
       } else {
-        const msg = data?.message || data?.fincra?.message || "Could not create payment session";
+        // Backend error: { ok: false, message, details: { message: "..." } }
+        const msg = data?.details?.message || data?.details?.error || data?.message || "Could not create payment session";
         toast.error(msg);
       }
     } catch (e: any) {
@@ -222,24 +228,20 @@ const Dashboard = () => {
     try {
       const res = await fetch(`${API}/payments/checkout/verify/${encodeURIComponent(checkoutRef)}`);
       const data = await res.json();
-      const isOk =
-        data?.fincra?.data?.status === "successful" ||
-        data?.fincra?.status === "successful" ||
-        data?.status === "successful" ||
-        data?.fincra?.data?.status === "success" ||
-        data?.status === "success";
-      const paidAmt =
-        data?.fincra?.data?.amount || data?.fincra?.amount || data?.amount ||
-        parseInt(localStorage.getItem("pendingDepositAmount") || "0");
+      // Backend response: { ok: true, fincra: { status: true, data: { status: "successful", amount: ... } } }
+      const payStatus = data?.fincra?.data?.status || data?.fincra?.status;
+      const isOk = payStatus === "successful" || payStatus === "success" || payStatus === "paid";
+      const pendingAmt = parseInt(localStorage.getItem("pendingDepositAmount") || "0");
+      const paidAmt = data?.fincra?.data?.amount || pendingAmt;
       if (isOk && paidAmt > 0) {
-        await creditBalance(paidAmt, "Checkout (Card/Bank/Mobile Money)");
+        await creditBalance(paidAmt, "Checkout (Card/Bank Transfer)");
         toast.success(`UGX ${paidAmt.toLocaleString()} deposited successfully!`);
         setCheckoutIframeOpen(false);
         localStorage.removeItem("pendingDepositRef");
         localStorage.removeItem("pendingDepositAmount");
         setActiveTab("wallet");
       } else {
-        toast.error("Payment not confirmed yet. Complete payment in the window then try again.");
+        toast.error("Payment not confirmed yet. Complete payment in the Fincra window first, then click \"I've Paid\".");
       }
     } catch (e: any) {
       toast.error("Verification failed. Please try again.");
@@ -248,7 +250,7 @@ const Dashboard = () => {
     }
   };
 
-  // ── Direct charge (card) ──────────────────────────────────────
+  // ── Direct charge (card) — uses NGN, the only currency Fincra live supports for card ──
   const handleDirectCharge = async () => {
     const amount = parseInt(depositAmount);
     if (!amount || amount < 500) { toast.error("Minimum deposit is UGX 500"); return; }
@@ -263,7 +265,7 @@ const Dashboard = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           amount,
-          currency: "UGX",
+          currency: "NGN",
           type: "card",
           reference,
           customer: {
@@ -275,26 +277,32 @@ const Dashboard = () => {
               number: cardNum.replace(/\s/g, ""),
               cvv: cardCVV,
               expiryMonth: cardExpM.padStart(2, "0"),
-              expiryYear: cardExpY,
+              expiryYear: cardExpY.length === 2 ? `20${cardExpY}` : cardExpY,
             },
           },
           metadata: { userId: user.uid },
         }),
       });
       const data = await res.json();
-      const chargeId = data?.fincra?.data?.chargeId || data?.chargeId || data?.data?.chargeId || data?.fincra?.data?.id;
-      const status = data?.fincra?.data?.status || data?.status;
-      if (chargeId || status === "pending") {
-        setDirectChargeId(chargeId || "");
-        setDirectStep("otp");
-        toast.success("OTP sent to your phone/email");
-      } else if (status === "successful" || status === "success") {
+      if (!data?.ok) {
+        const msg = data?.details?.message || data?.details?.error || data?.message || "Card charge failed";
+        toast.error(msg);
+        return;
+      }
+      // chargeId is at data._id in Fincra's response
+      const chargeId = data?.fincra?.data?._id || data?.fincra?.data?.chargeId || data?.fincra?.data?.id;
+      const status = data?.fincra?.data?.status;
+      if (status === "successful" || status === "success") {
         const paidAmt = data?.fincra?.data?.amount || amount;
         await creditBalance(paidAmt, "Direct Charge (Card)");
         toast.success(`UGX ${paidAmt.toLocaleString()} deposited!`);
         setDirectStep("done");
+      } else if (chargeId) {
+        setDirectChargeId(chargeId);
+        setDirectStep("otp");
+        toast.success("OTP sent to your phone/email. Enter it below.");
       } else {
-        const msg = data?.message || data?.fincra?.message || "Card charge failed. Check card details.";
+        const msg = data?.details?.message || data?.message || "Card charge failed. Check card details.";
         toast.error(msg);
       }
     } catch (e: any) {
@@ -308,13 +316,19 @@ const Dashboard = () => {
     if (!directOTP) { toast.error("Enter the OTP"); return; }
     setOtpLoading(true);
     try {
+      // First authorize with OTP
       const res = await fetch(`${API}/direct-charge/${encodeURIComponent(directChargeId)}/authorize`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ otp: directOTP }),
       });
       const data = await res.json();
-      const status = data?.fincra?.data?.status || data?.status;
+      if (!data?.ok) {
+        const msg = data?.details?.message || data?.details?.error || data?.message || "OTP verification failed";
+        toast.error(msg);
+        return;
+      }
+      const status = data?.fincra?.data?.status;
       if (status === "successful" || status === "success") {
         const amount = parseInt(depositAmount);
         const paidAmt = data?.fincra?.data?.amount || amount;
@@ -322,10 +336,10 @@ const Dashboard = () => {
         toast.success(`UGX ${paidAmt.toLocaleString()} deposited!`);
         setDirectStep("done");
       } else {
-        // Try verify
+        // Verify independently to confirm
         const vRes = await fetch(`${API}/direct-charge/${encodeURIComponent(directChargeId)}/verify`);
         const vData = await vRes.json();
-        const vStatus = vData?.fincra?.data?.status || vData?.status;
+        const vStatus = vData?.fincra?.data?.status;
         if (vStatus === "successful" || vStatus === "success") {
           const amount = parseInt(depositAmount);
           const paidAmt = vData?.fincra?.data?.amount || amount;
@@ -333,7 +347,7 @@ const Dashboard = () => {
           toast.success(`UGX ${paidAmt.toLocaleString()} deposited!`);
           setDirectStep("done");
         } else {
-          toast.error(data?.message || "OTP verification failed");
+          toast.error(data?.details?.message || data?.message || "OTP verification failed");
         }
       }
     } catch (e: any) {
@@ -360,7 +374,7 @@ const Dashboard = () => {
     }
   };
 
-  // ── Mobile money deposit ──────────────────────────────────────
+  // ── Mobile money deposit — opens Fincra checkout with mobile_money payment method ──
   const handleMomoDeposit = async () => {
     const amount = parseInt(depositAmount);
     if (!amount || amount < 500) { toast.error("Minimum deposit is UGX 500"); return; }
@@ -370,40 +384,43 @@ const Dashboard = () => {
     try {
       const reference = `momo-dep-${user.uid.slice(0, 8)}-${Date.now()}`;
       setMomoDepRef(reference);
-      const res = await fetch(`${API}/direct-charge/initiate`, {
+      // Use checkout session with mobile_money — works for UGX with this Fincra account
+      const res = await fetch(`${API}/payments/checkout/session`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           amount,
           currency: "UGX",
-          type: "mobile_money",
           reference,
           customer: {
             name: profile.fullName || user.email?.split("@")[0] || "Customer",
             email: user.email || "user@betmali.com",
-          },
-          paymentMethod: {
             mobileNumber: momoDepPhone,
-            mobileMoneyCode: momoDepProvider,
-            country: "UG",
           },
-          metadata: { userId: user.uid },
+          redirectUrl: `${window.location.origin}/payment-success?ref=${reference}&amount=${amount}`,
+          feeBearer: "business",
+          settlementDestination: "wallet",
+          paymentMethods: ["mobile_money"],
+          metadata: { userId: user.uid, mobileNumber: momoDepPhone, provider: momoDepProvider },
         }),
       });
       const data = await res.json();
-      const chargeId = data?.fincra?.data?.chargeId || data?.chargeId || data?.data?.chargeId;
-      const status = data?.fincra?.data?.status || data?.status;
-      if (chargeId || status === "pending") {
-        setMomoDepChargeId(chargeId || "");
-        setMomoDepStep("otp");
-        toast.success("Check your phone and approve the payment prompt");
-      } else if (status === "successful" || status === "success") {
-        const paidAmt = data?.fincra?.data?.amount || amount;
-        await creditBalance(paidAmt, `Mobile Money (${momoDepProvider})`);
-        toast.success(`UGX ${paidAmt.toLocaleString()} deposited!`);
-        setMomoDepStep("done");
+      if (!data?.ok) {
+        const msg = data?.details?.message || data?.details?.error || data?.message || "Mobile money payment failed";
+        toast.error(msg);
+        return;
+      }
+      const link = data?.fincra?.data?.link;
+      if (link) {
+        localStorage.setItem("pendingDepositRef", reference);
+        localStorage.setItem("pendingDepositAmount", String(amount));
+        setCheckoutRef(reference);
+        setCheckoutIframeUrl(link);
+        setDepositOpen(false);
+        setMomoDepStep("otp"); // re-use the "otp" step to show checkout iframe is open
+        setCheckoutIframeOpen(true);
       } else {
-        toast.error(data?.message || data?.fincra?.message || "Mobile money charge failed");
+        toast.error("Could not generate mobile money payment link");
       }
     } catch (e: any) {
       toast.error(e.message || "Mobile money deposit failed");
@@ -413,32 +430,12 @@ const Dashboard = () => {
   };
 
   const handleMomoOTP = async () => {
-    if (!momoDepOTP && !momoDepChargeId) { toast.error("Enter the OTP / PIN"); return; }
-    setMomoOtpLoading(true);
-    try {
-      const res = await fetch(`${API}/direct-charge/${encodeURIComponent(momoDepChargeId)}/authorize`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ otp: momoDepOTP }),
-      });
-      const data = await res.json();
-      const status = data?.fincra?.data?.status || data?.status;
-      if (status === "successful" || status === "success") {
-        const amount = parseInt(depositAmount);
-        await creditBalance(amount, `Mobile Money (${momoDepProvider})`);
-        toast.success(`UGX ${amount.toLocaleString()} deposited!`);
-        setMomoDepStep("done");
-      } else {
-        toast.error(data?.message || "Confirmation failed");
-      }
-    } catch (e: any) {
-      toast.error(e.message || "Confirmation failed");
-    } finally {
-      setMomoOtpLoading(false);
-    }
+    // Re-used for mobile money — triggers checkout verify
+    await handleVerifyCheckout();
+    setMomoDepStep("done");
   };
 
-  // ── Bank withdraw ─────────────────────────────────────────────
+  // ── Bank withdraw — POST /payouts/bank ─────────────────────────
   const handleBankWithdraw = async () => {
     const amount = parseInt(withdrawAmount);
     if (!amount || amount < 500) { toast.error("Minimum withdrawal is UGX 500"); return; }
@@ -457,7 +454,6 @@ const Dashboard = () => {
           amount,
           description: "BetMali withdrawal",
           customerReference: reference,
-          paymentScheme: "NIP",
           beneficiary: {
             name: withdrawAcctName || profile.fullName || "Customer",
             accountNumber: withdrawAcctNum,
@@ -469,13 +465,15 @@ const Dashboard = () => {
         }),
       });
       const data = await res.json();
-      if (data?.status === "success" || data?.fincra?.status === "success" || res.ok) {
+      // Backend returns { ok: true, fincra: {...} } on success (HTTP 201)
+      if (data?.ok) {
         await withdraw(amount, `Bank (${withdrawBankCode})`);
-        toast.success(`UGX ${amount.toLocaleString()} withdrawal initiated!`);
+        toast.success(`UGX ${amount.toLocaleString()} withdrawal initiated! Processing within 24 hours.`);
         setWithdrawOpen(false);
         setWithdrawAmount(""); setWithdrawAcctNum(""); setWithdrawBankCode(""); setWithdrawAcctName("");
       } else {
-        toast.error(data?.message || data?.fincra?.message || "Withdrawal failed");
+        const msg = data?.details?.message || data?.details?.error || data?.message || "Withdrawal failed";
+        toast.error(msg);
       }
     } catch (e: any) {
       toast.error(e.message || "Withdrawal failed");
@@ -484,7 +482,7 @@ const Dashboard = () => {
     }
   };
 
-  // ── Mobile money withdraw ─────────────────────────────────────
+  // ── Mobile money withdraw — POST /payouts/mobile-money ────────
   const handleMomoWithdraw = async () => {
     const amount = parseInt(withdrawAmount);
     if (!amount || amount < 500) { toast.error("Minimum withdrawal is UGX 500"); return; }
@@ -513,13 +511,15 @@ const Dashboard = () => {
         }),
       });
       const data = await res.json();
-      if (data?.status === "success" || data?.fincra?.status === "success" || res.ok) {
+      // Backend returns { ok: true, fincra: {...} } on success (HTTP 201)
+      if (data?.ok) {
         await withdraw(amount, `Mobile Money (${momoWdwProvider})`);
-        toast.success(`UGX ${amount.toLocaleString()} withdrawal initiated to ${momoWdwPhone}!`);
+        toast.success(`UGX ${amount.toLocaleString()} sent to ${momoWdwPhone}. Processing shortly.`);
         setWithdrawOpen(false);
         setWithdrawAmount(""); setMomoWdwPhone("");
       } else {
-        toast.error(data?.message || data?.fincra?.message || "Mobile money withdrawal failed");
+        const msg = data?.details?.message || data?.details?.error || data?.message || "Mobile money withdrawal failed";
+        toast.error(msg);
       }
     } catch (e: any) {
       toast.error(e.message || "Mobile money withdrawal failed");
@@ -813,7 +813,7 @@ const Dashboard = () => {
           {/* ── Checkout ── */}
           {depositMethod === "checkout" && (
             <div className="space-y-3">
-              <p className="text-[11px] text-muted-foreground">Pay securely with card, bank transfer, or mobile money via hosted checkout. The payment page will open in a secure window below.</p>
+              <p className="text-[11px] text-muted-foreground">Pay securely with card or bank transfer via Fincra hosted checkout. A secure payment window will open below — complete payment then click "I've Paid".</p>
               <Button className="w-full gap-2" onClick={handleCheckout} disabled={checkoutLoading || !depositAmount}>
                 {checkoutLoading ? <><Loader2 size={14} className="animate-spin" /> Creating session...</> : <><Globe size={14} /> Open Secure Checkout</>}
               </Button>
@@ -878,6 +878,7 @@ const Dashboard = () => {
           {/* ── Mobile Money Deposit ── */}
           {depositMethod === "mobile" && momoDepStep === "form" && (
             <div className="space-y-3">
+              <p className="text-[11px] text-muted-foreground">Enter your details to open a mobile money checkout page. Follow the payment instructions on the Fincra checkout screen.</p>
               <div>
                 <Label className="text-xs text-muted-foreground">Mobile Money Provider</Label>
                 <select value={momoDepProvider} onChange={e => setMomoDepProvider(e.target.value)}
@@ -890,7 +891,7 @@ const Dashboard = () => {
                 <Input value={momoDepPhone} onChange={e => setMomoDepPhone(e.target.value)} placeholder="+256700000000" className="mt-1 text-sm" />
               </div>
               <Button className="w-full gap-2" onClick={handleMomoDeposit} disabled={momoDepLoading || !depositAmount}>
-                {momoDepLoading ? <><Loader2 size={14} className="animate-spin" /> Initiating...</> : <><Smartphone size={14} /> Send Payment Prompt</>}
+                {momoDepLoading ? <><Loader2 size={14} className="animate-spin" /> Opening checkout...</> : <><Smartphone size={14} /> Open Mobile Money Checkout</>}
               </Button>
             </div>
           )}
