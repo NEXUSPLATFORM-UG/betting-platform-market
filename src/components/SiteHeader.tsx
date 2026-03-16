@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import betmaliLogo from "@/assets/betmali-logo.png";
 import virtualIcon from "@/assets/virtual-soccer-icon.png";
@@ -8,7 +8,7 @@ import resultIcon from "@/assets/nav-result.png";
 import sportTalkIcon from "@/assets/nav-sporttalk.png";
 import contactIcon from "@/assets/nav-contact.png";
 import AuthModal from "@/components/AuthModal";
-import { fincraSupportsCard, fincraSupportsMobile, fincraCheckoutMethods, getMinDeposit } from "@/lib/currency";
+import { fincraSupportsCard, fincraSupportsMobile, fincraCheckoutMethods, getMinDeposit, getMobileMoneyProviders } from "@/lib/currency";
 import { useAuth } from "@/contexts/AuthContext";
 import {
   User, LogOut, LayoutDashboard, PlusCircle, Globe, Loader2,
@@ -23,10 +23,6 @@ import { toast } from "sonner";
 const API = "https://function-bun-production-4110.up.railway.app";
 const ADMIN_EMAIL = "mainplatform.nexus@gmail.com";
 
-const UG_MOBILE_MONEY = [
-  { label: "MTN Mobile Money", code: "MTN_UGA" },
-  { label: "Airtel Money", code: "AIRTEL_UGA" },
-];
 
 const navItems = [
   { label: "SPORT", path: "/", comingSoon: false, icon: sportIcon },
@@ -63,6 +59,11 @@ const SiteHeader = () => {
     available: m.val === "direct" ? cardOk : m.val === "mobile" ? mobileOk : true,
   })), [cardOk, mobileOk]);
 
+  const mobileProviders = useMemo(() => getMobileMoneyProviders(currency), [currency]);
+  useEffect(() => {
+    setMomoProvider(mobileProviders[0]?.code || "");
+  }, [currency]);
+
   // Checkout flow
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [checkoutIframeUrl, setCheckoutIframeUrl] = useState("");
@@ -84,7 +85,7 @@ const SiteHeader = () => {
 
   // Mobile money flow
   const [momoPhone, setMomoPhone] = useState("");
-  const [momoProvider, setMomoProvider] = useState("MTN_UGA");
+  const [momoProvider, setMomoProvider] = useState(() => getMobileMoneyProviders("UGX")[0]?.code || "");
   const [momoLoading, setMomoLoading] = useState(false);
   const [momoStep, setMomoStep] = useState<"form" | "otp" | "done">("form");
   const [momoChargeId, setMomoChargeId] = useState("");
@@ -591,7 +592,7 @@ const SiteHeader = () => {
                 <Label className="text-xs text-muted-foreground">Provider</Label>
                 <select value={momoProvider} onChange={e => setMomoProvider(e.target.value)}
                   className="mt-1 w-full text-sm border border-input rounded-md px-3 py-2 bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
-                  {UG_MOBILE_MONEY.map(m => <option key={m.code} value={m.code}>{m.label}</option>)}
+                  {mobileProviders.map(m => <option key={m.code} value={m.code}>{m.label}</option>)}
                 </select>
               </div>
               <div>

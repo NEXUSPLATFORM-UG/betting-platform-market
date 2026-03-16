@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { COUNTRIES, getCountry, fincraSupportsCard, fincraSupportsMobile, fincraCheckoutMethods, getMinDeposit } from "@/lib/currency";
+import { COUNTRIES, getCountry, fincraSupportsCard, fincraSupportsMobile, fincraCheckoutMethods, getMinDeposit, getMobileMoneyProviders } from "@/lib/currency";
 import { useNavigate } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/contexts/AuthContext";
@@ -21,10 +21,6 @@ import {
 
 const API = "https://function-bun-production-4110.up.railway.app";
 
-const UG_MOBILE_MONEY = [
-  { label: "MTN Mobile Money", code: "MTN_UGA" },
-  { label: "Airtel Money", code: "AIRTEL_UGA" },
-];
 
 const statusColor: Record<string, string> = {
   pending: "bg-accent text-accent-foreground",
@@ -82,7 +78,7 @@ const Dashboard = () => {
 
   // Mobile money deposit
   const [momoDepPhone, setMomoDepPhone] = useState("");
-  const [momoDepProvider, setMomoDepProvider] = useState("MTN_UGA");
+  const [momoDepProvider, setMomoDepProvider] = useState("");
   const [momoDepLoading, setMomoDepLoading] = useState(false);
   const [momoDepStep, setMomoDepStep] = useState<"form" | "otp" | "done">("form");
   const [momoDepChargeId, setMomoDepChargeId] = useState("");
@@ -106,7 +102,7 @@ const Dashboard = () => {
 
   // Mobile money withdraw
   const [momoWdwPhone, setMomoWdwPhone] = useState("");
-  const [momoWdwProvider, setMomoWdwProvider] = useState("MTN_UGA");
+  const [momoWdwProvider, setMomoWdwProvider] = useState("");
 
   // ── Settings ──────────────────────────────────────────────────
   const [settingsName, setSettingsName] = useState(profile?.fullName || "");
@@ -143,6 +139,13 @@ const Dashboard = () => {
   }, [ticketOpen]);
 
   useEffect(() => {
+    const providers = getMobileMoneyProviders(currency);
+    const first = providers[0]?.code || "";
+    setMomoDepProvider(first);
+    setMomoWdwProvider(first);
+  }, [currency]);
+
+  useEffect(() => {
     if (withdrawOpen && withdrawMethod === "bank" && banks.length === 0) {
       fetchBanks();
     }
@@ -151,9 +154,10 @@ const Dashboard = () => {
   }, [withdrawOpen]);
 
   const fetchBanks = async () => {
+    const countryCode = profile?.country || "UG";
     setBanksLoading(true);
     try {
-      const res = await fetch(`${API}/banks?country=UG`);
+      const res = await fetch(`${API}/banks?country=${countryCode}`);
       const data = await res.json();
       // Backend returns { ok: true, fincra: { success: true, data: [...] } }
       const list = data?.fincra?.data ?? data?.data ?? [];
@@ -493,8 +497,8 @@ const Dashboard = () => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          sourceCurrency: "UGX",
-          destinationCurrency: "UGX",
+          sourceCurrency: currency,
+          destinationCurrency: currency,
           amount,
           description: "BetMali withdrawal",
           customerReference: reference,
@@ -504,7 +508,7 @@ const Dashboard = () => {
             bankCode: withdrawBankCode,
             email: user.email || "",
             phoneNumber: withdrawPhone || profile.phone || "",
-            country: "UG",
+            country: profile.country || "UG",
           },
         }),
       });
@@ -540,8 +544,8 @@ const Dashboard = () => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          sourceCurrency: "UGX",
-          destinationCurrency: "UGX",
+          sourceCurrency: currency,
+          destinationCurrency: currency,
           amount,
           description: "BetMali wallet withdrawal",
           customerReference: reference,
@@ -550,7 +554,7 @@ const Dashboard = () => {
             mobileNumber: momoWdwPhone,
             mobileMoneyCode: momoWdwProvider,
             email: user.email || "",
-            country: "UG",
+            country: profile.country || "UG",
           },
         }),
       });
@@ -974,7 +978,7 @@ const Dashboard = () => {
                 <Label className="text-xs text-muted-foreground">Mobile Money Provider</Label>
                 <select value={momoDepProvider} onChange={e => setMomoDepProvider(e.target.value)}
                   className="mt-1 w-full text-sm border border-input rounded-md px-3 py-2 bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
-                  {UG_MOBILE_MONEY.map(m => <option key={m.code} value={m.code}>{m.label}</option>)}
+                  {getMobileMoneyProviders(currency).map(m => <option key={m.code} value={m.code}>{m.label}</option>)}
                 </select>
               </div>
               <div>
@@ -1070,9 +1074,9 @@ const Dashboard = () => {
           {/* Method tabs */}
           <div className="flex rounded-lg border border-border overflow-hidden">
             {[
-              { val: "bank", icon: Building2, label: "Bank Transfer" },
-              { val: "mobile", icon: Smartphone, label: "Mobile Money" },
-            ].map(t => (
+              { val: "bank", icon: Building2, label: "Bank Transfer", available: true },
+              { val: "mobile", icon: Smartphone, label: "Mobile Money", available: mobileOk },
+            ].filter(t => t.available).map(t => (
               <button key={t.val} onClick={() => setWithdrawMethod(t.val as any)}
                 className={`flex-1 flex flex-col items-center py-2 gap-0.5 text-[10px] font-semibold transition-colors cursor-pointer ${withdrawMethod === t.val ? "bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:bg-muted"}`}>
                 <t.icon size={14} />
@@ -1132,7 +1136,7 @@ const Dashboard = () => {
                 <Label className="text-xs text-muted-foreground">Mobile Money Provider</Label>
                 <select value={momoWdwProvider} onChange={e => setMomoWdwProvider(e.target.value)}
                   className="mt-1 w-full text-sm border border-input rounded-md px-3 py-2 bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
-                  {UG_MOBILE_MONEY.map(m => <option key={m.code} value={m.code}>{m.label}</option>)}
+                  {getMobileMoneyProviders(currency).map(m => <option key={m.code} value={m.code}>{m.label}</option>)}
                 </select>
               </div>
               <div>
