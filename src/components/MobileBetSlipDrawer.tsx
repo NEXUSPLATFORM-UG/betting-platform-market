@@ -16,7 +16,7 @@ interface MobileBetSlipDrawerProps {
 
 const MobileBetSlipDrawer = ({ open, onClose }: MobileBetSlipDrawerProps) => {
   const { selections, removeSelection, clearSelections } = useBetSlip();
-  const { isLoggedIn, placeBet } = useAuth();
+  const { isLoggedIn, placeBet, currency } = useAuth();
   const [stake, setStake] = useState(1000);
   const [authOpen, setAuthOpen] = useState(false);
   const [placing, setPlacing] = useState(false);
@@ -92,7 +92,7 @@ const MobileBetSlipDrawer = ({ open, onClose }: MobileBetSlipDrawerProps) => {
                 )}
                 {payoutExceeded && (
                   <div className="bg-destructive/10 border border-destructive/40 rounded px-2 py-1 text-[9px] text-destructive font-bold">
-                    Max payout is UGX 1,000,000,000. Reduce stake or remove a game.
+                    Max payout is {currency} 1,000,000,000. Reduce stake or remove a game.
                   </div>
                 )}
               </div>
@@ -115,13 +115,13 @@ const MobileBetSlipDrawer = ({ open, onClose }: MobileBetSlipDrawerProps) => {
                 <div className="flex items-center justify-between text-[10px]">
                   <span className="text-muted-foreground">Potential win</span>
                   <span className={`font-bold ${payoutExceeded ? "text-destructive" : "text-[hsl(var(--success))]"}`}>
-                    {potentialWin.toLocaleString()} UGX
+                    {potentialWin.toLocaleString()} {currency}
                   </span>
                 </div>
                 {hasBonus && (
                   <div className="flex items-center justify-between text-[9px]">
                     <span className="text-accent">Bonus +{Math.round(bonusRate * 100)}%</span>
-                    <span className="text-accent font-bold">+{Math.floor(stake * totalOdds * bonusRate).toLocaleString()} UGX</span>
+                    <span className="text-accent font-bold">+{Math.floor(stake * totalOdds * bonusRate).toLocaleString()} {currency}</span>
                   </div>
                 )}
               </div>

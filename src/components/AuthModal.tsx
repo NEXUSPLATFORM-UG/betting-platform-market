@@ -1,28 +1,14 @@
-import { useState } from "react";
-import { X } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { X, ChevronDown } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
+import { COUNTRIES, detectCountryCode, getCountry } from "@/lib/currency";
 
 interface AuthModalProps {
   open: boolean;
   onClose: () => void;
   defaultTab?: "login" | "register" | "forgot";
 }
-
-const COUNTRIES = [
-  { code: "UG", name: "Uganda", currency: "UGX", flag: "ug" },
-  { code: "NG", name: "Nigeria", currency: "NGN", flag: "ng" },
-  { code: "GH", name: "Ghana", currency: "GHS", flag: "gh" },
-  { code: "KE", name: "Kenya", currency: "KES", flag: "ke" },
-  { code: "TZ", name: "Tanzania", currency: "TZS", flag: "tz" },
-  { code: "ZM", name: "Zambia", currency: "ZMW", flag: "zm" },
-  { code: "ZA", name: "South Africa", currency: "ZAR", flag: "za" },
-  { code: "US", name: "United States", currency: "USD", flag: "us" },
-  { code: "EU", name: "Eurozone", currency: "EUR", flag: "eu" },
-  { code: "SN", name: "Senegal (XOF)", currency: "XOF", flag: "sn" },
-  { code: "CM", name: "Cameroon (XAF)", currency: "XAF", flag: "cm" },
-  { code: "EG", name: "Egypt", currency: "EGP", flag: "eg" },
-];
 
 const AuthModal = ({ open, onClose, defaultTab = "login" }: AuthModalProps) => {
   const [tab, setTab] = useState<"login" | "register" | "forgot">(defaultTab);
@@ -38,12 +24,34 @@ const AuthModal = ({ open, onClose, defaultTab = "login" }: AuthModalProps) => {
   const [regPassword, setRegPassword] = useState("");
   const [regCountry, setRegCountry] = useState("UG");
   const [regAgree, setRegAgree] = useState(false);
+  const [countryDropOpen, setCountryDropOpen] = useState(false);
+  const [detectingCountry, setDetectingCountry] = useState(false);
+  const dropRef = useRef<HTMLDivElement>(null);
 
   const [forgotEmail, setForgotEmail] = useState("");
 
-  if (!open) return null;
+  const selectedCountry = getCountry(regCountry);
 
-  const selectedCountry = COUNTRIES.find(c => c.code === regCountry) || COUNTRIES[0];
+  useEffect(() => {
+    if (!open || tab !== "register") return;
+    setDetectingCountry(true);
+    detectCountryCode().then(code => {
+      setRegCountry(code);
+      setDetectingCountry(false);
+    });
+  }, [open, tab]);
+
+  useEffect(() => {
+    const handleClick = (e: MouseEvent) => {
+      if (dropRef.current && !dropRef.current.contains(e.target as Node)) {
+        setCountryDropOpen(false);
+      }
+    };
+    if (countryDropOpen) document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, [countryDropOpen]);
+
+  if (!open) return null;
 
   const handleLogin = async () => {
     if (!loginEmail || !loginPassword) {
@@ -79,10 +87,11 @@ const AuthModal = ({ open, onClose, defaultTab = "login" }: AuthModalProps) => {
       toast.error("You must agree to the Terms and Conditions");
       return;
     }
-    const phoneWithCode = regPhone.startsWith("+") ? regPhone : `+256${regPhone.replace(/^0/, "")}`;
+    const phoneCode = selectedCountry.phoneCode;
+    const phoneWithCode = regPhone.startsWith("+") ? regPhone : `${phoneCode}${regPhone.replace(/^0/, "")}`;
     setLoading(true);
     try {
-      await register(regEmail, phoneWithCode, regPassword, regFullName.trim(), regCountry);
+      await register(regEmail, phoneWithCode, regPassword, regFullName.trim(), regCountry, selectedCountry.currency);
       toast.success("Account created successfully!");
       onClose();
     } catch (e: any) {
@@ -178,11 +187,11 @@ const AuthModal = ({ open, onClose, defaultTab = "login" }: AuthModalProps) => {
               <div className="bg-accent/10 border border-accent/30 rounded-lg px-3 py-2 flex items-center gap-2.5">
                 <img
                   src="https://en.numista.com/catalogue/photos/ouganda/6335bfef46d2a3.54855103-original.jpg"
-                  alt="UGX coin"
+                  alt="free bet coin"
                   className="w-14 h-10 rounded-md object-contain flex-shrink-0 border border-accent/40 bg-black/10"
                 />
                 <div>
-                  <div className="text-[11px] font-black text-accent uppercase tracking-wide">1,000 UGX Free Bet!</div>
+                  <div className="text-[11px] font-black text-accent uppercase tracking-wide">1,000 {selectedCountry.currency} Free Bet!</div>
                   <div className="text-[10px] text-muted-foreground leading-tight">Register now and get a free bet — play to win real money!</div>
                 </div>
               </div>
@@ -200,40 +209,46 @@ const AuthModal = ({ open, onClose, defaultTab = "login" }: AuthModalProps) => {
               </div>
 
               <div>
-                <label className="text-[11px] text-muted-foreground font-semibold mb-1 block">Country & Currency</label>
-                <div className="relative">
-                  <select
-                    data-testid="select-register-country"
-                    value={regCountry}
-                    onChange={e => setRegCountry(e.target.value)}
-                    className="w-full h-[38px] border border-border rounded pl-10 pr-3 text-sm bg-background text-foreground focus:outline-none focus:border-bet-blue appearance-none cursor-pointer"
-                  >
-                    {COUNTRIES.map(c => (
-                      <option key={c.code} value={c.code}>
-                        {c.name} — {c.currency}
-                      </option>
-                    ))}
-                  </select>
-                  <img
-                    src={`https://flagcdn.com/24x18/${selectedCountry.flag}.png`}
-                    alt={selectedCountry.name}
-                    className="absolute left-2.5 top-1/2 -translate-y-1/2 w-5 h-auto rounded-sm pointer-events-none"
-                  />
-                  <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">
-                    <span className="text-[10px] font-bold text-muted-foreground border border-border rounded px-1 py-0.5 bg-muted">
-                      {selectedCountry.currency}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="text-[11px] text-muted-foreground font-semibold mb-1 block">Phone number</label>
+                <label className="text-[11px] text-muted-foreground font-semibold mb-1 block">
+                  Phone number
+                  {detectingCountry && <span className="ml-1 text-muted-foreground font-normal">(detecting country...)</span>}
+                </label>
                 <div className="flex gap-2">
-                  <span className="h-[38px] flex items-center gap-1.5 px-2 border border-border rounded text-xs bg-muted text-foreground flex-shrink-0">
-                    <img src="https://flagcdn.com/24x18/ug.png" alt="Uganda" className="w-5 h-auto rounded-sm" />
-                    +256
-                  </span>
+                  <div className="relative flex-shrink-0" ref={dropRef}>
+                    <button
+                      type="button"
+                      data-testid="select-register-country"
+                      onClick={() => setCountryDropOpen(v => !v)}
+                      className="h-[38px] flex items-center gap-1.5 px-2 border border-border rounded text-xs bg-muted text-foreground hover:border-bet-blue transition-colors cursor-pointer"
+                    >
+                      <img
+                        src={`https://flagcdn.com/24x18/${selectedCountry.flag}.png`}
+                        alt={selectedCountry.name}
+                        className="w-5 h-auto rounded-sm"
+                      />
+                      <span className="font-semibold">{selectedCountry.phoneCode}</span>
+                      <span className="text-[10px] font-bold text-muted-foreground border border-border rounded px-1 py-0.5 bg-background">
+                        {selectedCountry.currency}
+                      </span>
+                      <ChevronDown size={11} className="text-muted-foreground" />
+                    </button>
+                    {countryDropOpen && (
+                      <div className="absolute top-full left-0 mt-1 z-50 bg-card border border-border rounded-lg shadow-xl min-w-[200px] max-h-[240px] overflow-y-auto">
+                        {COUNTRIES.map(c => (
+                          <button
+                            key={c.code}
+                            type="button"
+                            onClick={() => { setRegCountry(c.code); setCountryDropOpen(false); }}
+                            className={`w-full flex items-center gap-2 px-3 py-2 text-xs text-left hover:bg-muted transition-colors cursor-pointer ${regCountry === c.code ? "bg-muted font-bold" : ""}`}
+                          >
+                            <img src={`https://flagcdn.com/24x18/${c.flag}.png`} alt={c.name} className="w-5 h-auto rounded-sm flex-shrink-0" />
+                            <span className="flex-1">{c.name}</span>
+                            <span className="text-muted-foreground font-semibold">{c.currency}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                   <input
                     data-testid="input-register-phone"
                     type="tel"

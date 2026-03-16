@@ -10,7 +10,7 @@ const BONUS_THRESHOLD = 3;
 
 const VirtualBetSlip = () => {
   const { selections, removeSelection, clearSelections } = useVirtualBetSlip();
-  const { isLoggedIn, placeBet } = useAuth();
+  const { isLoggedIn, placeBet, currency } = useAuth();
   const [stake, setStake] = useState(1000);
   const [authOpen, setAuthOpen] = useState(false);
   const [placing, setPlacing] = useState(false);
@@ -125,7 +125,7 @@ const VirtualBetSlip = () => {
 
               {payoutExceeded && (
                 <div className="bg-destructive/10 border border-destructive/40 rounded px-2 py-1.5 text-[10px] text-destructive font-bold">
-                  Max payout is UGX 1,000,000,000. Reduce your stake or remove a game.
+                  Max payout is {currency} 1,000,000,000. Reduce your stake or remove a game.
                 </div>
               )}
             </div>
@@ -134,7 +134,7 @@ const VirtualBetSlip = () => {
 
         <div className="px-3 py-3 flex-shrink-0 border-t border-border space-y-2">
           <div>
-            <label className="text-[10px] text-muted-foreground font-semibold mb-1 block">STAKE (UGX)</label>
+            <label className="text-[10px] text-muted-foreground font-semibold mb-1 block">STAKE ({currency})</label>
             <input
               type="number"
               value={stake}
@@ -164,14 +164,14 @@ const VirtualBetSlip = () => {
               <div className="flex items-center justify-between text-xs">
                 <span className="text-muted-foreground">Potential win</span>
                 <span className={`font-bold ${payoutExceeded ? "text-destructive" : "text-success"}`}>
-                  {potentialWin.toLocaleString()} UGX
+                  {potentialWin.toLocaleString()} {currency}
                 </span>
               </div>
               {hasBonus && (
                 <div className="flex items-center justify-between text-[10px]">
                   <span className="text-accent">Bonus (+{Math.round(bonusRate * 100)}%)</span>
                   <span className="text-accent font-bold">
-                    +{Math.floor(stake * totalOdds * bonusRate).toLocaleString()} UGX
+                    +{Math.floor(stake * totalOdds * bonusRate).toLocaleString()} {currency}
                   </span>
                 </div>
               )}

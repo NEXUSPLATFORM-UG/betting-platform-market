@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
+import { COUNTRIES, getCountry } from "@/lib/currency";
 import { useNavigate } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/contexts/AuthContext";
@@ -43,7 +44,7 @@ const Dashboard = () => {
   const {
     isLoggedIn, profile, bets, loading, balance, bonusBalance, transactions,
     deleteBet, changePassword, resetPassword,
-    updateProfile, deleteAccount, user, cashoutBet, withdraw, creditBalance
+    updateProfile, updateCountry, deleteAccount, user, cashoutBet, withdraw, creditBalance, currency
   } = useAuth();
   const navigate = useNavigate();
 
@@ -110,6 +111,7 @@ const Dashboard = () => {
   // ── Settings ──────────────────────────────────────────────────
   const [settingsName, setSettingsName] = useState(profile?.fullName || "");
   const [settingsPhone, setSettingsPhone] = useState(profile?.phone || "");
+  const [settingsCountry, setSettingsCountry] = useState(profile?.country || "UG");
   const [currentPw, setCurrentPw] = useState("");
   const [newPw, setNewPw] = useState("");
   const [confirmPw, setConfirmPw] = useState("");
@@ -177,7 +179,7 @@ const Dashboard = () => {
   // We use NGN checkout (card + bank_transfer) for reliable payments.
   const handleCheckout = async () => {
     const amount = parseInt(depositAmount);
-    if (!amount || amount < 500) { toast.error("Minimum deposit is UGX 500"); return; }
+    if (!amount || amount < 500) { toast.error(`Minimum deposit is ${currency} 500`); return; }
     if (!user || !profile) return;
     const customerName = profile.fullName?.trim() || user.displayName?.trim() || user.email?.split("@")[0] || "";
     if (!customerName) { toast.error("Please update your full name in Settings before making a payment"); setCheckoutLoading(false); return; }
@@ -237,7 +239,7 @@ const Dashboard = () => {
       const paidAmt = data?.fincra?.data?.amount || pendingAmt;
       if (isOk && paidAmt > 0) {
         await creditBalance(paidAmt, "Checkout (Card/Bank Transfer)");
-        toast.success(`UGX ${paidAmt.toLocaleString()} deposited successfully!`);
+        toast.success(`${currency} ${paidAmt.toLocaleString()} deposited successfully!`);
         setCheckoutIframeOpen(false);
         localStorage.removeItem("pendingDepositRef");
         localStorage.removeItem("pendingDepositAmount");
@@ -255,7 +257,7 @@ const Dashboard = () => {
   // ── Direct charge (card) — uses NGN, the only currency Fincra live supports for card ──
   const handleDirectCharge = async () => {
     const amount = parseInt(depositAmount);
-    if (!amount || amount < 500) { toast.error("Minimum deposit is UGX 500"); return; }
+    if (!amount || amount < 500) { toast.error(`Minimum deposit is ${currency} 500`); return; }
     if (!cardNum || !cardCVV || !cardExpM || !cardExpY) { toast.error("Fill in all card details"); return; }
     if (!user || !profile) return;
     const customerName = profile.fullName?.trim() || user.displayName?.trim() || user.email?.split("@")[0] || "";
@@ -299,7 +301,7 @@ const Dashboard = () => {
       if (status === "successful" || status === "success") {
         const paidAmt = data?.fincra?.data?.amount || amount;
         await creditBalance(paidAmt, "Direct Charge (Card)");
-        toast.success(`UGX ${paidAmt.toLocaleString()} deposited!`);
+        toast.success(`${currency} ${paidAmt.toLocaleString()} deposited!`);
         setDirectStep("done");
       } else if (chargeId) {
         setDirectChargeId(chargeId);
@@ -337,7 +339,7 @@ const Dashboard = () => {
         const amount = parseInt(depositAmount);
         const paidAmt = data?.fincra?.data?.amount || amount;
         await creditBalance(paidAmt, "Direct Charge (Card)");
-        toast.success(`UGX ${paidAmt.toLocaleString()} deposited!`);
+        toast.success(`${currency} ${paidAmt.toLocaleString()} deposited!`);
         setDirectStep("done");
       } else {
         // Verify independently to confirm
@@ -348,7 +350,7 @@ const Dashboard = () => {
           const amount = parseInt(depositAmount);
           const paidAmt = vData?.fincra?.data?.amount || amount;
           await creditBalance(paidAmt, "Direct Charge (Card)");
-          toast.success(`UGX ${paidAmt.toLocaleString()} deposited!`);
+          toast.success(`${currency} ${paidAmt.toLocaleString()} deposited!`);
           setDirectStep("done");
         } else {
           toast.error(data?.details?.message || data?.message || "OTP verification failed");
@@ -382,7 +384,7 @@ const Dashboard = () => {
   // UGX supports Mobile Money for pay-in (per Fincra currency table)
   const handleMomoDeposit = async () => {
     const amount = parseInt(depositAmount);
-    if (!amount || amount < 500) { toast.error("Minimum deposit is UGX 500"); return; }
+    if (!amount || amount < 500) { toast.error(`Minimum deposit is ${currency} 500`); return; }
     if (!momoDepPhone) { toast.error("Enter your mobile number"); return; }
     if (!user || !profile) return;
     const customerName = profile.fullName?.trim() || user.displayName?.trim() || user.email?.split("@")[0] || "";
@@ -422,7 +424,7 @@ const Dashboard = () => {
       if (status === "successful" || status === "success") {
         const paidAmt = data?.fincra?.data?.amount || amount;
         await creditBalance(paidAmt, `Mobile Money (${momoDepProvider})`);
-        toast.success(`UGX ${paidAmt.toLocaleString()} deposited!`);
+        toast.success(`${currency} ${paidAmt.toLocaleString()} deposited!`);
         setMomoDepStep("done");
       } else if (chargeId) {
         setMomoDepChargeId(chargeId);
@@ -459,7 +461,7 @@ const Dashboard = () => {
         const amount = parseInt(depositAmount);
         const paidAmt = data?.fincra?.data?.amount || amount;
         await creditBalance(paidAmt, `Mobile Money (${momoDepProvider})`);
-        toast.success(`UGX ${paidAmt.toLocaleString()} deposited!`);
+        toast.success(`${currency} ${paidAmt.toLocaleString()} deposited!`);
         setMomoDepStep("done");
       } else {
         // Verify independently
@@ -470,7 +472,7 @@ const Dashboard = () => {
           const amount = parseInt(depositAmount);
           const paidAmt = vData?.fincra?.data?.amount || amount;
           await creditBalance(paidAmt, `Mobile Money (${momoDepProvider})`);
-          toast.success(`UGX ${paidAmt.toLocaleString()} deposited!`);
+          toast.success(`${currency} ${paidAmt.toLocaleString()} deposited!`);
           setMomoDepStep("done");
         } else {
           toast.error(data?.details?.message || data?.message || "Confirmation failed. Try again.");
@@ -486,7 +488,7 @@ const Dashboard = () => {
   // ── Bank withdraw — POST /payouts/bank ─────────────────────────
   const handleBankWithdraw = async () => {
     const amount = parseInt(withdrawAmount);
-    if (!amount || amount < 500) { toast.error("Minimum withdrawal is UGX 500"); return; }
+    if (!amount || amount < 500) { toast.error(`Minimum withdrawal is ${currency} 500`); return; }
     if (amount > balance) { toast.error("Insufficient balance"); return; }
     if (!withdrawAcctNum || !withdrawBankCode) { toast.error("Fill in all bank details"); return; }
     if (!user || !profile) return;
@@ -516,7 +518,7 @@ const Dashboard = () => {
       // Backend returns { ok: true, fincra: {...} } on success (HTTP 201)
       if (data?.ok) {
         await withdraw(amount, `Bank (${withdrawBankCode})`);
-        toast.success(`UGX ${amount.toLocaleString()} withdrawal initiated! Processing within 24 hours.`);
+        toast.success(`${currency} ${amount.toLocaleString()} withdrawal initiated! Processing within 24 hours.`);
         setWithdrawOpen(false);
         setWithdrawAmount(""); setWithdrawAcctNum(""); setWithdrawBankCode(""); setWithdrawAcctName("");
       } else {
@@ -533,7 +535,7 @@ const Dashboard = () => {
   // ── Mobile money withdraw — POST /payouts/mobile-money ────────
   const handleMomoWithdraw = async () => {
     const amount = parseInt(withdrawAmount);
-    if (!amount || amount < 500) { toast.error("Minimum withdrawal is UGX 500"); return; }
+    if (!amount || amount < 500) { toast.error(`Minimum withdrawal is ${currency} 500`); return; }
     if (amount > balance) { toast.error("Insufficient balance"); return; }
     if (!momoWdwPhone) { toast.error("Enter your mobile number"); return; }
     if (!user || !profile) return;
@@ -562,7 +564,7 @@ const Dashboard = () => {
       // Backend returns { ok: true, fincra: {...} } on success (HTTP 201)
       if (data?.ok) {
         await withdraw(amount, `Mobile Money (${momoWdwProvider})`);
-        toast.success(`UGX ${amount.toLocaleString()} sent to ${momoWdwPhone}. Processing shortly.`);
+        toast.success(`${currency} ${amount.toLocaleString()} sent to ${momoWdwPhone}. Processing shortly.`);
         setWithdrawOpen(false);
         setWithdrawAmount(""); setMomoWdwPhone("");
       } else {
@@ -581,7 +583,12 @@ const Dashboard = () => {
     setSettingsLoading(true);
     try {
       await updateProfile({ fullName: settingsName, phone: settingsPhone });
-      toast.success("Profile updated!");
+      if (settingsCountry !== profile?.country) {
+        await updateCountry(settingsCountry);
+        toast.success("Profile & currency updated! Your balance has been converted.");
+      } else {
+        toast.success("Profile updated!");
+      }
     } catch (e: any) { toast.error(e.message); }
     finally { setSettingsLoading(false); }
   };
@@ -615,7 +622,7 @@ const Dashboard = () => {
     setCashingOut(true);
     try {
       await cashoutBet(selectedTicket.id);
-      toast.success(`Cashed out UGX ${cashoutAmount.toLocaleString()} successfully!`);
+      toast.success(`Cashed out ${currency} ${cashoutAmount.toLocaleString()} successfully!`);
       setTicketOpen(null);
     } catch (e: any) { toast.error(e.message || "Cashout failed"); }
     finally { setCashingOut(false); }
@@ -687,11 +694,11 @@ const Dashboard = () => {
             <div className="bg-primary rounded-2xl p-5 md:p-7 text-primary-foreground">
               <p className="text-[10px] md:text-xs opacity-70 mb-1">Total Balance</p>
               <p className="text-2xl md:text-4xl font-bold text-accent mb-1">
-                UGX {(balance + bonusBalance).toLocaleString()}
+                {currency} {(balance + bonusBalance).toLocaleString()}
               </p>
               <div className="flex gap-3 mt-1 mb-1 text-[10px] opacity-60">
-                <span>Main: UGX {balance.toLocaleString()}</span>
-                {bonusBalance > 0 && <span>· Bonus: UGX {bonusBalance.toLocaleString()}</span>}
+                <span>Main: {currency} {balance.toLocaleString()}</span>
+                {bonusBalance > 0 && <span>· Bonus: {currency} {bonusBalance.toLocaleString()}</span>}
               </div>
               <div className="flex gap-3 mt-4">
                 <button
@@ -730,7 +737,7 @@ const Dashboard = () => {
                       </div>
                       <div className="text-right">
                         <p className={`text-xs font-bold ${tx.amount >= 0 ? "text-[hsl(var(--success))]" : "text-destructive"}`}>
-                          {tx.amount >= 0 ? "+" : ""}UGX {Math.abs(tx.amount).toLocaleString()}
+                          {tx.amount >= 0 ? "+" : ""}{currency} {Math.abs(tx.amount).toLocaleString()}
                         </p>
                         <span className="text-[9px] text-muted-foreground">{tx.status}</span>
                       </div>
@@ -782,6 +789,26 @@ const Dashboard = () => {
                 <div><Label className="text-xs text-muted-foreground">Full Name</Label><Input value={settingsName} onChange={e => setSettingsName(e.target.value)} className="mt-1" /></div>
                 <div><Label className="text-xs text-muted-foreground">Email</Label><Input value={profile?.email || ""} disabled className="mt-1 opacity-60" /></div>
                 <div><Label className="text-xs text-muted-foreground">Phone</Label><Input value={settingsPhone} onChange={e => setSettingsPhone(e.target.value)} className="mt-1" /></div>
+                <div>
+                  <Label className="text-xs text-muted-foreground">Country & Currency</Label>
+                  <div className="relative mt-1">
+                    <select
+                      value={settingsCountry}
+                      onChange={e => setSettingsCountry(e.target.value)}
+                      className="w-full h-[38px] border border-border rounded pl-10 pr-3 text-sm bg-background text-foreground focus:outline-none focus:border-primary appearance-none cursor-pointer"
+                    >
+                      {COUNTRIES.map(c => (
+                        <option key={c.code} value={c.code}>{c.name} — {c.currency}</option>
+                      ))}
+                    </select>
+                    <img
+                      src={`https://flagcdn.com/24x18/${getCountry(settingsCountry).flag}.png`}
+                      alt={getCountry(settingsCountry).name}
+                      className="absolute left-2.5 top-1/2 -translate-y-1/2 w-5 h-auto rounded-sm pointer-events-none"
+                    />
+                  </div>
+                  <p className="text-[10px] text-muted-foreground mt-1">Changing country converts your balance at live rates.</p>
+                </div>
               </div>
               <Button size="sm" onClick={handleSaveProfile} disabled={settingsLoading}>{settingsLoading ? "Saving..." : "Save Changes"}</Button>
             </div>
@@ -839,7 +866,7 @@ const Dashboard = () => {
 
           {/* Amount (shared) */}
           <div>
-            <Label className="text-xs text-muted-foreground">Amount (UGX)</Label>
+            <Label className="text-xs text-muted-foreground">Amount ({currency})</Label>
             <Input
               type="number"
               min={500}
@@ -918,7 +945,7 @@ const Dashboard = () => {
             <div className="text-center py-4 space-y-3">
               <CheckCircle2 size={40} className="text-[hsl(var(--success))] mx-auto" />
               <p className="font-semibold text-foreground">Payment Successful!</p>
-              <p className="text-xs text-muted-foreground">UGX {parseInt(depositAmount).toLocaleString()} has been added to your wallet.</p>
+              <p className="text-xs text-muted-foreground">{currency} {parseInt(depositAmount).toLocaleString()} has been added to your wallet.</p>
               <Button className="w-full" onClick={() => { setDepositOpen(false); resetDepositState(); }}>Done</Button>
             </div>
           )}
@@ -965,7 +992,7 @@ const Dashboard = () => {
             <div className="text-center py-4 space-y-3">
               <CheckCircle2 size={40} className="text-[hsl(var(--success))] mx-auto" />
               <p className="font-semibold text-foreground">Deposit Successful!</p>
-              <p className="text-xs text-muted-foreground">UGX {parseInt(depositAmount).toLocaleString()} has been added to your wallet.</p>
+              <p className="text-xs text-muted-foreground">{currency} {parseInt(depositAmount).toLocaleString()} has been added to your wallet.</p>
               <Button className="w-full" onClick={() => { setDepositOpen(false); resetDepositState(); }}>Done</Button>
             </div>
           )}
@@ -1039,9 +1066,9 @@ const Dashboard = () => {
           </div>
 
           <div>
-            <Label className="text-xs text-muted-foreground">Amount (UGX)</Label>
+            <Label className="text-xs text-muted-foreground">Amount ({currency})</Label>
             <Input type="number" min={500} value={withdrawAmount} onChange={e => setWithdrawAmount(e.target.value)} placeholder="e.g. 5000" className="mt-1 text-sm" />
-            <p className="text-[10px] text-muted-foreground mt-1">Available: UGX {balance.toLocaleString()}</p>
+            <p className="text-[10px] text-muted-foreground mt-1">Available: {currency} {balance.toLocaleString()}</p>
           </div>
 
           {/* Bank withdraw fields */}
@@ -1137,7 +1164,7 @@ const Dashboard = () => {
               <div className="flex gap-1.5 pt-1">
                 {selectedTicket.status === "pending" && cashoutAmount > 0 && (
                   <Button size="sm" className="flex-1 h-8 text-[10px] md:text-xs bg-accent text-accent-foreground hover:bg-accent/90" onClick={handleCashout} disabled={cashingOut}>
-                    {cashingOut ? <><Loader2 size={11} className="animate-spin mr-1" /> Cashing out...</> : <><Eye size={11} className="mr-1" /> Cashout {cashoutAmount.toLocaleString()} UGX</>}
+                    {cashingOut ? <><Loader2 size={11} className="animate-spin mr-1" /> Cashing out...</> : <><Eye size={11} className="mr-1" /> Cashout {cashoutAmount.toLocaleString()} {currency}</>}
                   </Button>
                 )}
                 {(selectedTicket.status === "won" || selectedTicket.status === "lost") && (

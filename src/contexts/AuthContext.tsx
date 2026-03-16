@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect, useCallback, useRef, Re
 import { fetchMatchResult, resolveSelection, triggerServerSettlement, fetchBatchFromSupabase } from "@/lib/betSettlement";
 import { getLucky3WinningNumbers, getLucky3RoundInfo, calcLucky3Payout, LUCKY3_ROUND_DURATION } from "@/lib/lucky3";
 import { auth, db } from "@/lib/firebase";
+import { COUNTRIES, getCountry, getExchangeRate } from "@/lib/currency";
 import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
@@ -24,6 +25,7 @@ export interface UserProfile {
   phone: string;
   fullName: string;
   country: string;
+  currency: string;
   balance: number;
   bonusBalance: number;
   createdAt: any;
@@ -60,15 +62,17 @@ interface AuthContextType {
   profile: UserProfile | null;
   balance: number;
   bonusBalance: number;
+  currency: string;
   loading: boolean;
   bets: BetRecord[];
   transactions: TransactionRecord[];
   login: (email: string, password: string) => Promise<void>;
-  register: (email: string, phone: string, password: string, fullName: string, country: string) => Promise<void>;
+  register: (email: string, phone: string, password: string, fullName: string, country: string, currency: string) => Promise<void>;
   logout: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
   updateProfile: (data: Partial<Pick<UserProfile, "fullName" | "phone">>) => Promise<void>;
+  updateCountry: (newCountryCode: string) => Promise<void>;
   deposit: (amount: number, phone: string) => Promise<void>;
   withdraw: (amount: number, phone: string) => Promise<void>;
   creditBalance: (amount: number, method: string) => Promise<void>;
@@ -162,7 +166,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     await signInWithEmailAndPassword(auth, email, password);
   };
 
-  const register = async (email: string, phone: string, password: string, fullName: string, country: string) => {
+  const register = async (email: string, phone: string, password: string, fullName: string, country: string, currency: string) => {
     const phoneQuery = query(collection(db, "users"), where("phone", "==", phone));
     const phoneSnap = await getDocs(phoneQuery);
     if (!phoneSnap.empty) {
@@ -170,7 +174,27 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     await setDoc(doc(db, "users", cred.user.uid), {
-      email, phone, fullName: fullName.trim(), country, balance: 0, bonusBalance: 1000, createdAt: serverTimestamp(),
+      email, phone, fullName: fullName.trim(), country, currency, balance: 0, bonusBalance: 1000, createdAt: serverTimestamp(),
+    });
+  };
+
+  const updateCountry = async (newCountryCode: string) => {
+    if (!user || !profile) throw new Error("Not authenticated");
+    const oldCurrency = profile.currency || getCountry(profile.country).currency;
+    const newCountryData = getCountry(newCountryCode);
+    const newCurrency = newCountryData.currency;
+    let newBalance = profile.balance;
+    let newBonusBalance = profile.bonusBalance;
+    if (oldCurrency !== newCurrency && (profile.balance > 0 || profile.bonusBalance > 0)) {
+      const rate = await getExchangeRate(oldCurrency, newCurrency);
+      newBalance = Math.round(profile.balance * rate);
+      newBonusBalance = Math.round(profile.bonusBalance * rate);
+    }
+    await updateDoc(doc(db, "users", user.uid), {
+      country: newCountryCode,
+      currency: newCurrency,
+      balance: newBalance,
+      bonusBalance: newBonusBalance,
     });
   };
 
@@ -592,9 +616,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     <AuthContext.Provider value={{
       isLoggedIn: !!user, user, profile, balance: profile?.balance ?? 0,
       bonusBalance: profile?.bonusBalance ?? 0,
+      currency: profile?.currency || (profile?.country ? (COUNTRIES.find(c => c.code === profile.country)?.currency ?? "UGX") : "UGX"),
       loading, bets, transactions,
       login, register, logout, resetPassword, changePassword,
-      updateProfile: updateProfileFn, deposit, withdraw, creditBalance,
+      updateProfile: updateProfileFn, updateCountry,
+      deposit, withdraw, creditBalance,
       placeBet, placeLucky3Bet, placeSpinWinBet, deleteBet: deleteBetFn, settleBet, cashoutBet, deleteAccount,
     }}>
       {children}

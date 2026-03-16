@@ -1,4 +1,5 @@
 import { Trophy } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 import soccerIcon from "@/assets/icons/soccer.svg";
 import basketballIcon from "@/assets/icons/basketball.svg";
 import cricketIcon from "@/assets/icons/cricket.svg";
@@ -19,6 +20,7 @@ interface LeftSidebarProps {
 }
 
 const LeftSidebar = ({ activeSport, onSportChange }: LeftSidebarProps) => {
+  const { currency } = useAuth();
   return (
     <aside className="bg-card border-r border-border h-[calc(100vh-100px)] sticky top-[100px] flex flex-col overflow-hidden">
       {/* Sidebar header */}
@@ -85,7 +87,7 @@ const LeftSidebar = ({ activeSport, onSportChange }: LeftSidebarProps) => {
         <div className="bg-gradient-to-br from-accent/20 to-bet-blue/10 border border-accent/30 rounded-xl p-3 text-center space-y-0.5">
           <Trophy size={16} className="mx-auto text-accent" />
           <div className="text-[9px] font-black text-accent uppercase tracking-widest">New Member Bonus</div>
-          <div className="text-xl font-black text-foreground leading-none">1,000 <span className="text-[10px] font-bold text-muted-foreground">UGX</span></div>
+          <div className="text-xl font-black text-foreground leading-none">1,000 <span className="text-[10px] font-bold text-muted-foreground">{currency || "UGX"}</span></div>
           <div className="text-[8px] text-muted-foreground leading-snug">Free bet on registration</div>
         </div>
       </div>
