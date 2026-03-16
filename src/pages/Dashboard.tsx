@@ -1140,21 +1140,28 @@ const Dashboard = () => {
             <div className="space-y-3">
               <div>
                 <Label className="text-xs text-muted-foreground">Mobile Money Provider</Label>
-                {banksLoading ? (
-                  <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground"><Loader2 size={12} className="animate-spin" /> Loading providers...</div>
-                ) : (
-                  <select value={momoWdwProvider} onChange={e => setMomoWdwProvider(e.target.value)}
-                    className="mt-1 w-full text-sm border border-input rounded-md px-3 py-2 bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
-                    <option value="">Select provider...</option>
-                    {banks.length > 0
-                      ? banks.map(b => <option key={b.code} value={b.code}>{b.name}</option>)
-                      : getMobileMoneyProviders(currency).map(m => <option key={m.code} value={m.code}>{m.label}</option>)
-                    }
-                  </select>
-                )}
-                {banks.length === 0 && !banksLoading && (
-                  <button onClick={fetchBanks} className="text-[10px] text-accent underline cursor-pointer mt-1">Retry loading providers</button>
-                )}
+                {(() => {
+                  const knownCodes = new Set(getMobileMoneyProviders(currency).map(p => p.code));
+                  const filtered = banks.filter(b => knownCodes.has(b.code));
+                  const momoOptions = filtered.length > 0
+                    ? filtered.map(b => ({ label: b.name, code: b.code }))
+                    : getMobileMoneyProviders(currency);
+                  if (banksLoading) return (
+                    <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground"><Loader2 size={12} className="animate-spin" /> Loading providers...</div>
+                  );
+                  return (
+                    <>
+                      <select value={momoWdwProvider} onChange={e => setMomoWdwProvider(e.target.value)}
+                        className="mt-1 w-full text-sm border border-input rounded-md px-3 py-2 bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+                        <option value="">Select provider...</option>
+                        {momoOptions.map(m => <option key={m.code} value={m.code}>{m.label}</option>)}
+                      </select>
+                      {momoOptions.length === 0 && (
+                        <button onClick={fetchBanks} className="text-[10px] text-accent underline cursor-pointer mt-1">Retry loading providers</button>
+                      )}
+                    </>
+                  );
+                })()}
               </div>
               <div>
                 <Label className="text-xs text-muted-foreground">Mobile Number</Label>
