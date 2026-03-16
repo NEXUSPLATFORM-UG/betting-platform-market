@@ -634,21 +634,38 @@ const SiteHeader = () => {
 
       {/* ── Fincra checkout iframe dialog ── */}
       <Dialog open={checkoutIframeOpen} onOpenChange={(o) => { if (!o) { setCheckoutIframeOpen(false); setCheckoutIframeUrl(""); } }}>
-        <DialogContent className="max-w-lg w-[96vw] p-3 rounded-2xl">
-          <DialogHeader>
-            <DialogTitle className="text-sm font-bold">Complete Payment</DialogTitle>
-          </DialogHeader>
-          <div className="flex justify-end mb-2">
-            <Button size="sm" className="gap-1.5 text-xs h-8" onClick={handleVerifyCheckout} disabled={checkoutVerifying}>
-              {checkoutVerifying ? <Loader2 size={11} className="animate-spin" /> : <RefreshCw size={11} />}
-              {checkoutVerifying ? "Verifying..." : "I've Paid"}
-            </Button>
+        <DialogContent className="bg-card max-w-lg w-full p-0 overflow-hidden" style={{ height: "85vh", maxHeight: "700px" }}>
+          <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-secondary">
+            <div className="flex items-center gap-2">
+              <Globe size={14} className="text-accent" />
+              <span className="text-xs font-semibold text-foreground">Secure Checkout</span>
+            </div>
+            <div className="flex gap-2 items-center">
+              <span className="text-[10px] bg-[hsl(var(--success))]/10 text-[hsl(var(--success))] border border-[hsl(var(--success))]/20 px-2 py-0.5 rounded-full">🔒 SSL Secured</span>
+              <Button size="sm" variant="outline" className="h-7 text-[11px] gap-1 px-2" onClick={handleVerifyCheckout} disabled={checkoutVerifying}>
+                {checkoutVerifying ? <Loader2 size={11} className="animate-spin" /> : <RefreshCw size={11} />}
+                {checkoutVerifying ? "Verifying..." : "I've Paid"}
+              </Button>
+            </div>
           </div>
-          {checkoutIframeUrl ? (
-            <iframe src={checkoutIframeUrl} className="w-full rounded-xl border border-border" style={{ height: "420px" }} title="Fincra Checkout" />
-          ) : (
-            <div className="flex items-center justify-center h-48 text-muted-foreground text-xs">Loading payment window...</div>
-          )}
+          <div className="relative flex-1" style={{ height: "calc(85vh - 52px - 36px)", maxHeight: "612px" }}>
+            {checkoutIframeUrl ? (
+              <iframe
+                src={checkoutIframeUrl}
+                className="w-full h-full border-0"
+                allow="payment"
+                title="Secure Payment Checkout"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation"
+              />
+            ) : (
+              <div className="flex items-center justify-center h-full">
+                <Loader2 size={24} className="animate-spin text-muted-foreground" />
+              </div>
+            )}
+          </div>
+          <div className="px-4 py-2 border-t border-border bg-secondary/50 text-center">
+            <p className="text-[10px] text-muted-foreground">Complete payment above, then click <strong>"I've Paid"</strong> to credit your wallet</p>
+          </div>
         </DialogContent>
       </Dialog>
     </>
