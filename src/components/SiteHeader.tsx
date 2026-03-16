@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import betmaliLogo from "@/assets/betmali-logo.png";
 import virtualIcon from "@/assets/virtual-soccer-icon.png";
@@ -8,6 +8,7 @@ import resultIcon from "@/assets/nav-result.png";
 import sportTalkIcon from "@/assets/nav-sporttalk.png";
 import contactIcon from "@/assets/nav-contact.png";
 import AuthModal from "@/components/AuthModal";
+import { fincraSupportsCard, fincraCheckoutMethods } from "@/lib/currency";
 import { useAuth } from "@/contexts/AuthContext";
 import {
   User, LogOut, LayoutDashboard, PlusCircle, Globe, Loader2,
@@ -54,6 +55,12 @@ const SiteHeader = () => {
   const [depositOpen, setDepositOpen] = useState(false);
   const [depositMethod, setDepositMethod] = useState<DepositMethod>("checkout");
   const [depositAmount, setDepositAmount] = useState("");
+
+  const cardOk = fincraSupportsCard(currency);
+  const dynamicMethods = useMemo(() => METHODS.map(m => ({
+    ...m,
+    available: m.val === "direct" ? cardOk : true,
+  })), [cardOk]);
 
   // Checkout flow
   const [checkoutLoading, setCheckoutLoading] = useState(false);
@@ -117,7 +124,7 @@ const SiteHeader = () => {
           redirectUrl: `${window.location.origin}/payment-success?ref=${reference}&amount=${amount}`,
           feeBearer: "business",
           settlementDestination: "wallet",
-          paymentMethods: ["card", "bank_transfer"],
+          paymentMethods: fincraCheckoutMethods(currency),
           metadata: { userId: user.uid, amount },
         }),
       });
@@ -170,6 +177,11 @@ const SiteHeader = () => {
   const handleDirectCharge = async () => {
     const amount = parseInt(depositAmount);
     if (!amount || amount < 500) { toast.error(`Minimum deposit is ${currency} 500`); return; }
+    if (!fincraSupportsCard(currency)) {
+      toast.error(`Card payments are not supported for ${currency}. Please use Mobile Money.`);
+      setDepositMethod("mobile");
+      return;
+    }
     if (!cardNum || !cardCVV || !cardExpM || !cardExpY) { toast.error("Fill in all card details"); return; }
     if (!user || !profile) return;
     const name = getCustomerName();
@@ -465,14 +477,25 @@ const SiteHeader = () => {
 
           {/* Method tabs */}
           <div className="flex rounded-lg overflow-hidden border border-border">
-            {METHODS.map(m => (
+            {dynamicMethods.map(m => (
               <button
                 key={m.val}
-                onClick={() => setDepositMethod(m.val)}
-                className={`flex-1 flex flex-col items-center py-2 gap-0.5 text-[10px] font-semibold transition-colors cursor-pointer ${depositMethod === m.val ? "bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:bg-muted"}`}
+                onClick={() => {
+                  if (!m.available) {
+                    toast.error(`${m.label} not supported for ${currency}. Using Mobile Money.`);
+                    setDepositMethod("mobile");
+                    return;
+                  }
+                  setDepositMethod(m.val);
+                }}
+                title={!m.available ? `Not supported for ${currency}` : undefined}
+                className={`flex-1 flex flex-col items-center py-2 gap-0.5 text-[10px] font-semibold transition-colors cursor-pointer relative
+                  ${depositMethod === m.val ? "bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:bg-muted"}
+                  ${!m.available ? "opacity-40" : ""}`}
               >
                 <m.icon size={13} />
                 {m.label}
+                {!m.available && <span className="absolute top-0.5 right-1 text-[7px] text-destructive font-bold leading-none">✕</span>}
               </button>
             ))}
           </div>

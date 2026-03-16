@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { COUNTRIES, getCountry } from "@/lib/currency";
+import { COUNTRIES, getCountry, fincraSupportsCard, fincraCheckoutMethods } from "@/lib/currency";
 import { useNavigate } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/contexts/AuthContext";
@@ -197,7 +197,7 @@ const Dashboard = () => {
           redirectUrl: `${window.location.origin}/payment-success?ref=${reference}&amount=${amount}`,
           feeBearer: "business",
           settlementDestination: "wallet",
-          paymentMethods: ["card", "bank_transfer"],
+          paymentMethods: fincraCheckoutMethods(currency),
           metadata: { userId: user.uid, amount },
         }),
       });
@@ -254,6 +254,11 @@ const Dashboard = () => {
   const handleDirectCharge = async () => {
     const amount = parseInt(depositAmount);
     if (!amount || amount < 500) { toast.error(`Minimum deposit is ${currency} 500`); return; }
+    if (!fincraSupportsCard(currency)) {
+      toast.error(`Card payments are not supported for ${currency}. Please use Mobile Money.`);
+      setDepositMethod("mobile");
+      return;
+    }
     if (!cardNum || !cardCVV || !cardExpM || !cardExpY) { toast.error("Fill in all card details"); return; }
     if (!user || !profile) return;
     const customerName = profile.fullName?.trim() || user.displayName?.trim() || user.email?.split("@")[0] || "";
@@ -634,10 +639,12 @@ const Dashboard = () => {
   const selectedTicket = bets.find(b => b.id === ticketOpen);
   const cashoutAmount = selectedTicket?.status === "pending" ? calculateCashout(selectedTicket.stake, selectedTicket.matches) : 0;
 
+  const cardOk = fincraSupportsCard(currency);
+
   const DEPOSIT_TABS = [
-    { val: "checkout", icon: Globe, label: "Checkout" },
-    { val: "direct", icon: CreditCard, label: "Card" },
-    { val: "mobile", icon: Smartphone, label: "Mobile Money" },
+    { val: "checkout", icon: Globe, label: "Checkout", available: true },
+    { val: "direct", icon: CreditCard, label: "Card", available: cardOk },
+    { val: "mobile", icon: Smartphone, label: "Mobile Money", available: true },
   ];
 
   return (
@@ -851,11 +858,24 @@ const Dashboard = () => {
             {DEPOSIT_TABS.map(t => (
               <button
                 key={t.val}
-                onClick={() => { setDepositMethod(t.val as any); setDirectStep("form"); setMomoDepStep("form"); }}
-                className={`flex-1 flex flex-col items-center py-2 gap-0.5 text-[10px] font-semibold transition-colors cursor-pointer ${depositMethod === t.val ? "bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:bg-muted"}`}
+                onClick={() => {
+                  if (!t.available) {
+                    toast.error(`${t.label} not supported for ${currency}. Using Mobile Money.`);
+                    setDepositMethod("mobile");
+                    return;
+                  }
+                  setDepositMethod(t.val as any);
+                  setDirectStep("form");
+                  setMomoDepStep("form");
+                }}
+                title={!t.available ? `Not supported for ${currency}` : undefined}
+                className={`flex-1 flex flex-col items-center py-2 gap-0.5 text-[10px] font-semibold transition-colors cursor-pointer relative
+                  ${depositMethod === t.val ? "bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:bg-muted"}
+                  ${!t.available ? "opacity-40" : ""}`}
               >
                 <t.icon size={14} />
                 {t.label}
+                {!t.available && <span className="absolute top-0.5 right-1 text-[7px] text-destructive font-bold leading-none">✕</span>}
               </button>
             ))}
           </div>
