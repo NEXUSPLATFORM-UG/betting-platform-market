@@ -146,7 +146,13 @@ const Dashboard = () => {
   }, [currency]);
 
   useEffect(() => {
-    if (withdrawOpen && withdrawMethod === "bank" && banks.length === 0) {
+    if (banks.length > 0 && !momoWdwProvider) {
+      setMomoWdwProvider(banks[0].code);
+    }
+  }, [banks]);
+
+  useEffect(() => {
+    if (withdrawOpen && banks.length === 0) {
       fetchBanks();
     }
     setWithdrawPhone(profile?.phone || "");
@@ -1134,10 +1140,21 @@ const Dashboard = () => {
             <div className="space-y-3">
               <div>
                 <Label className="text-xs text-muted-foreground">Mobile Money Provider</Label>
-                <select value={momoWdwProvider} onChange={e => setMomoWdwProvider(e.target.value)}
-                  className="mt-1 w-full text-sm border border-input rounded-md px-3 py-2 bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
-                  {getMobileMoneyProviders(currency).map(m => <option key={m.code} value={m.code}>{m.label}</option>)}
-                </select>
+                {banksLoading ? (
+                  <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground"><Loader2 size={12} className="animate-spin" /> Loading providers...</div>
+                ) : (
+                  <select value={momoWdwProvider} onChange={e => setMomoWdwProvider(e.target.value)}
+                    className="mt-1 w-full text-sm border border-input rounded-md px-3 py-2 bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+                    <option value="">Select provider...</option>
+                    {banks.length > 0
+                      ? banks.map(b => <option key={b.code} value={b.code}>{b.name}</option>)
+                      : getMobileMoneyProviders(currency).map(m => <option key={m.code} value={m.code}>{m.label}</option>)
+                    }
+                  </select>
+                )}
+                {banks.length === 0 && !banksLoading && (
+                  <button onClick={fetchBanks} className="text-[10px] text-accent underline cursor-pointer mt-1">Retry loading providers</button>
+                )}
               </div>
               <div>
                 <Label className="text-xs text-muted-foreground">Mobile Number</Label>
