@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { X, ChevronDown } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
-import { COUNTRIES, detectCountryCode, getCountry } from "@/lib/currency";
+import { COUNTRIES, detectCountryCode, getCountry, getMinDeposit } from "@/lib/currency";
 
 interface AuthModalProps {
   open: boolean;
@@ -18,7 +18,8 @@ const AuthModal = ({ open, onClose, defaultTab = "login" }: AuthModalProps) => {
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
 
-  const [regFullName, setRegFullName] = useState("");
+  const [regFirstName, setRegFirstName] = useState("");
+  const [regLastName, setRegLastName] = useState("");
   const [regPhone, setRegPhone] = useState("");
   const [regEmail, setRegEmail] = useState("");
   const [regPassword, setRegPassword] = useState("");
@@ -71,8 +72,12 @@ const AuthModal = ({ open, onClose, defaultTab = "login" }: AuthModalProps) => {
   };
 
   const handleRegister = async () => {
-    if (!regFullName.trim()) {
-      toast.error("Please enter your full name");
+    if (!regFirstName.trim()) {
+      toast.error("Please enter your first name");
+      return;
+    }
+    if (!regLastName.trim()) {
+      toast.error("Please enter your last name");
       return;
     }
     if (!regEmail || !regPhone || !regPassword) {
@@ -95,7 +100,7 @@ const AuthModal = ({ open, onClose, defaultTab = "login" }: AuthModalProps) => {
       toast.error("Registration is taking too long. You may already be registered — try logging in.");
     }, 20000);
     try {
-      await register(regEmail, phoneWithCode, regPassword, regFullName.trim(), regCountry, selectedCountry.currency);
+      await register(regEmail, phoneWithCode, regPassword, `${regFirstName.trim()} ${regLastName.trim()}`, regCountry, selectedCountry.currency);
       clearTimeout(timeout);
       toast.success("Account created successfully!");
       onClose();
@@ -197,21 +202,34 @@ const AuthModal = ({ open, onClose, defaultTab = "login" }: AuthModalProps) => {
                   className="w-14 h-10 rounded-md object-contain flex-shrink-0 border border-accent/40 bg-black/10"
                 />
                 <div>
-                  <div className="text-[11px] font-black text-accent uppercase tracking-wide">1,000 {selectedCountry.currency} Free Bet!</div>
+                  <div className="text-[11px] font-black text-accent uppercase tracking-wide">{getMinDeposit(selectedCountry.currency).toLocaleString()} {selectedCountry.currency} Free Bet!</div>
                   <div className="text-[10px] text-muted-foreground leading-tight">Register now and get a free bet — play to win real money!</div>
                 </div>
               </div>
 
-              <div>
-                <label className="text-[11px] text-muted-foreground font-semibold mb-1 block">Full Name</label>
-                <input
-                  data-testid="input-register-fullname"
-                  type="text"
-                  value={regFullName}
-                  onChange={e => setRegFullName(e.target.value)}
-                  placeholder="Your full name"
-                  className="w-full h-[38px] border border-border rounded px-3 text-sm bg-background text-foreground focus:outline-none focus:border-bet-blue"
-                />
+              <div className="flex gap-2">
+                <div className="flex-1">
+                  <label className="text-[11px] text-muted-foreground font-semibold mb-1 block">First Name</label>
+                  <input
+                    data-testid="input-register-firstname"
+                    type="text"
+                    value={regFirstName}
+                    onChange={e => setRegFirstName(e.target.value)}
+                    placeholder="First name"
+                    className="w-full h-[38px] border border-border rounded px-3 text-sm bg-background text-foreground focus:outline-none focus:border-bet-blue"
+                  />
+                </div>
+                <div className="flex-1">
+                  <label className="text-[11px] text-muted-foreground font-semibold mb-1 block">Last Name</label>
+                  <input
+                    data-testid="input-register-lastname"
+                    type="text"
+                    value={regLastName}
+                    onChange={e => setRegLastName(e.target.value)}
+                    placeholder="Last name"
+                    className="w-full h-[38px] border border-border rounded px-3 text-sm bg-background text-foreground focus:outline-none focus:border-bet-blue"
+                  />
+                </div>
               </div>
 
               <div>
