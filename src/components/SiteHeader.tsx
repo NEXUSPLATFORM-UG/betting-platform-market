@@ -42,14 +42,7 @@ const SiteHeader = () => {
                 <div className="flex items-center gap-0.5 bg-secondary px-2 md:px-3 py-0.5 md:py-1 rounded-full">
                   <div onClick={() => navigate("/dashboard")} className="flex items-center gap-0.5 cursor-pointer hover:opacity-90 transition-opacity">
                     <span className="text-[8px] md:text-[9px] text-primary-foreground/70">UGX.</span>
-                    <span className="text-[9px] md:text-xs font-bold text-accent">{balance.toLocaleString()}</span>
-                    {bonusBalance > 0 && (
-                      <>
-                        <span className="text-[8px] md:text-[9px] text-primary-foreground/40 mx-0.5">+</span>
-                        <span className="text-[7px] md:text-[8px] text-accent font-black">FREE</span>
-                        <span className="text-[9px] md:text-xs font-bold text-accent ml-0.5">{bonusBalance.toLocaleString()}</span>
-                      </>
-                    )}
+                    <span className="text-[9px] md:text-xs font-bold text-accent">{(balance + bonusBalance).toLocaleString()}</span>
                   </div>
                   <button
                     onClick={() => navigate("/deposit")}
