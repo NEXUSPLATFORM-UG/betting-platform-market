@@ -23,6 +23,7 @@ export interface UserProfile {
   email: string;
   phone: string;
   fullName: string;
+  country: string;
   balance: number;
   bonusBalance: number;
   createdAt: any;
@@ -63,7 +64,7 @@ interface AuthContextType {
   bets: BetRecord[];
   transactions: TransactionRecord[];
   login: (email: string, password: string) => Promise<void>;
-  register: (email: string, phone: string, password: string) => Promise<void>;
+  register: (email: string, phone: string, password: string, fullName: string, country: string) => Promise<void>;
   logout: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
@@ -161,7 +162,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     await signInWithEmailAndPassword(auth, email, password);
   };
 
-  const register = async (email: string, phone: string, password: string) => {
+  const register = async (email: string, phone: string, password: string, fullName: string, country: string) => {
     const phoneQuery = query(collection(db, "users"), where("phone", "==", phone));
     const phoneSnap = await getDocs(phoneQuery);
     if (!phoneSnap.empty) {
@@ -169,7 +170,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     await setDoc(doc(db, "users", cred.user.uid), {
-      email, phone, fullName: "", balance: 0, bonusBalance: 1000, createdAt: serverTimestamp(),
+      email, phone, fullName: fullName.trim(), country, balance: 0, bonusBalance: 1000, createdAt: serverTimestamp(),
     });
   };
 

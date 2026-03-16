@@ -179,6 +179,8 @@ const Dashboard = () => {
     const amount = parseInt(depositAmount);
     if (!amount || amount < 500) { toast.error("Minimum deposit is UGX 500"); return; }
     if (!user || !profile) return;
+    const customerName = profile.fullName?.trim() || user.displayName?.trim() || user.email?.split("@")[0] || "";
+    if (!customerName) { toast.error("Please update your full name in Settings before making a payment"); setCheckoutLoading(false); return; }
     setCheckoutLoading(true);
     try {
       const reference = `dep-${user.uid.slice(0, 8)}-${Date.now()}`;
@@ -190,7 +192,7 @@ const Dashboard = () => {
           currency: "NGN",
           reference,
           customer: {
-            name: profile.fullName || user.email?.split("@")[0] || "Customer",
+            name: customerName,
             email: user.email || "user@betmali.com",
           },
           redirectUrl: `${window.location.origin}/payment-success?ref=${reference}&amount=${amount}`,
@@ -256,6 +258,8 @@ const Dashboard = () => {
     if (!amount || amount < 500) { toast.error("Minimum deposit is UGX 500"); return; }
     if (!cardNum || !cardCVV || !cardExpM || !cardExpY) { toast.error("Fill in all card details"); return; }
     if (!user || !profile) return;
+    const customerName = profile.fullName?.trim() || user.displayName?.trim() || user.email?.split("@")[0] || "";
+    if (!customerName) { toast.error("Please update your full name in Settings before making a payment"); return; }
     setDirectLoading(true);
     try {
       const reference = `dc-${user.uid.slice(0, 8)}-${Date.now()}`;
@@ -269,7 +273,7 @@ const Dashboard = () => {
           type: "card",
           reference,
           customer: {
-            name: profile.fullName || user.email?.split("@")[0] || "Customer",
+            name: customerName,
             email: user.email || "user@betmali.com",
           },
           paymentMethod: {
@@ -374,53 +378,59 @@ const Dashboard = () => {
     }
   };
 
-  // ── Mobile money deposit — opens Fincra checkout with mobile_money payment method ──
+  // ── Mobile money deposit — direct charge via Fincra /checkout/charges ──
+  // UGX supports Mobile Money for pay-in (per Fincra currency table)
   const handleMomoDeposit = async () => {
     const amount = parseInt(depositAmount);
     if (!amount || amount < 500) { toast.error("Minimum deposit is UGX 500"); return; }
     if (!momoDepPhone) { toast.error("Enter your mobile number"); return; }
     if (!user || !profile) return;
+    const customerName = profile.fullName?.trim() || user.displayName?.trim() || user.email?.split("@")[0] || "";
+    if (!customerName) { toast.error("Please update your full name in Settings before making a payment"); return; }
     setMomoDepLoading(true);
     try {
       const reference = `momo-dep-${user.uid.slice(0, 8)}-${Date.now()}`;
       setMomoDepRef(reference);
-      // Use checkout session with mobile_money — works for UGX with this Fincra account
-      const res = await fetch(`${API}/payments/checkout/session`, {
+      const phone = momoDepPhone.startsWith("+") ? momoDepPhone : `+256${momoDepPhone.replace(/^0/, "")}`;
+      const res = await fetch(`${API}/direct-charge/initiate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           amount,
           currency: "UGX",
+          type: "mobile_money",
           reference,
           customer: {
-            name: profile.fullName || user.email?.split("@")[0] || "Customer",
+            name: customerName,
             email: user.email || "user@betmali.com",
-            mobileNumber: momoDepPhone,
           },
-          redirectUrl: `${window.location.origin}/payment-success?ref=${reference}&amount=${amount}`,
-          feeBearer: "business",
-          settlementDestination: "wallet",
-          paymentMethods: ["mobile_money"],
-          metadata: { userId: user.uid, mobileNumber: momoDepPhone, provider: momoDepProvider },
+          paymentMethod: {
+            mobileNumber: phone,
+            mobileMoneyCode: momoDepProvider,
+          },
+          metadata: { userId: user.uid },
         }),
       });
       const data = await res.json();
       if (!data?.ok) {
-        const msg = data?.details?.message || data?.details?.error || data?.message || "Mobile money payment failed";
+        const msg = data?.details?.message || data?.details?.error || data?.message || "Mobile money charge failed";
         toast.error(msg);
         return;
       }
-      const link = data?.fincra?.data?.link;
-      if (link) {
-        localStorage.setItem("pendingDepositRef", reference);
-        localStorage.setItem("pendingDepositAmount", String(amount));
-        setCheckoutRef(reference);
-        setCheckoutIframeUrl(link);
-        setDepositOpen(false);
-        setMomoDepStep("otp"); // re-use the "otp" step to show checkout iframe is open
-        setCheckoutIframeOpen(true);
+      const chargeId = data?.fincra?.data?._id || data?.fincra?.data?.chargeId || data?.fincra?.data?.id;
+      const status = data?.fincra?.data?.status;
+      if (status === "successful" || status === "success") {
+        const paidAmt = data?.fincra?.data?.amount || amount;
+        await creditBalance(paidAmt, `Mobile Money (${momoDepProvider})`);
+        toast.success(`UGX ${paidAmt.toLocaleString()} deposited!`);
+        setMomoDepStep("done");
+      } else if (chargeId) {
+        setMomoDepChargeId(chargeId);
+        setMomoDepStep("otp");
+        toast.success("Check your phone for a payment prompt or OTP");
       } else {
-        toast.error("Could not generate mobile money payment link");
+        const msg = data?.details?.message || data?.message || "Mobile money charge failed";
+        toast.error(msg);
       }
     } catch (e: any) {
       toast.error(e.message || "Mobile money deposit failed");
@@ -430,9 +440,47 @@ const Dashboard = () => {
   };
 
   const handleMomoOTP = async () => {
-    // Re-used for mobile money — triggers checkout verify
-    await handleVerifyCheckout();
-    setMomoDepStep("done");
+    if (!momoDepChargeId) { toast.error("No active charge to confirm"); return; }
+    setMomoOtpLoading(true);
+    try {
+      const res = await fetch(`${API}/direct-charge/${encodeURIComponent(momoDepChargeId)}/authorize`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ otp: momoDepOTP }),
+      });
+      const data = await res.json();
+      if (!data?.ok) {
+        const msg = data?.details?.message || data?.details?.error || data?.message || "Confirmation failed";
+        toast.error(msg);
+        return;
+      }
+      const status = data?.fincra?.data?.status;
+      if (status === "successful" || status === "success") {
+        const amount = parseInt(depositAmount);
+        const paidAmt = data?.fincra?.data?.amount || amount;
+        await creditBalance(paidAmt, `Mobile Money (${momoDepProvider})`);
+        toast.success(`UGX ${paidAmt.toLocaleString()} deposited!`);
+        setMomoDepStep("done");
+      } else {
+        // Verify independently
+        const vRes = await fetch(`${API}/direct-charge/${encodeURIComponent(momoDepChargeId)}/verify`);
+        const vData = await vRes.json();
+        const vStatus = vData?.fincra?.data?.status;
+        if (vStatus === "successful" || vStatus === "success") {
+          const amount = parseInt(depositAmount);
+          const paidAmt = vData?.fincra?.data?.amount || amount;
+          await creditBalance(paidAmt, `Mobile Money (${momoDepProvider})`);
+          toast.success(`UGX ${paidAmt.toLocaleString()} deposited!`);
+          setMomoDepStep("done");
+        } else {
+          toast.error(data?.details?.message || data?.message || "Confirmation failed. Try again.");
+        }
+      }
+    } catch (e: any) {
+      toast.error(e.message || "Confirmation failed");
+    } finally {
+      setMomoOtpLoading(false);
+    }
   };
 
   // ── Bank withdraw — POST /payouts/bank ─────────────────────────
@@ -878,7 +926,7 @@ const Dashboard = () => {
           {/* ── Mobile Money Deposit ── */}
           {depositMethod === "mobile" && momoDepStep === "form" && (
             <div className="space-y-3">
-              <p className="text-[11px] text-muted-foreground">Enter your details to open a mobile money checkout page. Follow the payment instructions on the Fincra checkout screen.</p>
+              <p className="text-[11px] text-muted-foreground">Enter your mobile number — a payment prompt will be sent directly to your phone. Approve it with your PIN to complete the deposit.</p>
               <div>
                 <Label className="text-xs text-muted-foreground">Mobile Money Provider</Label>
                 <select value={momoDepProvider} onChange={e => setMomoDepProvider(e.target.value)}
@@ -891,7 +939,7 @@ const Dashboard = () => {
                 <Input value={momoDepPhone} onChange={e => setMomoDepPhone(e.target.value)} placeholder="+256700000000" className="mt-1 text-sm" />
               </div>
               <Button className="w-full gap-2" onClick={handleMomoDeposit} disabled={momoDepLoading || !depositAmount}>
-                {momoDepLoading ? <><Loader2 size={14} className="animate-spin" /> Opening checkout...</> : <><Smartphone size={14} /> Open Mobile Money Checkout</>}
+                {momoDepLoading ? <><Loader2 size={14} className="animate-spin" /> Sending prompt...</> : <><Smartphone size={14} /> Send Payment Prompt</>}
               </Button>
             </div>
           )}
