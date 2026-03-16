@@ -681,7 +681,14 @@ const Dashboard = () => {
           {/* ── WALLET ── */}
           <TabsContent value="wallet" className="mt-4 md:mt-6 space-y-4">
             <div className="bg-primary rounded-2xl p-5 md:p-7 text-primary-foreground">
-              <p className="text-[10px] md:text-xs opacity-70 mb-1">Total Balance</p>
+              <div className="flex items-center justify-between mb-1">
+                <p className="text-[10px] md:text-xs opacity-70">Total Balance</p>
+                {profile?.country && (
+                  <span className="text-[9px] md:text-[10px] opacity-60 bg-primary-foreground/10 px-2 py-0.5 rounded-full">
+                    {getCountry(profile.country).name} · {profile.currency || currency}
+                  </span>
+                )}
+              </div>
               <p className="text-2xl md:text-4xl font-bold text-accent mb-1">
                 {currency} {(balance + bonusBalance).toLocaleString()}
               </p>
