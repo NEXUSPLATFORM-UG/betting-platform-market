@@ -220,32 +220,86 @@ export function formatMatchStatus(status: string): string {
 }
 
 /**
- * Market name patterns that the settlement resolver CANNOT correctly decide.
- * These markets should be excluded from the match detail page.
+ * Market name patterns (lowercase) that the settlement resolver CANNOT correctly decide
+ * because they require data not available from the final homeScore/awayScore alone.
+ * These markets are filtered out of the match detail page.
+ *
+ * Blocked categories: scorer markets, half-time markets, second-half markets, first-half
+ * markets, corners, cards/bookings, shots, intermediate result (after X min), combo markets.
  */
 export const UNSUPPORTED_MARKET_PATTERNS: string[] = [
-  "scorer",
-  "goalscorer",
-  "goal scorer",
-  "anytime scorer",
-  "first scorer",
-  "last scorer",
-  "to score",
-  "player to score",
-  "ht/ft",
-  "halftime/fulltime",
-  "half-time/full-time",
-  "half time/full time",
+  // Scorer markets
+  "scorer", "goalscorer", "goal scorer", "to score", "player to score",
+  // Half-time / second half / first half specifics
+  "half-time", "halftime", "half time",
+  "second half",
+  "first half",
+  "ht/ft", "half-time/full-time", "halftime/fulltime",
   "highest scoring half",
-  "first set winner",
-  "first quarter winner",
+  // Corners
+  "corner",
+  // Cards / bookings
+  "card", "booking", "booked", "carded",
+  // Shots / attack
+  "shot",
+  // Intermediate result (at specific minute)
+  "result after",
+  // Win/score in specific halves
+  "win both halves", "win either half", "score in both halves",
+  "to win both halves", "to win either half",
+  // Tennis/Basketball period markets we can't resolve
+  "first set winner", "first quarter winner",
+  // Method of victory, margins for partial results
   "method of victory",
+  // First goal timing
+  "first goal time",
+  // Combo (Double Chance &/and Over/Under)
+  "double chance &", "double chance and",
+  // Half of first goal
+  "half of first goal",
 ];
 
 /**
- * Resolve a bet selection against match result.
- * Covers: 1X2, Double Chance, BTTS, Over/Under, Draw No Bet, Odd/Even,
- * Correct Score, Handicap, Home/Away Totals, Win to Nil, Money Line, Match Result
+ * Parse a band-range pick like "0 - 1", "2 - 3", "4 - 6", "7 - 0".
+ * Returns [low, high] where high === 0 means "low or more" (no upper limit).
+ * Returns null if the string doesn't match the pattern.
+ */
+function parseBand(str: string): [number, number] | null {
+  const m = str.trim().match(/^(\d+)\s*[-–]\s*(\d+)$/);
+  if (m) return [parseInt(m[1]), parseInt(m[2])];
+  // Handle "4+" / "4 +" format
+  const plus = str.trim().match(/^(\d+)\s*\+$/);
+  if (plus) return [parseInt(plus[1]), 0];
+  return null;
+}
+
+function inBand(value: number, band: [number, number]): boolean {
+  const [low, high] = band;
+  if (high === 0) return value >= low; // no upper bound
+  return value >= low && value <= high;
+}
+
+/**
+ * Resolve a bet selection against a completed match result.
+ *
+ * Supported market families:
+ *   1X2 / Match Result / Full Time Result / Money Line
+ *   Double Chance
+ *   BTTS / Both Teams To Score / GG-NG
+ *   Draw No Bet
+ *   Odd / Even (total goals, home goals, away goals)
+ *   Correct Score / Exact Score
+ *   Over / Under (total goals, home goals, away goals)
+ *   Total Goals Bands (0-1, 2-3, 4-6, 7+)
+ *   Home / Away Team Total Goals (bands & over/under)
+ *   Home / Away Team Exact Number of Goals
+ *   Clean Sheet (home, away, team-specific)
+ *   Winning Margin
+ *   Win To Nil (home, away, team-specific)
+ *   Either Team To Win Yes/No
+ *   Home / Away Team No Bet (Draw No Bet variant)
+ *   Handicap
+ *   Tennis: Set Betting, Total Games / Total Rounds
  */
 export function resolveSelection(
   selection: string,
@@ -259,62 +313,98 @@ export function resolveSelection(
   const sel = selection.trim();
   const selLower = sel.toLowerCase();
 
-  // Direct aliases (homepage quick picks)
+  // ── Direct quick-pick shortcuts (used by the bet slip homepage) ──────────
   if (sel === "1") return h > a ? "won" : "lost";
   if (sel === "X" || sel === "x") return h === a ? "won" : "lost";
   if (sel === "2") return a > h ? "won" : "lost";
   if (selLower === "yes" || selLower === "g-g yes") return (h > 0 && a > 0) ? "won" : "lost";
-  if (selLower === "no" || selLower === "g-g no") return (h > 0 && a > 0) ? "lost" : "won";
+  if (selLower === "no"  || selLower === "g-g no")  return (h > 0 && a > 0) ? "lost" : "won";
   if (selLower === "1 or x" || selLower === "1x") return h >= a ? "won" : "lost";
   if (selLower === "1 or 2" || selLower === "12") return h !== a ? "won" : "lost";
   if (selLower === "x or 2" || selLower === "x2") return a >= h ? "won" : "lost";
 
-  // Over/Under (global)
-  const ouMatch = selLower.match(/(over|under)\s*([\d.]+)/);
-  if (ouMatch) {
-    const line = parseFloat(ouMatch[2]);
-    return ouMatch[1] === "over" ? (total > line ? "won" : "lost") : (total < line ? "won" : "lost");
+  // ── Over/Under standalone (e.g. "Over 2.5" with no market prefix) ────────
+  const ouStandalone = selLower.match(/^(over|under)\s*([\d.]+)$/);
+  if (ouStandalone) {
+    const line = parseFloat(ouStandalone[2]);
+    return ouStandalone[1] === "over" ? (total > line ? "won" : "lost") : (total < line ? "won" : "lost");
   }
 
-  // Extract pick after last " - " separator
+  // ── Extract the pick portion after the last " - " separator ──────────────
+  // e.g. "1 X 2 - 1" → pick = "1", "Winning Margin - Brentford by 2" → pick = "Brentford by 2"
   const dashIdx = sel.lastIndexOf(" - ");
-  const pick = dashIdx >= 0 ? sel.substring(dashIdx + 3).trim() : "";
-  const pickLower = pick.toLowerCase();
+  const pick     = dashIdx >= 0 ? sel.substring(dashIdx + 3).trim() : sel;
+  const pickLow  = pick.toLowerCase();
 
-  // 1X2 / Match Result / Money Line
-  if (selLower.includes("1 x 2") || selLower.includes("match result") || selLower.includes("full time result") || selLower.includes("money line")) {
+  // ── 1X2 / Match Result / Full Time Result / Money Line ───────────────────
+  if (
+    selLower.includes("1 x 2") || selLower.includes("match result") ||
+    selLower.includes("full time result") || selLower.includes("money line") ||
+    selLower.includes("full-time result")
+  ) {
     if (pick === "1") return h > a ? "won" : "lost";
-    if (pickLower === "x" || pickLower === "draw") return h === a ? "won" : "lost";
+    if (pickLow === "x" || pickLow === "draw") return h === a ? "won" : "lost";
     if (pick === "2") return a > h ? "won" : "lost";
   }
 
-  // Double Chance
+  // ── Double Chance ─────────────────────────────────────────────────────────
+  // Note: "Double Chance & Over/Under" combos are already blocked by UNSUPPORTED
   if (selLower.includes("double chance")) {
-    if (pickLower === "1 or x" || pickLower === "1x") return h >= a ? "won" : "lost";
-    if (pickLower === "1 or 2" || pickLower === "12") return h !== a ? "won" : "lost";
-    if (pickLower === "x or 2" || pickLower === "x2") return a >= h ? "won" : "lost";
+    if (pickLow === "1 or x" || pickLow === "1x" || pickLow === "home or draw") return h >= a ? "won" : "lost";
+    if (pickLow === "1 or 2" || pickLow === "12" || pickLow === "home or away") return h !== a ? "won" : "lost";
+    if (pickLow === "x or 2" || pickLow === "x2" || pickLow === "draw or away") return a >= h ? "won" : "lost";
   }
 
-  // BTTS / GG/NG
-  if (selLower.includes("both teams") || selLower.includes("btts") || selLower.includes("gg/ng") || selLower.includes("gg / ng")) {
+  // ── BTTS / Both Teams To Score / GG-NG ───────────────────────────────────
+  if (
+    selLower.includes("both teams") || selLower.includes("btts") ||
+    selLower.includes("gg/ng") || selLower.includes("gg / ng") ||
+    selLower.includes("both to score")
+  ) {
     const bothScored = h > 0 && a > 0;
-    if (pickLower === "yes" || pickLower === "gg") return bothScored ? "won" : "lost";
-    if (pickLower === "no" || pickLower === "ng") return !bothScored ? "won" : "lost";
+    if (pickLow === "yes" || pickLow === "gg") return bothScored ? "won" : "lost";
+    if (pickLow === "no"  || pickLow === "ng") return !bothScored ? "won" : "lost";
   }
 
-  // Draw No Bet
-  if (selLower.includes("draw no bet")) {
+  // ── Draw No Bet ───────────────────────────────────────────────────────────
+  if (selLower.includes("draw no bet") && !selLower.includes("home") && !selLower.includes("away")) {
     if (pick === "1") return h > a ? "won" : h === a ? "pending" : "lost";
     if (pick === "2") return a > h ? "won" : h === a ? "pending" : "lost";
   }
 
-  // Odd/Even
-  if (selLower.includes("odd/even") || selLower.includes("odd / even")) {
-    if (pickLower === "odd") return total % 2 !== 0 ? "won" : "lost";
-    if (pickLower === "even") return total % 2 === 0 ? "won" : "lost";
+  // ── Home Team No Bet (like Draw No Bet but home perspective) ─────────────
+  if (selLower.includes("home team no bet") || selLower.includes("home no bet")) {
+    // Bet on home team to win; draw → refund (pending); away win → lost
+    if (pick === "1" || pickLow === "yes" || pickLow === "home") return h > a ? "won" : h === a ? "pending" : "lost";
   }
 
-  // Correct Score
+  // ── Away Team No Bet ──────────────────────────────────────────────────────
+  if (selLower.includes("away team no bet") || selLower.includes("away no bet")) {
+    if (pick === "2" || pickLow === "yes" || pickLow === "away") return a > h ? "won" : h === a ? "pending" : "lost";
+  }
+
+  // ── Odd / Even (total goals) ──────────────────────────────────────────────
+  if (
+    (selLower.includes("odd") && selLower.includes("even") && !selLower.includes("home") && !selLower.includes("away")) ||
+    selLower.includes("odd/even") || selLower.includes("odd / even") || selLower.includes("odd or even total")
+  ) {
+    if (pickLow === "odd")  return total % 2 !== 0 ? "won" : "lost";
+    if (pickLow === "even") return total % 2 === 0 ? "won" : "lost";
+  }
+
+  // ── Home Team Odd / Even Goals ────────────────────────────────────────────
+  if (selLower.includes("home team") && (selLower.includes("odd") || selLower.includes("even")) && selLower.includes("goal")) {
+    if (pickLow === "odd")  return h % 2 !== 0 ? "won" : "lost";
+    if (pickLow === "even") return h % 2 === 0 ? "won" : "lost";
+  }
+
+  // ── Away Team Odd / Even Goals ────────────────────────────────────────────
+  if (selLower.includes("away team") && (selLower.includes("odd") || selLower.includes("even")) && selLower.includes("goal")) {
+    if (pickLow === "odd")  return a % 2 !== 0 ? "won" : "lost";
+    if (pickLow === "even") return a % 2 === 0 ? "won" : "lost";
+  }
+
+  // ── Correct Score / Exact Score ───────────────────────────────────────────
   if (selLower.includes("correct score") || selLower.includes("exact score")) {
     const scoreMatch = pick.match(/(\d+)\s*[:\-]\s*(\d+)/);
     if (scoreMatch) {
@@ -322,42 +412,171 @@ export function resolveSelection(
     }
   }
 
-  // Half-time/Full-time
-  if (selLower.includes("half-time/full-time") || selLower.includes("ht/ft") || selLower.includes("halftime/fulltime")) {
-    return "pending";
+  // ── Over/Under when embedded in a market name ─────────────────────────────
+  // e.g. "Away Team Total Shots on Target Over/Under +3.5 - Over 3.5" is blocked already
+  // This covers: "Over 2.5 Goals - Over" etc.
+  const ouInPick = pickLow.match(/^(over|under)\s*([\d.]+)$/);
+  if (ouInPick) {
+    const line = parseFloat(ouInPick[2]);
+    // Decide which score to compare based on market name
+    if (selLower.includes("home")) {
+      return ouInPick[1] === "over" ? (h > line ? "won" : "lost") : (h < line ? "won" : "lost");
+    }
+    if (selLower.includes("away")) {
+      return ouInPick[1] === "over" ? (a > line ? "won" : "lost") : (a < line ? "won" : "lost");
+    }
+    return ouInPick[1] === "over" ? (total > line ? "won" : "lost") : (total < line ? "won" : "lost");
   }
 
-  // Highest Scoring Half
-  if (selLower.includes("highest scoring half")) {
-    return "pending";
+  // Also handle "+N.N" / "-N.N" style specifiers in the full selection line
+  const ouLine = selLower.match(/(?:over|under)\s*\+?([\d.]+)/);
+  if (ouLine && (selLower.includes("over") || selLower.includes("under"))) {
+    const line = parseFloat(ouLine[1]);
+    const isOver = selLower.includes("over");
+    if (selLower.includes("home team") || (selLower.includes("home") && !selLower.includes("away"))) {
+      return isOver ? (h > line ? "won" : "lost") : (h < line ? "won" : "lost");
+    }
+    if (selLower.includes("away team") || (selLower.includes("away") && !selLower.includes("home"))) {
+      return isOver ? (a > line ? "won" : "lost") : (a < line ? "won" : "lost");
+    }
+    return isOver ? (total > line ? "won" : "lost") : (total < line ? "won" : "lost");
   }
 
-  // Handicap
+  // ── Handicap ──────────────────────────────────────────────────────────────
   const hcMatch = selLower.match(/handicap.*?(-?\d+(?:\.\d+)?)/);
   if (hcMatch && pick) {
     const handicap = parseFloat(hcMatch[1]);
-    if (pick === "1") return (h + handicap) > a ? "won" : (h + handicap) === a ? "pending" : "lost";
+    const adjH = h + handicap;
+    if (pick === "1") return adjH > a ? "won" : adjH === a ? "pending" : "lost";
     if (pick === "2") return (a - handicap) > h ? "won" : "lost";
   }
 
-  // Home/Away Total Goals
-  if (selLower.includes("home total") || selLower.includes("home team total")) {
-    const m = pickLower.match(/(over|under)\s*([\d.]+)/);
+  // ── Total Goals (Bands) ───────────────────────────────────────────────────
+  // Market names: "Total Goals (Bands)", "Total Goals Bands"
+  // Outcome picks: "0 - 1", "2 - 3", "4 - 6", "7 - 0"
+  if (selLower.includes("total goals") && (selLower.includes("band") || selLower.includes("exact"))) {
+    const band = parseBand(pick);
+    if (band) return inBand(total, band) ? "won" : "lost";
+  }
+
+  // ── Exact Number of Goals (total) ─────────────────────────────────────────
+  if (
+    selLower.includes("exact number of goals") &&
+    !selLower.includes("home") && !selLower.includes("away")
+  ) {
+    const exact = parseInt(pick, 10);
+    if (!isNaN(exact)) return total === exact ? "won" : "lost";
+  }
+
+  // ── Home Team Exact Number of Goals ──────────────────────────────────────
+  if (selLower.includes("home team exact") || selLower.includes("home exact number")) {
+    const exact = parseInt(pick, 10);
+    if (!isNaN(exact)) return h === exact ? "won" : "lost";
+  }
+
+  // ── Away Team Exact Number of Goals ──────────────────────────────────────
+  if (selLower.includes("away team exact") || selLower.includes("away exact number")) {
+    const exact = parseInt(pick, 10);
+    if (!isNaN(exact)) return a === exact ? "won" : "lost";
+  }
+
+  // ── Home Team Total Goals (bands + over/under) ────────────────────────────
+  if (selLower.includes("home team total") || (selLower.includes("home total") && !selLower.includes("away"))) {
+    // Bands format: "0 - 1", "2 - 3", "4 - 0"
+    const band = parseBand(pick);
+    if (band) return inBand(h, band) ? "won" : "lost";
+    // Over/Under format
+    const m = pickLow.match(/(over|under)\s*([\d.]+)/);
     if (m) return m[1] === "over" ? (h > parseFloat(m[2]) ? "won" : "lost") : (h < parseFloat(m[2]) ? "won" : "lost");
   }
-  if (selLower.includes("away total") || selLower.includes("away team total")) {
-    const m = pickLower.match(/(over|under)\s*([\d.]+)/);
+
+  // ── Away Team Total Goals (bands + over/under) ────────────────────────────
+  if (selLower.includes("away team total") || (selLower.includes("away total") && !selLower.includes("home"))) {
+    const band = parseBand(pick);
+    if (band) return inBand(a, band) ? "won" : "lost";
+    const m = pickLow.match(/(over|under)\s*([\d.]+)/);
     if (m) return m[1] === "over" ? (a > parseFloat(m[2]) ? "won" : "lost") : (a < parseFloat(m[2]) ? "won" : "lost");
   }
 
-  // Win to Nil
-  if (selLower.includes("win to nil") || selLower.includes("to win to nil")) {
-    if (pick === "1" || pickLower === "yes") return (h > 0 && a === 0) ? "won" : "lost";
-    if (pick === "2") return (a > 0 && h === 0) ? "won" : "lost";
-    if (pickLower === "no") return (h > 0 && a === 0) || (a > 0 && h === 0) ? "lost" : "won";
+  // ── Clean Sheet ───────────────────────────────────────────────────────────
+  // "Clean Sheet - 1"  → home team keeps clean sheet (away scored 0)
+  // "Clean Sheet - 2"  → away team keeps clean sheet (home scored 0)
+  // "Home Team Clean Sheet - Yes/No"  → away score = 0
+  // "Away Team Clean Sheet - Yes/No"  → home score = 0
+  if (selLower.includes("clean sheet")) {
+    if (selLower.includes("home team clean sheet") || selLower.includes("home clean sheet")) {
+      // Home team has a clean sheet when the away side didn't score
+      if (pickLow === "yes") return a === 0 ? "won" : "lost";
+      if (pickLow === "no")  return a !== 0 ? "won" : "lost";
+    }
+    if (selLower.includes("away team clean sheet") || selLower.includes("away clean sheet")) {
+      if (pickLow === "yes") return h === 0 ? "won" : "lost";
+      if (pickLow === "no")  return h !== 0 ? "won" : "lost";
+    }
+    // Generic: pick "1" means home keeps clean sheet
+    if (pick === "1") return a === 0 ? "won" : "lost";
+    if (pick === "2") return h === 0 ? "won" : "lost";
+    if (pickLow === "yes") {
+      // Ambiguous but favour: either team kept clean sheet
+      return (h === 0 || a === 0) ? "won" : "lost";
+    }
+    if (pickLow === "no") return (h > 0 && a > 0) ? "won" : "lost";
   }
 
-  // Tennis: Set Betting
+  // ── Win To Nil ────────────────────────────────────────────────────────────
+  if (selLower.includes("win to nil") || selLower.includes("to win to nil")) {
+    // "Home Team To Win To Nil Yes/No"
+    if (selLower.includes("home team")) {
+      if (pickLow === "yes") return (h > a && a === 0) ? "won" : "lost";
+      if (pickLow === "no")  return (h > a && a === 0) ? "lost" : "won";
+    }
+    if (selLower.includes("away team")) {
+      if (pickLow === "yes") return (a > h && h === 0) ? "won" : "lost";
+      if (pickLow === "no")  return (a > h && h === 0) ? "lost" : "won";
+    }
+    // Generic picks
+    if (pick === "1" || pickLow === "yes") return (h > 0 && a === 0) ? "won" : "lost";
+    if (pick === "2")  return (a > 0 && h === 0) ? "won" : "lost";
+    if (pickLow === "no") return ((h > 0 && a === 0) || (a > 0 && h === 0)) ? "lost" : "won";
+  }
+
+  // ── Winning Margin ────────────────────────────────────────────────────────
+  // Outcomes like: "Home by 1", "Home by 2", "Home by 3", "Home by 4+",
+  //                "Away by 1" etc., "Score Draw", "No Goal"
+  if (selLower.includes("winning margin")) {
+    if (pickLow === "score draw") return (h === a && h > 0) ? "won" : "lost";
+    if (pickLow === "no goal")    return (h === 0 && a === 0) ? "won" : "lost";
+
+    // Determine if home or away team is referenced by matching team names
+    const homeNameL = result.homeTeam.toLowerCase();
+    const awayNameL = result.awayTeam.toLowerCase();
+    const isHomeSide = homeNameL && pickLow.includes(homeNameL);
+    const isAwaySide = awayNameL && pickLow.includes(awayNameL);
+
+    const by4Plus = pickLow.match(/by\s*4\+/);
+    const byN     = pickLow.match(/by\s*(\d+)/);
+
+    if (by4Plus || byN) {
+      let winMargin: number;
+      if (isHomeSide)       winMargin = h - a;
+      else if (isAwaySide)  winMargin = a - h;
+      else                  winMargin = Math.abs(h - a); // fallback
+
+      if (by4Plus) return winMargin >= 4 ? "won" : "lost";
+      if (byN) {
+        const margin = parseInt(byN[1]);
+        return winMargin === margin ? "won" : "lost";
+      }
+    }
+  }
+
+  // ── Either Team To Win Yes/No ─────────────────────────────────────────────
+  if (selLower.includes("either team to win")) {
+    if (pickLow === "yes") return h !== a ? "won" : "lost";
+    if (pickLow === "no")  return h === a ? "won" : "lost";
+  }
+
+  // ── Tennis: Set Betting ───────────────────────────────────────────────────
   if (selLower.includes("set betting") || selLower.includes("set winner")) {
     const scoreMatch = pick.match(/(\d+)\s*[-:]\s*(\d+)/);
     if (scoreMatch) {
@@ -365,29 +584,18 @@ export function resolveSelection(
     }
   }
 
-  // Tennis/Basketball: First Set/Quarter Winner
-  if (selLower.includes("first set winner") || selLower.includes("first quarter")) {
-    return "pending";
-  }
-
-  // Total Rounds / Total Games (tennis)
+  // ── Tennis / Basketball: Total Games / Total Rounds ───────────────────────
   if (selLower.includes("total games") || selLower.includes("total rounds")) {
-    const m = pickLower.match(/(over|under)\s*([\d.]+)/);
+    const m = pickLow.match(/(over|under)\s*([\d.]+)/);
     if (m) return m[1] === "over" ? (total > parseFloat(m[2]) ? "won" : "lost") : (total < parseFloat(m[2]) ? "won" : "lost");
   }
 
-  // Player/Goalscorer markets
-  if (selLower.includes("anytime") || selLower.includes("goalscorer") || selLower.includes("goal scorer") || selLower.includes("scorer")) {
-    return "pending";
-  }
-
-  // Generic fallback
+  // ── Generic fallback using the extracted pick ─────────────────────────────
   if (pick === "1") return h > a ? "won" : "lost";
-  if (pickLower === "x" || pickLower === "draw") return h === a ? "won" : "lost";
+  if (pickLow === "x" || pickLow === "draw") return h === a ? "won" : "lost";
   if (pick === "2") return a > h ? "won" : "lost";
-
-  if (pickLower === "player 1" || pickLower === "home") return h > a ? "won" : "lost";
-  if (pickLower === "player 2" || pickLower === "away") return a > h ? "won" : "lost";
+  if (pickLow === "home" || pickLow === "player 1") return h > a ? "won" : "lost";
+  if (pickLow === "away" || pickLow === "player 2") return a > h ? "won" : "lost";
 
   return "pending";
 }

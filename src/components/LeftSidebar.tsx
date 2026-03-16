@@ -7,6 +7,24 @@ import cricketIcon from "@/assets/icons/cricket.svg";
 import boxingIcon from "@/assets/icons/boxing.svg";
 import tennisIcon from "@/assets/icons/tennis.svg";
 
+/**
+ * Detect a currency code for a guest (non-logged-in) user using the browser's
+ * language/region code (e.g. "en-UG" → "UGX").
+ */
+function detectGuestCurrency(): string {
+  try {
+    const lang = (navigator.language || navigator.languages?.[0] || "").toLowerCase();
+    if (lang.includes("-ug") || lang.startsWith("lg") || lang.startsWith("ach")) return "UGX";
+    if (lang.includes("-ng") || lang.startsWith("yo") || lang.startsWith("ha") || lang.startsWith("ig")) return "NGN";
+    if (lang.includes("-gh")) return "GHS";
+    if (lang.includes("-ke") || lang.startsWith("sw-ke")) return "KES";
+    if (lang.includes("-za")) return "ZAR";
+    if (lang.includes("-tz") || lang.startsWith("sw-tz")) return "TZS";
+    if (lang.includes("-zm")) return "ZMW";
+  } catch (_) {}
+  return "UGX";
+}
+
 const sports = [
   { icon: soccerIcon, label: "Soccer", count: "1,200+" },
   { icon: basketballIcon, label: "Basketball", count: "480+" },
@@ -21,7 +39,8 @@ interface LeftSidebarProps {
 }
 
 const LeftSidebar = ({ activeSport, onSportChange }: LeftSidebarProps) => {
-  const { currency } = useAuth();
+  const { currency: profileCurrency, isLoggedIn } = useAuth();
+  const currency = isLoggedIn ? profileCurrency : (profileCurrency || detectGuestCurrency());
   return (
     <aside className="bg-card border-r border-border h-[calc(100vh-100px)] sticky top-[100px] flex flex-col overflow-hidden">
       {/* Sidebar header */}
