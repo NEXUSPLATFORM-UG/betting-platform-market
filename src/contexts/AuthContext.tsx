@@ -70,6 +70,7 @@ interface AuthContextType {
   updateProfile: (data: Partial<Pick<UserProfile, "fullName" | "phone">>) => Promise<void>;
   deposit: (amount: number, phone: string) => Promise<void>;
   withdraw: (amount: number, phone: string) => Promise<void>;
+  creditBalance: (amount: number, method: string) => Promise<void>;
   placeBet: (bet: Omit<BetRecord, "id" | "date">) => Promise<void>;
   placeLucky3Bet: (picks: number[], stake: number, roundId: number) => Promise<void>;
   placeSpinWinBet: (stake: number, multiplier: number) => Promise<void>;
@@ -209,6 +210,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const newBalance = profile.balance + amount;
     await updateDoc(doc(db, "users", user.uid), { balance: newBalance });
     await addTransaction("Deposit", amount, `Mobile Money (${phone})`);
+  };
+
+  const creditBalance = async (amount: number, method: string) => {
+    if (!user || !profile) throw new Error("Not authenticated");
+    const newBalance = profile.balance + amount;
+    await updateDoc(doc(db, "users", user.uid), { balance: newBalance });
+    await addTransaction("Deposit", amount, method);
   };
 
   const withdraw = async (amount: number, phone: string) => {
@@ -585,7 +593,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       bonusBalance: profile?.bonusBalance ?? 0,
       loading, bets, transactions,
       login, register, logout, resetPassword, changePassword,
-      updateProfile: updateProfileFn, deposit, withdraw,
+      updateProfile: updateProfileFn, deposit, withdraw, creditBalance,
       placeBet, placeLucky3Bet, placeSpinWinBet, deleteBet: deleteBetFn, settleBet, cashoutBet, deleteAccount,
     }}>
       {children}

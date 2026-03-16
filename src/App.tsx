@@ -17,6 +17,7 @@ import Results from "./pages/Results";
 import VirtualSoccerResults from "./pages/VirtualSoccerResults";
 import Games from "./pages/Games";
 import AdminDashboard from "./pages/AdminDashboard";
+import PaymentSuccess from "./pages/PaymentSuccess";
 import NotFound from "./pages/NotFound";
 
 // Start global sync services immediately — run regardless of page or auth state
@@ -44,6 +45,7 @@ const App = () => (
               <Route path="/vs-results" element={<VirtualSoccerResults />} />
               <Route path="/games" element={<Games />} />
               <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/payment-success" element={<PaymentSuccess />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </BrowserRouter>

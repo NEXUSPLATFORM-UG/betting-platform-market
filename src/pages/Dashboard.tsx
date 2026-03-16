@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/contexts/AuthContext";
@@ -11,10 +11,13 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
 import {
-  LayoutDashboard, TicketCheck, Settings,
+  LayoutDashboard, TicketCheck, Settings, Wallet,
   Eye, Trash2, ChevronLeft,
-  Bell, Shield, UserCog, KeyRound, AlertTriangle, Ban, Loader2
+  Bell, Shield, UserCog, KeyRound, AlertTriangle, Ban, Loader2,
+  ArrowDownToLine, ArrowUpFromLine, TrendingUp, TrendingDown, Clock
 } from "lucide-react";
+
+const PAYOUT_API = "https://function-bun-production-4110.up.railway.app";
 
 const statusColor: Record<string, string> = {
   pending: "bg-accent text-accent-foreground",
@@ -23,11 +26,18 @@ const statusColor: Record<string, string> = {
   cashout: "bg-accent text-accent-foreground",
 };
 
+const txIcon = (type: string) => {
+  if (type === "Deposit") return <ArrowDownToLine size={13} className="text-[hsl(var(--success))]" />;
+  if (type === "Withdrawal") return <ArrowUpFromLine size={13} className="text-destructive" />;
+  if (type?.includes("Bet") || type?.includes("Win")) return <TicketCheck size={13} className="text-accent" />;
+  return <Clock size={13} className="text-muted-foreground" />;
+};
+
 const Dashboard = () => {
   const {
-    isLoggedIn, profile, bets, loading,
+    isLoggedIn, profile, bets, loading, balance, bonusBalance, transactions,
     deleteBet, changePassword, resetPassword,
-    updateProfile, deleteAccount, user, cashoutBet
+    updateProfile, deleteAccount, user, cashoutBet, withdraw
   } = useAuth();
   const navigate = useNavigate();
 
@@ -37,6 +47,22 @@ const Dashboard = () => {
   const [betType, setBetType] = useState("sportbook");
   const [cashingOut, setCashingOut] = useState(false);
   const [liveScores, setLiveScores] = useState<Record<number, MatchResult>>({});
+
+  // Deposit state
+  const [depositOpen, setDepositOpen] = useState(false);
+  const [depositAmount, setDepositAmount] = useState("");
+  const [depositLoading, setDepositLoading] = useState(false);
+
+  // Withdraw state
+  const [withdrawOpen, setWithdrawOpen] = useState(false);
+  const [withdrawAmount, setWithdrawAmount] = useState("");
+  const [withdrawAcctNum, setWithdrawAcctNum] = useState("");
+  const [withdrawAcctName, setWithdrawAcctName] = useState("");
+  const [withdrawBankCode, setWithdrawBankCode] = useState("");
+  const [withdrawPhone, setWithdrawPhone] = useState(profile?.phone || "");
+  const [withdrawLoading, setWithdrawLoading] = useState(false);
+  const [banks, setBanks] = useState<{ name: string; code: string }[]>([]);
+  const [banksLoading, setBanksLoading] = useState(false);
 
   // Settings state
   const [settingsName, setSettingsName] = useState(profile?.fullName || "");
@@ -48,19 +74,14 @@ const Dashboard = () => {
   const [deletePw, setDeletePw] = useState("");
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
 
-  // Settlement polling is now handled globally in AuthContext - no need here
-
-  // Redirect if not logged in
   useEffect(() => {
     if (!loading && !isLoggedIn) navigate("/");
   }, [loading, isLoggedIn, navigate]);
 
-  // Fetch live scores for the selected ticket
   useEffect(() => {
     const ticket = bets.find(b => b.id === ticketOpen);
     if (!ticket) { setLiveScores({}); return; }
     let cancelled = false;
-
     const fetchScores = async () => {
       const scores: Record<number, MatchResult> = {};
       for (const m of ticket.matches) {
@@ -71,11 +92,32 @@ const Dashboard = () => {
       }
       if (!cancelled) setLiveScores(scores);
     };
-
     fetchScores();
     const interval = setInterval(fetchScores, 30_000);
     return () => { cancelled = true; clearInterval(interval); };
   }, [ticketOpen]);
+
+  const fetchBanks = useCallback(async () => {
+    if (banks.length > 0) return;
+    setBanksLoading(true);
+    try {
+      const res = await fetch(`${PAYOUT_API}/banks`);
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : (data?.data ?? []);
+      setBanks(list.map((b: any) => ({ name: b.name || b.bankName, code: b.code || b.bankCode })));
+    } catch {
+      toast.error("Could not load banks list");
+    } finally {
+      setBanksLoading(false);
+    }
+  }, [banks.length]);
+
+  useEffect(() => {
+    if (withdrawOpen) {
+      fetchBanks();
+      setWithdrawPhone(profile?.phone || "");
+    }
+  }, [withdrawOpen]);
 
   if (loading) {
     return (
@@ -92,12 +134,9 @@ const Dashboard = () => {
     .filter(b => b.type === betType);
 
   const selectedTicket = bets.find(b => b.id === ticketOpen);
-
-  // Calculate cashout for selected ticket
   const cashoutAmount = selectedTicket && selectedTicket.status === "pending"
     ? calculateCashout(selectedTicket.stake, selectedTicket.matches)
     : 0;
-
 
   const handleDeleteBet = async (id: string) => {
     try {
@@ -120,6 +159,103 @@ const Dashboard = () => {
       toast.error(e.message || "Cashout failed");
     } finally {
       setCashingOut(false);
+    }
+  };
+
+  const handleDeposit = async () => {
+    const amount = parseInt(depositAmount);
+    if (!amount || amount < 500) { toast.error("Minimum deposit is UGX 500"); return; }
+    if (!user || !profile) return;
+    setDepositLoading(true);
+    try {
+      const reference = `dep-${user.uid.slice(0, 8)}-${Date.now()}`;
+      localStorage.setItem("pendingDepositRef", reference);
+      localStorage.setItem("pendingDepositAmount", String(amount));
+
+      const res = await fetch(`${PAYOUT_API}/payments/checkout/session`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          amount,
+          currency: "UGX",
+          reference,
+          customer: {
+            name: profile.fullName || user.email?.split("@")[0] || "Customer",
+            email: user.email || "user@betmali.com",
+          },
+          redirectUrl: `${window.location.origin}/payment-success`,
+          feeBearer: "business",
+          settlementDestination: "wallet",
+          paymentMethods: ["card", "bank_transfer", "mobile_money"],
+          metadata: { userId: user.uid },
+        }),
+      });
+      const data = await res.json();
+      const link = data?.fincra?.data?.link || data?.fincra?.link || data?.link || data?.data?.link;
+      if (link) {
+        window.location.href = link;
+      } else {
+        toast.error("Could not initiate payment. Please try again.");
+        localStorage.removeItem("pendingDepositRef");
+        localStorage.removeItem("pendingDepositAmount");
+      }
+    } catch (e: any) {
+      toast.error(e.message || "Payment failed");
+      localStorage.removeItem("pendingDepositRef");
+      localStorage.removeItem("pendingDepositAmount");
+    } finally {
+      setDepositLoading(false);
+    }
+  };
+
+  const handleWithdraw = async () => {
+    const amount = parseInt(withdrawAmount);
+    if (!amount || amount < 500) { toast.error("Minimum withdrawal is UGX 500"); return; }
+    if (amount > balance) { toast.error("Insufficient balance"); return; }
+    if (!withdrawAcctNum) { toast.error("Enter account number"); return; }
+    if (!withdrawBankCode) { toast.error("Select a bank"); return; }
+    if (!user || !profile) return;
+
+    setWithdrawLoading(true);
+    try {
+      const reference = `wdw-${user.uid.slice(0, 8)}-${Date.now()}`;
+      const res = await fetch(`${PAYOUT_API}/payouts/bank`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sourceCurrency: "UGX",
+          destinationCurrency: "UGX",
+          amount,
+          description: "BetMali withdrawal",
+          customerReference: reference,
+          paymentScheme: "NIP",
+          beneficiary: {
+            name: withdrawAcctName || profile.fullName || "Customer",
+            accountNumber: withdrawAcctNum,
+            bankCode: withdrawBankCode,
+            email: user.email || "",
+            phoneNumber: withdrawPhone || profile.phone || "",
+            country: "UG",
+          },
+        }),
+      });
+      const data = await res.json();
+      if (data?.status === "success" || data?.fincra?.status === "success" || res.ok) {
+        await withdraw(amount, `Bank (${withdrawBankCode})`);
+        toast.success(`UGX ${amount.toLocaleString()} withdrawal initiated!`);
+        setWithdrawOpen(false);
+        setWithdrawAmount("");
+        setWithdrawAcctNum("");
+        setWithdrawBankCode("");
+        setWithdrawAcctName("");
+      } else {
+        const msg = data?.message || data?.fincra?.message || "Withdrawal failed. Please try again.";
+        toast.error(msg);
+      }
+    } catch (e: any) {
+      toast.error(e.message || "Withdrawal failed");
+    } finally {
+      setWithdrawLoading(false);
     }
   };
 
@@ -185,10 +321,11 @@ const Dashboard = () => {
         </button>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="w-full flex bg-secondary rounded-lg h-auto p-1 gap-0.5 flex-wrap">
+          <TabsList className="w-full flex bg-secondary rounded-lg h-auto p-1 gap-0.5">
             {[
               { val: "overview", icon: LayoutDashboard, label: "Overview" },
-              { val: "mybets", icon: TicketCheck, label: "Bets" },
+              { val: "wallet", icon: Wallet, label: "Wallet" },
+              { val: "mybets", icon: TicketCheck, label: "My Bets" },
               { val: "settings", icon: Settings, label: "Settings" },
             ].map(t => (
               <TabsTrigger key={t.val} value={t.val} className="flex-1 gap-1 text-[9px] md:text-xs py-2 md:py-2.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-md text-secondary-foreground">
@@ -210,6 +347,68 @@ const Dashboard = () => {
                 <p className="text-[9px] md:text-xs text-muted-foreground">Won</p>
                 <p className="text-sm md:text-2xl font-bold text-[hsl(var(--success))]">{bets.filter(b => b.status === "won").length}</p>
               </div>
+            </div>
+          </TabsContent>
+
+          {/* WALLET */}
+          <TabsContent value="wallet" className="mt-4 md:mt-6 space-y-4">
+            {/* Balance card */}
+            <div className="bg-primary rounded-2xl p-5 md:p-7 text-primary-foreground">
+              <p className="text-[10px] md:text-xs opacity-70 mb-1">Total Balance</p>
+              <p className="text-2xl md:text-4xl font-bold text-accent mb-1">
+                UGX {(balance + bonusBalance).toLocaleString()}
+              </p>
+              {bonusBalance > 0 && (
+                <p className="text-[10px] md:text-xs opacity-60">
+                  Includes UGX {bonusBalance.toLocaleString()} bonus
+                </p>
+              )}
+              <div className="flex gap-3 mt-5">
+                <button
+                  data-testid="button-deposit-wallet"
+                  onClick={() => { setDepositAmount(""); setDepositOpen(true); }}
+                  className="flex-1 flex items-center justify-center gap-1.5 bg-accent text-accent-foreground rounded-xl py-2.5 md:py-3 font-bold text-xs md:text-sm hover:opacity-90 transition-opacity cursor-pointer"
+                >
+                  <ArrowDownToLine size={14} /> Deposit
+                </button>
+                <button
+                  data-testid="button-withdraw-wallet"
+                  onClick={() => { setWithdrawAmount(""); setWithdrawOpen(true); }}
+                  className="flex-1 flex items-center justify-center gap-1.5 bg-secondary text-secondary-foreground border border-border rounded-xl py-2.5 md:py-3 font-bold text-xs md:text-sm hover:opacity-90 transition-opacity cursor-pointer"
+                >
+                  <ArrowUpFromLine size={14} /> Withdraw
+                </button>
+              </div>
+            </div>
+
+            {/* Transactions */}
+            <div className="bg-card rounded-xl border border-border p-4 md:p-5">
+              <h3 className="font-semibold text-foreground text-sm mb-3">Transaction History</h3>
+              {transactions.length === 0 ? (
+                <p className="text-xs text-muted-foreground text-center py-8">No transactions yet</p>
+              ) : (
+                <div className="space-y-2">
+                  {transactions.map(tx => (
+                    <div key={tx.id} className="flex items-center justify-between py-2 border-b border-border last:border-0">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center flex-shrink-0">
+                          {txIcon(tx.type)}
+                        </div>
+                        <div>
+                          <p className="text-xs font-semibold text-foreground">{tx.type}</p>
+                          <p className="text-[10px] text-muted-foreground">{tx.method} · {tx.date}</p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className={`text-xs font-bold ${tx.amount >= 0 ? "text-[hsl(var(--success))]" : "text-destructive"}`}>
+                          {tx.amount >= 0 ? "+" : ""}UGX {Math.abs(tx.amount).toLocaleString()}
+                        </p>
+                        <span className="text-[9px] text-muted-foreground">{tx.status}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </TabsContent>
 
@@ -361,6 +560,126 @@ const Dashboard = () => {
               </div>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Deposit Modal */}
+      <Dialog open={depositOpen} onOpenChange={setDepositOpen}>
+        <DialogContent className="bg-card max-w-sm">
+          <DialogHeader><DialogTitle className="text-foreground text-sm flex items-center gap-2"><ArrowDownToLine size={16} className="text-accent" /> Deposit Funds</DialogTitle></DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <Label className="text-xs text-muted-foreground">Amount (UGX)</Label>
+              <Input
+                data-testid="input-deposit-amount"
+                type="number"
+                min={500}
+                value={depositAmount}
+                onChange={e => setDepositAmount(e.target.value)}
+                placeholder="e.g. 5000"
+                className="mt-1 text-sm"
+              />
+              <p className="text-[10px] text-muted-foreground mt-1">Minimum deposit: UGX 500</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {[1000, 5000, 10000, 50000].map(amt => (
+                <button
+                  key={amt}
+                  onClick={() => setDepositAmount(String(amt))}
+                  className="px-3 py-1 text-[10px] font-semibold bg-secondary text-secondary-foreground rounded-full hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
+                >
+                  {amt.toLocaleString()}
+                </button>
+              ))}
+            </div>
+            <Button
+              data-testid="button-confirm-deposit"
+              className="w-full gap-2"
+              onClick={handleDeposit}
+              disabled={depositLoading || !depositAmount}
+            >
+              {depositLoading ? <><Loader2 size={14} className="animate-spin" /> Processing...</> : <><ArrowDownToLine size={14} /> Pay with Card / Bank Transfer</>}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Withdraw Modal */}
+      <Dialog open={withdrawOpen} onOpenChange={setWithdrawOpen}>
+        <DialogContent className="bg-card max-w-sm max-h-[90vh] overflow-y-auto">
+          <DialogHeader><DialogTitle className="text-foreground text-sm flex items-center gap-2"><ArrowUpFromLine size={16} className="text-accent" /> Withdraw Funds</DialogTitle></DialogHeader>
+          <div className="space-y-3">
+            <div>
+              <Label className="text-xs text-muted-foreground">Amount (UGX)</Label>
+              <Input
+                data-testid="input-withdraw-amount"
+                type="number"
+                min={500}
+                value={withdrawAmount}
+                onChange={e => setWithdrawAmount(e.target.value)}
+                placeholder="e.g. 5000"
+                className="mt-1 text-sm"
+              />
+              <p className="text-[10px] text-muted-foreground mt-1">Available: UGX {balance.toLocaleString()}</p>
+            </div>
+            <div>
+              <Label className="text-xs text-muted-foreground">Bank</Label>
+              {banksLoading ? (
+                <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground"><Loader2 size={12} className="animate-spin" /> Loading banks...</div>
+              ) : (
+                <select
+                  data-testid="select-bank"
+                  value={withdrawBankCode}
+                  onChange={e => setWithdrawBankCode(e.target.value)}
+                  className="mt-1 w-full text-sm border border-input rounded-md px-3 py-2 bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                >
+                  <option value="">Select bank...</option>
+                  {banks.map(b => (
+                    <option key={b.code} value={b.code}>{b.name}</option>
+                  ))}
+                  {banks.length === 0 && <option disabled>No banks loaded</option>}
+                </select>
+              )}
+            </div>
+            <div>
+              <Label className="text-xs text-muted-foreground">Account Number</Label>
+              <Input
+                data-testid="input-withdraw-acct"
+                value={withdrawAcctNum}
+                onChange={e => setWithdrawAcctNum(e.target.value)}
+                placeholder="Enter account number"
+                className="mt-1 text-sm"
+              />
+            </div>
+            <div>
+              <Label className="text-xs text-muted-foreground">Account Name</Label>
+              <Input
+                data-testid="input-withdraw-acct-name"
+                value={withdrawAcctName}
+                onChange={e => setWithdrawAcctName(e.target.value)}
+                placeholder="Account holder name"
+                className="mt-1 text-sm"
+              />
+            </div>
+            <div>
+              <Label className="text-xs text-muted-foreground">Phone Number</Label>
+              <Input
+                data-testid="input-withdraw-phone"
+                value={withdrawPhone}
+                onChange={e => setWithdrawPhone(e.target.value)}
+                placeholder="+256700000000"
+                className="mt-1 text-sm"
+              />
+            </div>
+            <Button
+              data-testid="button-confirm-withdraw"
+              className="w-full gap-2"
+              onClick={handleWithdraw}
+              disabled={withdrawLoading}
+            >
+              {withdrawLoading ? <><Loader2 size={14} className="animate-spin" /> Processing...</> : <><ArrowUpFromLine size={14} /> Withdraw</>}
+            </Button>
+          </div>
         </DialogContent>
       </Dialog>
 
