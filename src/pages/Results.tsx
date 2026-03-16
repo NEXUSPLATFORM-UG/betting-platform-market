@@ -10,7 +10,7 @@ function getTodayParam() {
   return `${dd}.${mm}.${yyyy}`;
 }
 
-const STATS_URL = `https://eventsstat.com/en/statistic/${getTodayParam()}?w=1920&ln=en&r=0&geo=1&tz=3&mh=0&g=-1#1`;
+const STATS_URL = `https://eventsstat.com/en/statistic/${getTodayParam()}?w=1920&ln=en&r=0&geo=0&tz=3&mh=0&g=-1#1`;
 
 const Results = () => {
   const isMobile = useIsMobile();
