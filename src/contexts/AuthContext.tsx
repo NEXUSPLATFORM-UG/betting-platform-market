@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useEffect, useCallback, useRef, Re
 import { fetchMatchResult, resolveSelection, triggerServerSettlement, fetchBatchFromSupabase } from "@/lib/betSettlement";
 import { getLucky3WinningNumbers, getLucky3RoundInfo, calcLucky3Payout, LUCKY3_ROUND_DURATION } from "@/lib/lucky3";
 import { auth, db } from "@/lib/firebase";
-import { COUNTRIES, getCountry, getExchangeRate } from "@/lib/currency";
+import { COUNTRIES, getCountry, getExchangeRate, getMinDeposit } from "@/lib/currency";
 import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
@@ -200,7 +200,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       await withTimeout(
         setDoc(doc(db, "users", cred.user.uid), {
           email, phone, fullName: fullName.trim(), country, currency,
-          balance: 0, bonusBalance: 1000, createdAt: serverTimestamp(),
+          balance: 0, bonusBalance: getMinDeposit(currency), createdAt: serverTimestamp(),
         }),
         undefined as any
       );
@@ -209,7 +209,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       // Schedule a retry so the profile gets written when Firestore recovers.
       setDoc(doc(db, "users", cred.user.uid), {
         email, phone, fullName: fullName.trim(), country, currency,
-        balance: 0, bonusBalance: 1000, createdAt: serverTimestamp(),
+        balance: 0, bonusBalance: getMinDeposit(currency), createdAt: serverTimestamp(),
       }).catch(() => {});
     }
   };
