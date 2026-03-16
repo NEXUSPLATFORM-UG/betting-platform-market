@@ -1,4 +1,4 @@
-const LIVRA_BASE = "https://api.livrauganda.workers.dev/api";
+const PAYMENT_BASE = "https://function-bun-production-ac72.up.railway.app/api";
 
 /** Convert local phone format (07xxx) to international (+256xxx) */
 export function formatPhoneToInternational(phone: string): string {
@@ -24,7 +24,7 @@ export interface LivraResponse {
 
 export async function livraDeposit(phone: string, amount: number, description = "Deposit"): Promise<LivraResponse> {
   const msisdn = formatPhoneToInternational(phone);
-  const res = await fetch(`${LIVRA_BASE}/deposit`, {
+  const res = await fetch(`${PAYMENT_BASE}/deposit`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ msisdn, amount, description }),
@@ -34,7 +34,7 @@ export async function livraDeposit(phone: string, amount: number, description = 
 
 export async function livraWithdraw(phone: string, amount: number, description = "Withdrawal"): Promise<LivraResponse> {
   const msisdn = formatPhoneToInternational(phone);
-  const res = await fetch(`${LIVRA_BASE}/withdraw`, {
+  const res = await fetch(`${PAYMENT_BASE}/withdraw`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ msisdn, amount, description }),
@@ -43,7 +43,42 @@ export async function livraWithdraw(phone: string, amount: number, description =
 }
 
 export async function livraCheckStatus(internalReference: string): Promise<LivraResponse> {
-  const res = await fetch(`${LIVRA_BASE}/request-status?internal_reference=${encodeURIComponent(internalReference)}`);
+  const res = await fetch(`${PAYMENT_BASE}/request-status?internal_reference=${encodeURIComponent(internalReference)}`);
+  return res.json();
+}
+
+export async function livraValidatePhone(phone: string): Promise<LivraResponse> {
+  const msisdn = formatPhoneToInternational(phone);
+  const res = await fetch(`${PAYMENT_BASE}/validate-phone`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ msisdn }),
+  });
+  return res.json();
+}
+
+export async function livraGetWalletBalance(): Promise<LivraResponse> {
+  const res = await fetch(`${PAYMENT_BASE}/wallet/balance`);
+  return res.json();
+}
+
+export async function livraGetTransactions(): Promise<LivraResponse> {
+  const res = await fetch(`${PAYMENT_BASE}/transactions`);
+  return res.json();
+}
+
+export async function livraCardPayment(payload: {
+  card_number: string;
+  expiry: string;
+  cvv: string;
+  amount: number;
+  description?: string;
+}): Promise<LivraResponse> {
+  const res = await fetch(`${PAYMENT_BASE}/card/payment`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
   return res.json();
 }
 
