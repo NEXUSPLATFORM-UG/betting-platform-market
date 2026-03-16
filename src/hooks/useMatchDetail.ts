@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { UNSUPPORTED_MARKET_PATTERNS } from "@/lib/betSettlement";
 
 interface Outcome {
   alias: string;
@@ -70,9 +71,14 @@ export function useMatchDetail(matchId: number | undefined, meta?: MatchMeta) {
       if (!res.ok) throw new Error("Failed to fetch match details");
       const json: ApiMatchResponse = await res.json();
 
-      // Filter only active & open markets, and only active outcomes
+      // Filter only active & open markets, active outcomes, and exclude
+      // markets the settlement resolver cannot correctly decide (scorer, HT/FT, etc.)
       const markets = (json.markets || [])
-        .filter(m => m.status === 0)
+        .filter(m => {
+          if (m.status !== 0) return false;
+          const nameLower = m.market_name.toLowerCase();
+          return !UNSUPPORTED_MARKET_PATTERNS.some(p => nameLower.includes(p));
+        })
         .map(m => ({
           ...m,
           outcomes: m.outcomes.filter(o => o.active === 1),

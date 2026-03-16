@@ -3,7 +3,7 @@ import { COUNTRIES, getCountry, fincraSupportsCard, fincraSupportsMobile, fincra
 import { useNavigate } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/contexts/AuthContext";
-import { calculateCashout, fetchMatchResult, MatchResult } from "@/lib/betSettlement";
+import { calculateCashout, fetchMatchResult, formatMatchStatus, MatchResult } from "@/lib/betSettlement";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -647,7 +647,13 @@ const Dashboard = () => {
 
   const filteredBets = bets.filter(b => betFilter === "all" || b.status === betFilter).filter(b => b.type === betType);
   const selectedTicket = bets.find(b => b.id === ticketOpen);
-  const cashoutAmount = selectedTicket?.status === "pending" ? calculateCashout(selectedTicket.stake, selectedTicket.matches) : 0;
+  const cashoutAmount = selectedTicket?.status === "pending"
+    ? calculateCashout(
+        selectedTicket.stake,
+        selectedTicket.matches,
+        Object.keys(liveScores).length > 0 ? liveScores : undefined
+      )
+    : 0;
 
   const cardOk = fincraSupportsCard(currency);
   const mobileOk = fincraSupportsMobile(currency);
@@ -1191,13 +1197,33 @@ const Dashboard = () => {
                 <p className="text-[9px] md:text-[10px] font-semibold text-muted-foreground">Matches</p>
                 {selectedTicket.matches.map((m, i) => {
                   const score = m.matchId ? liveScores[m.matchId] : null;
+                  const readableStatus = score ? formatMatchStatus(score.matchStatus) : null;
+                  const isLive = readableStatus && readableStatus !== "Not Started" && readableStatus !== "Full Time";
                   return (
                     <div key={i} className="bg-muted/50 rounded p-1.5 md:p-2 text-[10px] md:text-xs">
                       <div className="flex justify-between items-center">
                         <span className="text-foreground font-medium truncate mr-1">{m.team1} v {m.team2}</span>
                         <span className={`text-[8px] font-bold px-1 py-0.5 rounded-full uppercase flex-shrink-0 ${statusColor[m.status] || statusColor.pending}`}>{m.status}</span>
                       </div>
-                      {score && <div className="flex items-center gap-1.5 mt-0.5"><span className="text-[9px] font-bold text-accent">{score.homeScore} - {score.awayScore}</span><span className="text-[8px] text-muted-foreground capitalize">{score.matchStatus}</span></div>}
+                      {score && (
+                        <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                          <span className="text-[10px] font-bold text-accent">{score.homeScore} - {score.awayScore}</span>
+                          <span className={`text-[8px] font-semibold px-1 py-0.5 rounded-full flex-shrink-0 ${
+                            readableStatus === "Full Time"
+                              ? "bg-blue-500/20 text-blue-400"
+                              : readableStatus === "Not Started"
+                              ? "bg-muted text-muted-foreground"
+                              : readableStatus === "Half Time"
+                              ? "bg-yellow-500/20 text-yellow-500"
+                              : readableStatus === "Extra Time" || readableStatus === "Penalties"
+                              ? "bg-orange-500/20 text-orange-400"
+                              : "bg-[hsl(var(--success))]/20 text-[hsl(var(--success))]"
+                          }`}>
+                            {isLive && <span className="inline-block w-1 h-1 rounded-full bg-current mr-0.5 animate-pulse align-middle" />}
+                            {readableStatus}
+                          </span>
+                        </div>
+                      )}
                       <div className="flex justify-between text-[9px] text-muted-foreground mt-0.5">
                         <span className="truncate mr-1">{m.selection}</span><span className="flex-shrink-0">{m.odds}</span>
                       </div>

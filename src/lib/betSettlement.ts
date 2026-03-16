@@ -202,6 +202,47 @@ export function isMatchFinished(status: string): boolean {
 }
 
 /**
+ * Convert a raw API match status string into a human-readable label.
+ * Covers: not started, 1st half, half time, 2nd half, extra time, penalties, full time.
+ */
+export function formatMatchStatus(status: string): string {
+  if (!status) return "Not Started";
+  const s = status.toLowerCase().replace(/[\s_\-]/g, "");
+  if (s === "ns" || s === "notstarted" || s === "scheduled" || s === "prematch" || s === "upcoming") return "Not Started";
+  if (s === "1h" || s === "h1" || s === "firsthalf" || s === "inplay1h" || s === "1sthalf" || s === "period1") return "1st Half";
+  if (s === "ht" || s === "halftime" || s === "halftimelive" || s === "halftimebreak") return "Half Time";
+  if (s === "2h" || s === "h2" || s === "secondhalf" || s === "inplay2h" || s === "2ndhalf" || s === "period2") return "2nd Half";
+  if (s === "et" || s === "et1" || s === "et2" || s === "extratime" || s.includes("extratime") || s === "aet") return "Extra Time";
+  if (s === "pen" || s === "penalties" || s === "penalty" || s === "ap") return "Penalties";
+  if (isMatchFinished(status)) return "Full Time";
+  if (s.includes("live") || s.includes("inplay") || s.includes("inprogress") || s.includes("playing")) return "Live";
+  return status;
+}
+
+/**
+ * Market name patterns that the settlement resolver CANNOT correctly decide.
+ * These markets should be excluded from the match detail page.
+ */
+export const UNSUPPORTED_MARKET_PATTERNS: string[] = [
+  "scorer",
+  "goalscorer",
+  "goal scorer",
+  "anytime scorer",
+  "first scorer",
+  "last scorer",
+  "to score",
+  "player to score",
+  "ht/ft",
+  "halftime/fulltime",
+  "half-time/full-time",
+  "half time/full time",
+  "highest scoring half",
+  "first set winner",
+  "first quarter winner",
+  "method of victory",
+];
+
+/**
  * Resolve a bet selection against match result.
  * Covers: 1X2, Double Chance, BTTS, Over/Under, Draw No Bet, Odd/Even,
  * Correct Score, Handicap, Home/Away Totals, Win to Nil, Money Line, Match Result
@@ -352,19 +393,53 @@ export function resolveSelection(
 }
 
 /**
+ * Check if a raw status string indicates the match is currently live (in progress).
+ */
+function isMatchLive(status: string): boolean {
+  const s = status.toLowerCase().replace(/[\s_\-]/g, "");
+  if (!s || s === "ns" || s === "notstarted" || s === "scheduled" || s === "prematch" || s === "upcoming") return false;
+  if (isMatchFinished(status)) return false;
+  return true;
+}
+
+/**
  * Calculate cashout amount for a pending bet.
+ * Accepts optional live scores to lock cashout when pending matches are losing.
+ *
+ * @param stake - original stake amount
+ * @param matches - bet match entries with their odds, status, selection, and matchId
+ * @param liveScores - optional map of matchId -> current live MatchResult
  */
 export function calculateCashout(
   stake: number,
-  matches: { odds: number; status: string }[]
+  matches: { odds: number; status: string; selection?: string; matchId?: number }[],
+  liveScores?: Record<number, MatchResult>
 ): number {
   const anyLost = matches.some(m => m.status === "lost");
   if (anyLost) return 0;
 
+  // Lock cashout if any live pending match is currently going against the bet
+  if (liveScores) {
+    for (const m of matches) {
+      if (m.status !== "pending" || !m.matchId || !m.selection) continue;
+      const score = liveScores[m.matchId];
+      if (!score) continue;
+      if (!isMatchLive(score.matchStatus)) continue;
+
+      // Temporarily treat the current live score as the final score
+      // to see if the selection would lose at this moment
+      const simulatedResult: MatchResult = { ...score, matchStatus: "FT" };
+      const liveOutcome = resolveSelection(m.selection, simulatedResult);
+      if (liveOutcome === "lost") return 0;
+    }
+  }
+
   const allPending = matches.every(m => m.status === "pending");
   if (allPending) return Math.floor(stake * 0.8);
 
-  const wonOddsProduct = matches.filter(m => m.status === "won").reduce((acc, m) => acc * m.odds, 1);
+  const wonOddsProduct = matches
+    .filter(m => m.status === "won")
+    .reduce((acc, m) => acc * m.odds, 1);
   const pendingCount = matches.filter(m => m.status === "pending").length;
   const settledRatio = (matches.length - pendingCount) / matches.length;
   const discountFactor = 0.6 + (settledRatio * 0.3);
